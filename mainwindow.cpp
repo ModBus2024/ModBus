@@ -10,6 +10,10 @@ MainWindow::MainWindow(QWidget *parent)
 
 MainWindow::~MainWindow()
 {
-    delete ui;
+    if (ui)
+    {
+        delete ui;
+        ui = nullptr;
+    }
 }
 
