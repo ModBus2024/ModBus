@@ -1,0 +1,16 @@
+#pragma once
+#include<Core/pch.h>
+
+class ModBusApplication : public QApplication
+{
+	Q_OBJECT
+public:
+	ModBusApplication(int _argc, char* argv[]);
+	virtual ~ModBusApplication() = default;
+
+	virtual bool onInitialize()	= 0;
+	virtual void onFinalize()	= 0;
+	virtual void onUpdate()		= 0;
+	virtual void onRendering()	= 0;
+	virtual int runMainLoop()	= 0;
+};
