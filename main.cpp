@@ -1,11 +1,6 @@
-#include "mainwindow.h"
-
-#include <QApplication>
+#include<Core/ModBusMain.h>
 
 int main(int argc, char *argv[])
 {
-    QApplication a(argc, argv);
-    MainWindow w;
-    w.show();
-    return a.exec();
+	return Main::runModBusMain(argc, argv);
 }
