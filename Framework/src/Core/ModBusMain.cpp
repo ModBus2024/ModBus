@@ -1,4 +1,7 @@
 #include<Core/ModBusMain.h>
+#include<Factory/ModBusCreator.h>
+
+ModBusApplication* g_ModBusApp = nullptr;
 
 namespace Main
 {
