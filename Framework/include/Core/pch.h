@@ -34,7 +34,7 @@
 #include<QThread>
 #include<QDir>
 
-// Dynamic libraries build macro
+// Dynamic libraries build macro (This macro should only used in Framework's module)
 #if _ON_FRAMEWORK
 	#if _DYNAMIC_BUILD
 		#ifdef _MSC_VER
