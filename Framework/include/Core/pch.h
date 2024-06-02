@@ -33,3 +33,59 @@
 #include<QMainWindow>
 #include<QThread>
 #include<QDir>
+
+// Dynamic libraries build macro
+#if _ON_FRAMEWORK
+	#if _DYNAMIC_BUILD
+		#ifdef _MSC_VER
+			#define MOD_API __declspec(dllexport)
+		#else
+			#define MOD_API __attribute__((visibility("default")))
+		#endif
+	#else
+		#define MOD_API
+	#endif
+#else
+	#if _DYNAMIC_IMPORT
+		#ifdef _MSC_VER
+			#define MOD_API __declspec(dllimport)
+		#else
+			#define MOD_API
+		#endif
+	#else
+		#define MOD_API
+	#endif
+#endif
+
+// Runtime assert macro
+#define MOD_ASSERT assert
+
+// Static assert macro
+#if defined(__clang__) || defined(__gcc__)
+	#define MOD_RUNTIME_ASSERT _Static_assert
+#else
+	#define MOD_RUNTIME_ASSERT static_assert
+#endif
+
+// Inline macro
+#if defined(__clang__) || defined(__gcc__)
+	#define MOD_FORCE_INLINE __attribute__((always_inline)) inline
+	#define MOD_NOINLINE __attribute__((noinline))
+#elif defined(_MSC_VER)
+	#define MOD_FORCE_INLINE __forceinline
+	#define MOD_NOINLINE __declspec((noinline))
+#else
+	#define MOD_FORCE_INLINE inline
+	#define MOD_NOINLINE
+#endif
+
+// Free memory macro
+#define MOD_FREE_MEMORY(memory) if(memory) {delete memory; memory = nullptr;}
+#define MOD_FREE_MEMORY_ARR(arrMemories) \
+	for (auto mem : arrMemories) \
+	{\
+		MOD_FREE_MEMORY(mem) \
+	}
+
+// Bit macro
+#define BIT(x) (1 << x)
