@@ -1,0 +1,24 @@
+#pragma once
+#include<Factory/ModBusCreator.h>
+
+class MOD_API ModBusWin64Creator : public IModBusCreator
+{
+public:
+	ModBusWin64Creator() = default;
+	virtual ~ModBusWin64Creator() = default;
+	
+	virtual	ModBusApplication* createApplication(int _argc, char** _argv) override;
+	virtual void destroyApplication() override;
+
+	//virtual Screen* createScreen() override;
+	//virtual void destroyScreen() override;
+
+	//virtual ModBusMethod* createModBusMethod() override;
+	//virtual void destroyModBusMethod() override;
+
+	//virtual ModBusWindow* createModBusWindow() override;
+	//virtual void destroyModBusWindow() override;
+
+	//virtual ModBusDevice* createModBusDevice() override;
+	//virtual void destroyModBusDevice() override;
+};

@@ -3,8 +3,8 @@
 
 namespace Main
 {
-	bool initialize();
-	int runModBusMain(int _argc, char* _argv[]);
-	int runMainLoop(int _argc, char* _argv[]);
+	bool initialize(int _argc, char** _argv);
+	int runModBusMain(int _argc, char** _argv);
+	int runMainLoop(int _argc, char** _argv);
 	void finalize();
 }

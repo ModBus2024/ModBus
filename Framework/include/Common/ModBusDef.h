@@ -1,0 +1,5 @@
+#pragma once
+#include<Core/pch.h>
+
+#define MODBUS_FPS 85
+#define MODBUS_MAIN_DELAYTIME 1/MODBUS_FPS
