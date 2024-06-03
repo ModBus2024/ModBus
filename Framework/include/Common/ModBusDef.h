@@ -3,3 +3,11 @@
 
 #define MODBUS_FPS 85
 #define MODBUS_MAIN_DELAYTIME 1/MODBUS_FPS
+
+enum class ecMethodId
+{
+	None = -1,
+	Read_VoltAmpeValue,
+	Read_RegisterAddress,
+	Read_RegisterName
+};
