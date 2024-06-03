@@ -74,5 +74,7 @@ namespace Main
 	void finalize()
 	{
 		qDebug() << "ModBusMain: Finalize function called!\n";
+		g_ModBusCreator->destroyApplication();
+		MOD_FREE_MEMORY(g_ModBusCreator);
 	}
 }
