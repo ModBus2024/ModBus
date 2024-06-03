@@ -1,18 +1,44 @@
-#include<Core/ModBusMain.h>
 #include<Factory/ModBusCreator.h>
-
-ModBusApplication* g_ModBusApp = nullptr;
+#include<Core/ModBusMain.h>
+#include<Core/ModBusApplication.h>
+#include<Timer/ModBusTimer.h>
 
 namespace Main
 {
-	bool initialize()
+	bool initialize(int _argc, char** _argv)
 	{
+		createModBusCreator();
+		if (!g_ModBusCreator)
+		{
+			qDebug() << "Create ModBusCreator failed!\n";
+			return false;
+		}
+
+		ModBusApplication* g_ModBusApp = g_ModBusCreator->createApplication(_argc, _argv);
+		QTimer& timer = ModBusTimer::getInstance()->m_timer;
+
+		if (g_ModBusApp)
+		{
+			if (!g_ModBusApp->onInitialize())
+			{
+				qDebug() << "Application init failed!\n";
+				return false;
+			}
+
+			QObject::connect(&timer, &QTimer::timeout, g_ModBusApp, &ModBusApplication::mainLoop);
+		}
+		else
+		{
+			qDebug() << "Get ModBusApplication failed!\n";
+			return false;
+		}
+
 		return true;
 	}
 
-	int runModBusMain(int _argc, char* _argv[])
+	int runModBusMain(int _argc, char** _argv)
 	{
-		if (!initialize())
+		if (!initialize(_argc, _argv))
 		{
 			qDebug() << "ModBusMain: Initialize failed!\n";
 		}
@@ -31,10 +57,18 @@ namespace Main
 		return nRtn;
 	}
 
-	int runMainLoop(int _argc, char* _argv[])
+	int runMainLoop(int _argc, char** _argv)
 	{
-		// Application->run()
-		return 0;
+		ModBusApplication* g_ModBusApp = g_ModBusCreator->createApplication(_argc, _argv);
+		if (g_ModBusApp)
+		{
+			return g_ModBusApp->runMainLoop();
+		}
+		else
+		{
+			qDebug() << "ModBusMain: Get ModBusApplication failed!\n";
+			return -1;
+		}
 	}
 
 	void finalize()

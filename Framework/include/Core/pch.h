@@ -33,6 +33,8 @@
 #include<QMainWindow>
 #include<QThread>
 #include<QDir>
+#include<QTimer>
+#include<QEventLoop>
 
 // Dynamic libraries build macro (This macro should only used in Framework's module)
 #if _ON_FRAMEWORK
