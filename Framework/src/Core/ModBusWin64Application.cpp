@@ -1,5 +1,6 @@
 #include<Core/ModBusWin64Application.h>
 #include<Timer/ModBusTimer.h>
+#include<Common/ModBusDef.h>
 
 ModBusWin64Application::ModBusWin64Application(int _argc, char** _argv) :
 	ModBusApplication(_argc, _argv)
@@ -39,6 +40,6 @@ void ModBusWin64Application::mainLoop()
 
 int ModBusWin64Application::runMainLoop()
 {
-	ModBusTimer::getInstance()->m_timer.start(1000);
+	ModBusTimer::getInstance()->m_timer.start(MODBUS_MAIN_DELAYTIME);
 	return exec();
 }
