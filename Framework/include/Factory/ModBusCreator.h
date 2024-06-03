@@ -8,13 +8,13 @@ class ModBusMethod;
 class ModBusWindow;
 class Screen;
 
-class IModBusCreator
+class MOD_API IModBusCreator
 {
 public:
 	IModBusCreator() = default;
 	virtual ~IModBusCreator() = default;
 	
-	virtual	ModBusApplication* createApplication() = 0;
+	virtual	ModBusApplication* createApplication(int _argc, char** _argv) = 0;
 	virtual void destroyApplication() = 0;
 
 	//virtual Screen* createScreen() = 0;
@@ -28,6 +28,9 @@ public:
 
 	//virtual ModBusDevice* createModBusDevice() = 0;
 	//virtual void destroyModBusDevice() = 0;
+protected:
+	ModBusApplication* m_ModBusApp;
 };
 
-extern ModBusApplication* g_ModBusApp;
+extern IModBusCreator* g_ModBusCreator;
+extern IModBusCreator* createModBusCreator();
