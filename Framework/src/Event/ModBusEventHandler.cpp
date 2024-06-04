@@ -48,7 +48,7 @@ void ModBusEventHandler::onFinalize()
 	MOD_FREE_MEMORY(m_dispatcher)
 }
 
-void ModBusEventHandler::addEvent(const ecReceiverId& _receiverId, ModBusEventBase* _event)
+void ModBusEventHandler::addEvent(const ecReceiverId& _receiverId, ModBusEventBase* _event, const ecEventRun& _eventRun)
 {
 	if (!m_dispatcher)
 	{
@@ -56,7 +56,7 @@ void ModBusEventHandler::addEvent(const ecReceiverId& _receiverId, ModBusEventBa
 		return;
 	}
 
-	m_dispatcher->addEvent(_receiverId, _event);
+	m_dispatcher->addEvent(_receiverId, _event, _eventRun);
 }
 
 void ModBusEventHandler::dispatchEvent()

@@ -8,8 +8,8 @@ class MOD_API IModBusEventReceiver
 public:
 	IModBusEventReceiver(const ecReceiverId& _receiverId) : m_receiverId{_receiverId} {}
 	virtual ~IModBusEventReceiver() = default;
-	MOD_FORCE_INLINE ecReceiverId getRecevierId() { return m_receiverId; }
 	virtual void dispatchEvent(ModBusEventBase*) = 0;
+	MOD_FORCE_INLINE ecReceiverId getRecevierId() { return m_receiverId; }
 
 protected:
 	ecReceiverId m_receiverId;

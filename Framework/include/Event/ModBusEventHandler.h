@@ -12,7 +12,7 @@ public:
 	virtual ~ModBusEventHandler() = default;
 	virtual bool onInitialize();
 	virtual void onFinalize();
-	virtual void addEvent(const ecReceiverId&, ModBusEventBase*);
+	virtual void addEvent(const ecReceiverId&, ModBusEventBase*, const ecEventRun& _eventRun = ecEventRun::AddBack);
 	virtual void dispatchEvent();
 	virtual void clearEvent();
 	virtual void getReceivers(const ecReceiverId&, std::list<IModBusEventReceiver*>&);
