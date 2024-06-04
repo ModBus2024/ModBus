@@ -4,28 +4,6 @@
 #define MODBUS_FPS 85
 #define MODBUS_MAIN_DELAYTIME 1/MODBUS_FPS
 
-std::string convertReceiverIdToString(const ecReceiverId& _receiverId)
-{
-	std::string result = "";
-	switch ((int)_receiverId)
-	{
-	case (int)ecReceiverId::Service:
-		result = "Service";
-		break;
-	case (int)ecReceiverId::Screen:
-		result = "Screen";
-		break;
-	case (int)ecReceiverId::Scene:
-		result = "Scene";
-		break;
-	default:
-		qDebug() << "ReceiverId is None or not supported";
-		break;
-	}
-
-	return result;
-}
-
 enum class ecMethodId
 {
 	None = -1,
@@ -50,3 +28,5 @@ enum class ecEventRun
 	RunNow,
 	SingleShot
 };
+
+extern std::string convertReceiverIdToString(const ecReceiverId& _receiverId);

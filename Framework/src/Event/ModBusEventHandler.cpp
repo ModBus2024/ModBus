@@ -1,6 +1,28 @@
 #include<Event/ModBusEventHandler.h>
 #include<Event/ModBusEventDispatcher.h>
 
+std::string convertReceiverIdToString(const ecReceiverId& _receiverId)
+{
+	std::string result = "";
+	switch ((int)_receiverId)
+	{
+	case (int)ecReceiverId::Service:
+		result = "Service";
+		break;
+	case (int)ecReceiverId::Screen:
+		result = "Screen";
+		break;
+	case (int)ecReceiverId::Scene:
+		result = "Scene";
+		break;
+	default:
+		qDebug() << "ReceiverId is None or not supported";
+		break;
+	}
+
+	return result;
+}
+
 ModBusEventHandler* ModBusEventHandler::m_instance = nullptr;
 
 ModBusEventHandler::ModBusEventHandler()
@@ -34,6 +56,8 @@ bool ModBusEventHandler::onInitialize()
 		qDebug() << "Failed to initialize dispatcher!";
 		return false;
 	}
+	
+	return true;
 }
 
 void ModBusEventHandler::onFinalize()
@@ -95,12 +119,35 @@ void ModBusEventHandler::clearEvent()
 
 bool ModBusEventHandler::addReceiver(IModBusEventReceiver* _receiver)
 {
-	if (!_receiver)
+	bool bRtn = false;
+	if (!_receiver || ecReceiverId::None == _receiver->getRecevierId())
 	{
-		qDebug() << "Receiver is NULL!";
-		return false;
+		qDebug() << "Receiver is invalid!";
+		return bRtn;
 	}
 
+	if (m_receivers.end() == std::find(m_receivers.begin(), m_receivers.end(), _receiver))
+	{
+		std::lock_guard<std::mutex> lock(m_eventLock);
+		m_receivers.push_back(_receiver);
+		bRtn = true;
+	}
+	else
+	{
+		qDebug() << "Receiver is already existed!";
+	}
+	return bRtn;
+}
+
+bool ModBusEventHandler::removeReceiver(IModBusEventReceiver* _receiver)
+{
 	std::lock_guard<std::mutex> lock(m_eventLock);
-	m_receivers.push_back(_receiver);
+	if (m_receivers.end() != std::find(m_receivers.begin(), m_receivers.end(), _receiver))
+	{
+		m_receivers.remove(_receiver);
+		return true;
+	}
+
+	qDebug() << "Recevier is not existed!";
+	return false;
 }
