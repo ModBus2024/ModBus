@@ -19,7 +19,12 @@ bool ModBusEventDispatcher::onInitialize()
 	return true;
 }
 
-void ModBusEventDispatcher::addEvent(const ecReceiverId& _receiver, ModBusEventBase* _event, const ecEventRun& _eventRun/*=ecEventRun::AddBack*/)
+void ModBusEventDispatcher::onFinalize()
+{
+
+}
+
+void ModBusEventDispatcher::addEvent(const ecReceiverId& _receiverId, ModBusEventBase* _event, const ecEventRun& _eventRun/*=ecEventRun::AddBack*/)
 {
 	if (!_event)
 	{
@@ -30,30 +35,30 @@ void ModBusEventDispatcher::addEvent(const ecReceiverId& _receiver, ModBusEventB
 	if (ecEventRun::AddBack == _eventRun)
 	{
 		m_lock.lock();
-		m_eventCommands.emplace_back(EventCommand(_receiver, _event));
+		m_eventCommands.emplace_back(EventCommand(_receiverId, _event));
 		m_lock.unlock();
 	}
 	else if (ecEventRun::AddFront == _eventRun)
 	{
 		m_lock.lock();
-		m_eventCommands.emplace_front(EventCommand(_receiver, _event));
+		m_eventCommands.emplace_front(EventCommand(_receiverId, _event));
 		m_lock.unlock();
 	}
 	else if (ecEventRun::RunNow == _eventRun)
 	{
 		m_lock.lock();
-		m_eventCommands.emplace_back(EventCommand(_receiver, _event));
+		m_eventCommands.emplace_back(EventCommand(_receiverId, _event));
 		m_lock.unlock();
 		this->dispatchEvent();
 	}
 	else if (ecEventRun::SingleShot == _eventRun)
 	{
 		m_lock.lock();
-		m_eventCommands.emplace_back(EventCommand(_receiver, _event));
+		m_eventCommands.emplace_back(EventCommand(_receiverId, _event));
 		m_lock.unlock();
 
 		std::list<IModBusEventReceiver*> receivers;
-		ModBusEventHandler::getInstance()->getReceivers(_receiver, receivers);
+		ModBusEventHandler::getInstance()->getReceivers(_receiverId, receivers);
 		
 		if (!receivers.empty())
 		{
@@ -65,7 +70,7 @@ void ModBusEventDispatcher::addEvent(const ecReceiverId& _receiver, ModBusEventB
 		else
 		{
 			std::stringstream ss;
-			ss << "There is no receivers match receiverId " << convertReceiverIdToString(_receiver) << " !\n";
+			ss << "There is no receivers match receiverId " << convertReceiverIdToString(_receiverId) << " !\n";
 			qDebug() << ss.str();
 		}
 

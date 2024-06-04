@@ -17,7 +17,7 @@ public:
 	virtual void clearEvent();
 	virtual void getReceivers(const ecReceiverId&, std::list<IModBusEventReceiver*>&);
 	virtual bool addReceiver(IModBusEventReceiver*);
-	virtual void removeReceiver(IModBusEventReceiver*);
+	virtual bool removeReceiver(IModBusEventReceiver*);
 
 private:
 	ModBusEventHandler();

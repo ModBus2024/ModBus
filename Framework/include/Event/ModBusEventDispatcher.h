@@ -23,7 +23,7 @@ public:
 	virtual void clearEvent() = 0;
 	virtual void addEvent(const ecReceiverId&, ModBusEventBase*, const ecEventRun& _eventRun = ecEventRun::AddBack) = 0;
 	virtual void dispatchEvent() = 0;
-	virtual bool checkEventList(const ecReceiverId&, const ecEventType&, const int&) = 0;
+	//virtual bool checkEventList(const ecReceiverId&, const ecEventType&, const int&) = 0;
 
 protected:
 	IModBusEventDispatcher();
@@ -45,5 +45,5 @@ public:
 	virtual void clearEvent() override;
 	virtual void addEvent(const ecReceiverId&, ModBusEventBase*, const ecEventRun& _eventRun = ecEventRun::AddBack) override;
 	virtual void dispatchEvent() override;
-	virtual bool checkEventList(const ecReceiverId&, const ecEventType&, const int&) override;
+	//virtual bool checkEventList(const ecReceiverId&, const ecEventType&, const int&) override;
 };
