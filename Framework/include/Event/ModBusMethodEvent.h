@@ -9,5 +9,5 @@ public:
 	virtual ~ModBusMethodEvent() = default;
 
 protected:
-
+	ecMethodId _methodId;
 };
