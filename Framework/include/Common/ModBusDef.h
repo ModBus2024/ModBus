@@ -11,3 +11,11 @@ enum class ecMethodId
 	Read_RegisterAddress,
 	Read_RegisterName
 };
+
+enum class ecReceiverId
+{
+	None = -1,
+	Screen,
+	Scene,
+	Service
+};
