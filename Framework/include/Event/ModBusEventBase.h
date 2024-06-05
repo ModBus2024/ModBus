@@ -5,6 +5,8 @@ enum class ecEventType
 {
 	None = -1,
 	Method,
+	Popup,
+	Notify,
 	Transition
 };
 

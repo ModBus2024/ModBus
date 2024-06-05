@@ -1,4 +1,5 @@
 #include<Event/ModBusEventDispatcher.h>
+#include<Event/ModBusMethodEvent.h>
 
 IModBusEventDispatcher::IModBusEventDispatcher() :
 	m_eventCommands(),
@@ -21,7 +22,7 @@ bool ModBusEventDispatcher::onInitialize()
 
 void ModBusEventDispatcher::onFinalize()
 {
-
+	this->clearEvent();
 }
 
 void ModBusEventDispatcher::addEvent(const ecReceiverId& _receiverId, ModBusEventBase* _event, const ecEventRun& _eventRun/*=ecEventRun::AddBack*/)
@@ -71,7 +72,7 @@ void ModBusEventDispatcher::addEvent(const ecReceiverId& _receiverId, ModBusEven
 		{
 			std::stringstream ss;
 			ss << "There is no receivers match receiverId " << convertReceiverIdToString(_receiverId) << " !\n";
-			qDebug() << ss.str();
+			qDebug() << ss.str().c_str();
 		}
 
 		MOD_FREE_MEMORY(_event)
@@ -122,7 +123,7 @@ void ModBusEventDispatcher::dispatchEvent()
 		{
 			std::stringstream ss;
 			ss << "There is no receivers match receiverId " << convertReceiverIdToString(eventCommand.m_receiverId) << " !\n";
-			qDebug() << ss.str();
+			qDebug() << ss.str().c_str();
 		}
 		MOD_FREE_MEMORY(eventCommand.m_event)
 	}
@@ -151,3 +152,58 @@ void ModBusEventDispatcher::clearEvent()
 		std::list<EventCommand>().swap(m_playingCommands);
 	}
 }
+
+bool ModBusEventDispatcher::checkEventList(const ecReceiverId& _recevierId, const ecEventType& _eventType, const int& _arg)
+{
+	bool bRtn = false;
+	if (ecReceiverId::None == _recevierId || ecEventType::None == _eventType)
+	{
+		qDebug() << "Invalid ReceiverId or EventType";
+		return bRtn;
+	}
+
+	std::lock_guard<std::mutex> lock(m_lock);
+
+	switch ((int)_eventType)
+	{
+	case (int)ecEventType::Method:
+		for (auto eventCommand : m_playingCommands)
+		{
+			if (ecEventType::Method == eventCommand.m_event->getType())
+			{
+				if (0 != ((int)_recevierId & (int)eventCommand.m_receiverId))
+				{
+					ModBusMethodEvent* pEvent = dynamic_cast<ModBusMethodEvent*>(eventCommand.m_event);
+					if (pEvent)
+					{
+						if (_arg == (int)pEvent->m_methodId)
+						{
+							bRtn = true;
+							break;
+						}
+					}
+					else
+					{
+						qDebug() << "Convert to method event failed!";
+					}
+				}
+			}
+		}
+		break;
+	case (int)ecEventType::Popup:
+		qDebug() << "EventType Popup is not supported yet!";
+		break;
+	case (int)ecEventType::Notify:
+		qDebug() << "EventType Notify is not supported yet!";
+		break;
+	case (int)ecEventType::Transition:
+		qDebug() << "EventType Transition is not supported yet!";
+		break;
+	default:
+		qDebug() << "EventType is not supported yet!";
+		break;
+	}
+
+	return bRtn;
+}
+
