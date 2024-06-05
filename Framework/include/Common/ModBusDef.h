@@ -12,6 +12,7 @@
 enum class ecMethodId
 {
 	None = -1,
+	System_Quit,
 	Read_VoltAmpeValue,
 	Read_RegisterAddress,
 	Read_RegisterName
@@ -33,5 +34,28 @@ enum class ecEventRun
 	RunNow,
 	SingleShot
 };
+
+enum class ecSceneId
+{
+	None = -1,
+	Window_Main,
+	Window_TCP,
+	Window_Serial
+};
+
+template<typename T>
+struct ModBusSize
+{
+	T m_width;
+	T m_height;
+
+	ModBusSize(ModBusSize& _size)
+	{
+		m_width = _size.m_width;
+		m_height = _size.m_height;
+	}
+};
+
+#define SCREEN_SIZE ModBusSize<double>
 
 extern std::string convertReceiverIdToString(const ecReceiverId& _receiverId);
