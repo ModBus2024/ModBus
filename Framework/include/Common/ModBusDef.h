@@ -4,6 +4,11 @@
 #define MODBUS_FPS 85
 #define MODBUS_MAIN_DELAYTIME 1/MODBUS_FPS
 
+#define BYTE_MAX	0xFF
+#define WORD_MAX	0xFFFF
+#define DWORD_MAX	0xFFFFFFFF
+#define QWORD_MAX	0xFFFFFFFFFFFFFFFF
+
 enum class ecMethodId
 {
 	None = -1,

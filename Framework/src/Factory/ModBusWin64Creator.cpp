@@ -25,5 +25,6 @@ ModBusApplication* ModBusWin64Creator::createApplication(int _argc, char** _argv
 
 void ModBusWin64Creator::destroyApplication()
 {
+	m_ModBusApp->onFinalize();
 	MOD_FREE_MEMORY(m_ModBusApp);
 }
