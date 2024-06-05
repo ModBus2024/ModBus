@@ -1,7 +1,7 @@
 #pragma once
 #include<Core/pch.h>
 
-class ModBusApplication : public QApplication
+class MOD_API ModBusApplication : public QApplication
 {
 	Q_OBJECT
 public:
