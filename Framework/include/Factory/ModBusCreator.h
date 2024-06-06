@@ -6,7 +6,7 @@ class ModBusApplication;
 class ModBusDevice;
 class ModBusMethod;
 class ModBusWindow;
-class Screen;
+class ModBusScreen;
 
 class MOD_API IModBusCreator
 {
@@ -17,11 +17,11 @@ public:
 	virtual	ModBusApplication* createApplication(int _argc, char** _argv) = 0;
 	virtual void destroyApplication() = 0;
 
-	//virtual Screen* createScreen() = 0;
-	//virtual void destroyScreen() = 0;
+	virtual ModBusScreen* createScreen() = 0;
+	virtual void destroyScreen() = 0;
 
-	//virtual ModBusMethod* createModBusMethod() = 0;
-	//virtual void destroyModBusMethod() = 0;
+	virtual ModBusMethod* createModBusMethod() = 0;
+	virtual void destroyModBusMethod(ModBusMethod*) = 0;
 
 	//virtual ModBusWindow* createModBusWindow() = 0;
 	//virtual void destroyModBusWindow() = 0;
