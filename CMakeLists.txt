@@ -9,6 +9,8 @@ set(CMAKE_AUTORCC ON)
 include_directories(
     ${CMAKE_SOURCE_DIR}/Framework/include
     ${CMAKE_SOURCE_DIR}/UI/include
+    ${CMAKE_SOURCE_DIR}/Service/include
+    ${CMAKE_SOURCE_DIR}/Service/
 )
 
 file(GLOB_RECURSE UI_SOURCES 
@@ -23,7 +25,7 @@ file(GLOB_RECURSE FRAMEWORK_SOURCES
 )
 
 file(GLOB_RECURSE SERVICE_SOURCES 
-    ${CMAKE_SOURCE_DIR}/Service/include/*.h
+    ${CMAKE_SOURCE_DIR}/Service/*.h
     ${CMAKE_SOURCE_DIR}/Service/src/*.cpp
 )
 
