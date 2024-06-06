@@ -49,13 +49,33 @@ struct ModBusSize
 	T m_width;
 	T m_height;
 
-	ModBusSize(ModBusSize& _size)
+	ModBusSize() : m_width(0), m_height(0) {}
+	ModBusSize(const T& _width, const T& _height) : m_width (_width), m_height (_height) {}
+	ModBusSize(const ModBusSize& _size)
 	{
 		m_width = _size.m_width;
 		m_height = _size.m_height;
 	}
+
+	const ModBusSize& operator=(const ModBusSize& _size)
+	{
+		m_width = _size.m_width;
+		m_height = _size.m_height;
+		return *this;
+	}
+
+	bool operator==(const ModBusSize& _size)
+	{
+		return ((m_width == _size.m_width) && (m_height == _size.m_height));
+	}
+
+	bool operator!=(const ModBusSize& _size)
+	{
+		return ((m_width != _size.m_width) || (m_height != _size.m_height));
+	}
 };
 
 #define SCREEN_SIZE ModBusSize<double>
+template struct ModBusSize<double>;
 
 extern std::string convertReceiverIdToString(const ecReceiverId& _receiverId);
