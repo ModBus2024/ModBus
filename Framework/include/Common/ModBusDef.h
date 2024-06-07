@@ -15,7 +15,8 @@ enum class ecMethodId
 	System_Quit,
 	Read_VoltAmpeValue,
 	Read_RegisterAddress,
-	Read_RegisterName
+	Read_RegisterName,
+	MAX
 };
 
 enum class ecReceiverId
@@ -40,7 +41,15 @@ enum class ecSceneId
 	None = -1,
 	Window_Main,
 	Window_TCP,
-	Window_Serial
+	Window_Serial,
+	MAX
+};
+
+enum class ecServiceType
+{
+	None = -1,
+	System,
+	MAX
 };
 
 template<typename T>

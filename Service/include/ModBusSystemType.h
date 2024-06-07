@@ -5,12 +5,8 @@
 	This header file contain all dataType belong to ModBusSystem
 */
 
-// Service layer
-namespace ModBus
+enum class ecSystemActionID
 {
-	enum class ecSystemActionID
-	{
-		None = -1,
-		Quit
-	};
-}
+	None = -1,
+	Quit
+};

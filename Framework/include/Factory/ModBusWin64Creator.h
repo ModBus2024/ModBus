@@ -10,7 +10,7 @@ public:
 	virtual	ModBusApplication* createApplication(int _argc, char** _argv) override;
 	virtual void destroyApplication() override;
 
-	virtual ModBusScreen* createScreen() override;
+	virtual void createScreen() override;
 	virtual void destroyScreen() override;
 
 	virtual ModBusMethod* createModBusMethod() override;

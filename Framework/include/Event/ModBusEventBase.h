@@ -11,6 +11,7 @@ enum class ecEventType
 };
 
 class IEventDispatcher;
+class IModBusEventReceiver;
 class MOD_API ModBusEventBase
 {
 public:

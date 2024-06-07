@@ -5,7 +5,7 @@
 class MOD_API ModBusEnumDeclare
 {
 public:
-	virtual ~ModBusEnumDeclare();
+	virtual ~ModBusEnumDeclare() = default;
 	static ModBusEnumDeclare* getInstance();
 	
 public:
@@ -24,5 +24,6 @@ protected:
 	std::unordered_map<std::string, ecMethodId> m_mapMethodId;
 
 private:
+	static ModBusEnumDeclare* m_pInstance;
 	ModBusEnumDeclare();
 };

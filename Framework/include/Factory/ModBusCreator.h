@@ -17,7 +17,7 @@ public:
 	virtual	ModBusApplication* createApplication(int _argc, char** _argv) = 0;
 	virtual void destroyApplication() = 0;
 
-	virtual ModBusScreen* createScreen() = 0;
+	virtual void createScreen() = 0;
 	virtual void destroyScreen() = 0;
 
 	virtual ModBusMethod* createModBusMethod() = 0;
@@ -34,3 +34,4 @@ protected:
 
 extern IModBusCreator* g_ModBusCreator;
 extern IModBusCreator* createModBusCreator();
+extern void destroyModBusCreator();

@@ -1,6 +1,7 @@
 #include<Factory/ModBusCreator.h>
 #include<Core/ModBusMain.h>
 #include<Core/ModBusApplication.h>
+#include<Core/ModBusScreen.h>
 #include<Timer/ModBusTimer.h>
 
 namespace Main
@@ -14,18 +15,18 @@ namespace Main
 			return false;
 		}
 
-		ModBusApplication* g_ModBusApp = g_ModBusCreator->createApplication(_argc, _argv);
+		ModBusApplication* pModBusApp = g_ModBusCreator->createApplication(_argc, _argv);
 		QTimer& timer = ModBusTimer::getInstance()->m_timer;
 
-		if (g_ModBusApp)
+		if (pModBusApp)
 		{
-			if (!g_ModBusApp->onInitialize())
+			if (!pModBusApp->onInitialize())
 			{
 				qDebug() << "Application init failed!\n";
 				return false;
 			}
 
-			QObject::connect(&timer, &QTimer::timeout, g_ModBusApp, &ModBusApplication::mainLoop);
+			QObject::connect(&timer, &QTimer::timeout, pModBusApp, &ModBusApplication::mainLoop);
 		}
 		else
 		{
@@ -47,7 +48,7 @@ namespace Main
 
 		if (nRtn == 0)
 		{
-			finalize();
+			finalize(_argc, _argv);
 		}
 		else
 		{
@@ -71,10 +72,21 @@ namespace Main
 		}
 	}
 
-	void finalize()
+	void finalize(int _argc, char** _argv)
 	{
-		qDebug() << "ModBusMain: Finalize function called!\n";
-		g_ModBusCreator->destroyApplication();
-		MOD_FREE_MEMORY(g_ModBusCreator);
+		ModBusApplication* pModBusApp = g_ModBusCreator->createApplication(_argc, _argv);
+		if (pModBusApp)
+		{
+			pModBusApp->onFinalize();
+			g_ModBusCreator->destroyApplication();
+		}
+
+		if (g_pScreen)
+		{
+			g_pScreen->onFinalize();
+			g_ModBusCreator->destroyScreen();
+		}
+
+		destroyModBusCreator();
 	}
 }

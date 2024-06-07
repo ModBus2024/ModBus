@@ -8,6 +8,7 @@ set(CMAKE_AUTORCC ON)
 
 include_directories(
     ${CMAKE_SOURCE_DIR}/Framework/include
+    ${CMAKE_SOURCE_DIR}/Framework
     ${CMAKE_SOURCE_DIR}/UI/include
     ${CMAKE_SOURCE_DIR}/Service/include
     ${CMAKE_SOURCE_DIR}/Service/
@@ -28,7 +29,6 @@ file(GLOB_RECURSE SERVICE_SOURCES
     ${CMAKE_SOURCE_DIR}/Service/*.h
     ${CMAKE_SOURCE_DIR}/Service/src/*.cpp
 )
-
 
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)

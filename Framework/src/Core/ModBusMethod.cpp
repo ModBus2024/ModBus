@@ -2,7 +2,7 @@
 
 bool ModBusMethod::onInitialize()
 {
-	// Do nothing at this time
+	m_bSceneChanged = false;
 	return true;
 }
 

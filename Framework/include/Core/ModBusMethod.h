@@ -87,5 +87,5 @@ protected:
 	
 protected:
 	MethodInfo m_prevMethodInfo;
-	bool m_bSceneChanged = false;
+	bool m_bSceneChanged;
 };

@@ -15,8 +15,7 @@ public:
 	virtual void dispatchEvent(ModBusEventBase*) override;
 
 public:
-	SystemControl* registerID();
-	bool action(const ModBus::ecSystemActionID& _actionID, const int& _arg1 = -1);
+	bool action(const int& _actionID, const int& _arg1 = -1) override;
 
 	// Service APIs
 	void shutDown();
