@@ -68,6 +68,8 @@ void ModBusEventHandler::onFinalize()
 		return;
 	}
 
+	m_receivers.clear();
+	std::list<IModBusEventReceiver*>().swap(m_receivers);
 	m_dispatcher->onFinalize();
 	MOD_FREE_MEMORY(m_dispatcher)
 }
