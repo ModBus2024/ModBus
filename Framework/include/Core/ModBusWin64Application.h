@@ -1,7 +1,8 @@
 #pragma once
 #include<Core/ModBusApplication.h>
+#include<MainWindow/mainwindow.h>
 
-class ModBusWin64Application : public ModBusApplication
+class MOD_API ModBusWin64Application : public ModBusApplication
 {
 public:
 	ModBusWin64Application(int _argc, char** _argv);
@@ -11,6 +12,15 @@ public:
 	virtual void onFinalize()	override;
 	virtual void onUpdate()		override;
 	virtual void onRendering()	override;
-	virtual void mainLoop()		override;
 	virtual int runMainLoop()	override;
+
+public slots:
+	virtual void mainLoop()		override;
+
+protected:
+	virtual bool onInitializePlatform() override;
+	virtual void onFinalizePlatform() override;
+
+private:
+	MainWindow* m_mainWindow;
 };

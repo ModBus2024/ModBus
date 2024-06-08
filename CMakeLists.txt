@@ -8,7 +8,10 @@ set(CMAKE_AUTORCC ON)
 
 include_directories(
     ${CMAKE_SOURCE_DIR}/Framework/include
+    ${CMAKE_SOURCE_DIR}/Framework
     ${CMAKE_SOURCE_DIR}/UI/include
+    ${CMAKE_SOURCE_DIR}/Service/include
+    ${CMAKE_SOURCE_DIR}/Service/
 )
 
 file(GLOB_RECURSE UI_SOURCES 
@@ -22,11 +25,16 @@ file(GLOB_RECURSE FRAMEWORK_SOURCES
     ${CMAKE_SOURCE_DIR}/Framework/src/*.cpp
 )
 
+file(GLOB_RECURSE SERVICE_SOURCES 
+    ${CMAKE_SOURCE_DIR}/Service/*.h
+    ${CMAKE_SOURCE_DIR}/Service/src/*.cpp
+)
 
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 
 add_subdirectory(Framework)
+add_subdirectory(Service)
 add_subdirectory(UI)
 
 
@@ -34,6 +42,7 @@ set(PROJECT_SOURCES
         main.cpp
         ${UI_SOURCES}
         ${FRAMEWORK_SOURCES}
+        ${SERVICE_SOURCES}
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -59,7 +68,7 @@ else()
     endif()
 endif()
 
-target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
+target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Framework Service UI)
 target_precompile_headers(${PROJECT_NAME} PUBLIC ${CMAKE_SOURCE_DIR}/Framework/include/Core/pch.h)
 
 set_target_properties(${PROJECT_NAME} PROPERTIES

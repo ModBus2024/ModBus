@@ -76,7 +76,6 @@ void ModBusEventDispatcher::addEvent(const ecReceiverId& _receiverId, ModBusEven
 		}
 
 		MOD_FREE_MEMORY(_event)
-		MOD_FREE_MEMORY_ARR(receivers)
 		receivers.clear();
 		std::list<IModBusEventReceiver*>().swap(receivers);
 	}
@@ -136,7 +135,10 @@ void ModBusEventDispatcher::clearEvent()
 	{
 		for (auto eventCommand : m_eventCommands)
 		{
-			MOD_FREE_MEMORY(eventCommand.m_event);
+			if (eventCommand.m_event)
+			{
+				MOD_FREE_MEMORY(eventCommand.m_event);
+			}
 		}
 		m_eventCommands.clear();
 		std::list<EventCommand>().swap(m_eventCommands);
@@ -144,10 +146,6 @@ void ModBusEventDispatcher::clearEvent()
 
 	if (!m_playingCommands.empty())
 	{
-		for (auto playingCommand : m_playingCommands)
-		{
-			MOD_FREE_MEMORY(playingCommand.m_event);
-		}
 		m_playingCommands.clear();
 		std::list<EventCommand>().swap(m_playingCommands);
 	}

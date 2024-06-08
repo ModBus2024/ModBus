@@ -12,6 +12,12 @@ public:
 	virtual void onFinalize()	= 0;
 	virtual void onUpdate()		= 0;
 	virtual void onRendering()	= 0;
-	virtual void mainLoop()		= 0;
 	virtual int runMainLoop()	= 0;
+
+public:
+	virtual void mainLoop()		= 0;
+
+protected:
+	virtual bool onInitializePlatform() = 0;
+	virtual void onFinalizePlatform() = 0;
 };

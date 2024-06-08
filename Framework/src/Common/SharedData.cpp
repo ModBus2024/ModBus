@@ -1,0 +1,29 @@
+#include<Common/SharedData.h>
+
+ModBusSharedData* ModBusSharedData::m_pInstance = nullptr;
+
+ModBusSharedData* ModBusSharedData::getInstance()
+{
+	if (!m_pInstance)
+	{
+		m_pInstance = new ModBusSharedData();
+	}
+
+	return m_pInstance;
+}
+
+bool ModBusSharedData::initialize()
+{
+	m_bQuitProgram = false;
+	return true;
+}
+
+void ModBusSharedData::setTerminateProgramStatus(bool _status)
+{
+	m_bQuitProgram = _status;
+}
+
+bool ModBusSharedData::getTerminateProgramStatus()
+{
+	return m_bQuitProgram;
+}

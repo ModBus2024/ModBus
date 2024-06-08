@@ -11,10 +11,12 @@ enum class ecEventType
 };
 
 class IEventDispatcher;
+class IModBusEventReceiver;
 class MOD_API ModBusEventBase
 {
 public:
 	friend class IEventDispatcher;
+	friend class IModBusEventReceiver;
 	virtual ~ModBusEventBase() = default;
 	MOD_FORCE_INLINE virtual std::string getName() { return m_name; }
 	MOD_FORCE_INLINE virtual ecEventType getType() { return m_type; }

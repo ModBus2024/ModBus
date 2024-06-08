@@ -1,29 +1,92 @@
+#include<ModBus.h>
 #include<Core/ModBusWin64Application.h>
+#include<Core/ModBusWin64Screen.h>
 #include<Timer/ModBusTimer.h>
+#include<Event/ModBusEventHandler.h>
+#include<Event/ModBusMethodEvent.h>
+#include<Common/ModBusEnumDeclare.h>
 #include<Common/ModBusDef.h>
+#include<Common/SharedData.h>
 
 ModBusWin64Application::ModBusWin64Application(int _argc, char** _argv) :
 	ModBusApplication(_argc, _argv)
 {
-
+	m_mainWindow = nullptr;
 }
 
 bool ModBusWin64Application::onInitialize()
 {
 	// Init everythings here ...
 	qDebug() << "Running main application initialize";
+
+	if (!ModBusEnumDeclare::getInstance()->onInitialize())
+	{
+		qDebug() << "Failed to init Enum declare!";
+		return false;
+	}
+
+	if (!ModBusEventHandler::getInstance()->onInitialize())
+	{
+		qDebug() << "Failed to init event handler!";
+		return false;
+	}
+
+	g_ModBusCreator->createScreen();
+
+	if (g_pScreen)
+	{
+		if (!g_pScreen->onInitialize())
+		{
+			qDebug() << "Failed to init ModBus Screen!";
+			return false;
+		}
+	}
+
+	if (!this->onInitializePlatform())
+	{
+		qDebug() << "Failed to init Platform!";
+		return false;
+	}
+
+	m_mainWindow = new MainWindow();
+
 	return true;
+}
+
+bool ModBusWin64Application::onInitializePlatform()
+{
+	if (!createService())
+	{
+		qDebug() << "Failed to create Service!";
+		return false;
+	}
+
+	if (!initService())
+	{
+		qDebug() << "Failed to init Service!";
+		return false;
+	}
+	return true;
+}
+
+void ModBusWin64Application::onFinalizePlatform()
+{
+	destroyService();
 }
 
 void ModBusWin64Application::onFinalize()
 {
-	qDebug() << "Free memories...";
+	ModBusEventHandler::getInstance()->onFinalize();
+	this->onFinalizePlatform();
 }
 
 void ModBusWin64Application::onUpdate()
 {
-	// All modules updates here.
-	qDebug() << "Updating application plaform...";
+	// Update Event Handler
+	ModBusEventHandler::getInstance()->dispatchEvent();
+
+	// Update screen
+	g_pScreen->onUpdate();
 }
 
 void ModBusWin64Application::onRendering()
@@ -34,6 +97,10 @@ void ModBusWin64Application::onRendering()
 
 void ModBusWin64Application::mainLoop()
 {
+	if (ModBusSharedData::getInstance()->getTerminateProgramStatus())
+	{
+		this->quit();
+	}
 	onUpdate();
 	onRendering();
 }
@@ -41,5 +108,6 @@ void ModBusWin64Application::mainLoop()
 int ModBusWin64Application::runMainLoop()
 {
 	ModBusTimer::getInstance()->m_timer.start(MODBUS_MAIN_DELAYTIME);
+	m_mainWindow->show();
 	return exec();
 }
