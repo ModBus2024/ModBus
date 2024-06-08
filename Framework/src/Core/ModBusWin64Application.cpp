@@ -11,7 +11,7 @@
 ModBusWin64Application::ModBusWin64Application(int _argc, char** _argv) :
 	ModBusApplication(_argc, _argv)
 {
-
+	m_mainWindow = nullptr;
 }
 
 bool ModBusWin64Application::onInitialize()
@@ -48,6 +48,8 @@ bool ModBusWin64Application::onInitialize()
 		return false;
 	}
 
+	m_mainWindow = new MainWindow();
+
 	return true;
 }
 
@@ -58,14 +60,24 @@ bool ModBusWin64Application::onInitializePlatform()
 		qDebug() << "Failed to create Service!";
 		return false;
 	}
+
+	if (!initService())
+	{
+		qDebug() << "Failed to init Service!";
+		return false;
+	}
 	return true;
+}
+
+void ModBusWin64Application::onFinalizePlatform()
+{
+	destroyService();
 }
 
 void ModBusWin64Application::onFinalize()
 {
 	ModBusEventHandler::getInstance()->onFinalize();
-	g_pScreen->onFinalize();
-	g_ModBusCreator->destroyScreen();
+	this->onFinalizePlatform();
 }
 
 void ModBusWin64Application::onUpdate()
@@ -96,18 +108,6 @@ void ModBusWin64Application::mainLoop()
 int ModBusWin64Application::runMainLoop()
 {
 	ModBusTimer::getInstance()->m_timer.start(MODBUS_MAIN_DELAYTIME);
+	m_mainWindow->show();
 	return exec();
-}
-
-void ModBusWin64Application::keyPressEvent(QKeyEvent* event)
-{
-	switch (event->key())
-	{
-	case Qt::Key::Key_Escape:
-		ModBusEventHandler::getInstance()->addEvent(ecReceiverId::Screen, new ModBusMethodEvent(ecMethodId::System_Quit));
-		break;
-	default:
-		ModBusApplication::keyPressEvent(event);
-		break;
-	}
 }

@@ -1,5 +1,6 @@
 #pragma once
 #include<Core/ModBusApplication.h>
+#include<MainWindow/mainwindow.h>
 
 class MOD_API ModBusWin64Application : public ModBusApplication
 {
@@ -17,6 +18,9 @@ public slots:
 	virtual void mainLoop()		override;
 
 protected:
-	void keyPressEvent(QKeyEvent* event) override;
 	virtual bool onInitializePlatform() override;
+	virtual void onFinalizePlatform() override;
+
+private:
+	MainWindow* m_mainWindow;
 };
