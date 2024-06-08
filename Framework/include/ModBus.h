@@ -16,4 +16,6 @@ namespace ModBus
 extern ModBusService* getServicePtr(const ecServiceType& _serviceType);
 extern bool addServicePtr(ModBusService* _service);
 extern bool createService();
+extern bool initService();
+extern void destroyService();
 extern std::unordered_map<ecServiceType, ModBusService*> g_servicePtrList;
