@@ -3,6 +3,7 @@
 #include<Core/ModBusApplication.h>
 #include<Core/ModBusScreen.h>
 #include<Timer/ModBusTimer.h>
+#include <Common/ModBusLoggerDef.h>
 
 namespace Main
 {
@@ -11,7 +12,7 @@ namespace Main
 		createModBusCreator();
 		if (!g_ModBusCreator)
 		{
-			qDebug() << "Create ModBusCreator failed!\n";
+			MODBUSLOG_ERROR ("Create ModBusCreator failed!\n");
 			return false;
 		}
 
@@ -22,7 +23,7 @@ namespace Main
 		{
 			if (!pModBusApp->onInitialize())
 			{
-				qDebug() << "Application init failed!\n";
+				MODBUSLOG_ERROR ("Application init failed!\n");
 				return false;
 			}
 
@@ -30,7 +31,7 @@ namespace Main
 		}
 		else
 		{
-			qDebug() << "Get ModBusApplication failed!\n";
+			MODBUSLOG_ERROR ("Get ModBusApplication failed!\n");
 			return false;
 		}
 
@@ -41,7 +42,7 @@ namespace Main
 	{
 		if (!initialize(_argc, _argv))
 		{
-			qDebug() << "ModBusMain: Initialize failed!\n";
+			MODBUSLOG_ERROR ("ModBusMain: Initialize failed!\n");
 		}
 
 		int nRtn = runMainLoop(_argc, _argv);
@@ -52,7 +53,7 @@ namespace Main
 		}
 		else
 		{
-			qDebug() << "ModBusMain: Something is wrong in runMainLoop!\n";
+			MODBUSLOG_ERROR ("ModBusMain: Something is wrong in runMainLoop!");
 		}
 
 		return nRtn;
@@ -67,7 +68,7 @@ namespace Main
 		}
 		else
 		{
-			qDebug() << "ModBusMain: Get ModBusApplication failed!\n";
+			MODBUSLOG_ERROR ("ModBusMain: Get ModBusApplication failed!");
 			return -1;
 		}
 	}

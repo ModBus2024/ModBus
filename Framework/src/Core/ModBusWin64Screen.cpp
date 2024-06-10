@@ -3,6 +3,7 @@
 #include<Event/ModBusMethodEvent.h>
 #include<Factory/ModBusCreator.h>
 #include<Core/ModBusMethod.h>
+#include <Common/ModBusLoggerDef.h>
 
 ModBusWin64Screen::ModBusWin64Screen(const SCREEN_SIZE& _size) :
 	ModBusScreen(_size)
@@ -14,7 +15,7 @@ bool ModBusWin64Screen::onInitialize(ModBusSceneController* _externalSceneContro
 {
 	if (!ModBusEventHandler::getInstance()->addReceiver(this))
 	{
-		qDebug() << "Failed to register ModBusScreen to receiver list";
+		MODBUSLOG_ERROR ("Failed to register ModBusScreen to receiver list");
 		return false;
 	}
 
@@ -24,13 +25,13 @@ bool ModBusWin64Screen::onInitialize(ModBusSceneController* _externalSceneContro
 	{
 		if (!m_pModBusMethod->onInitialize())
 		{
-			qDebug() << "Failed to init ModBusMethod!";
+			MODBUSLOG_ERROR ("Failed to init ModBusMethod!");
 			return false;
 		}
 	}
 	else
 	{
-		qDebug() << "Failed to create ModBusMethod!";
+		MODBUSLOG_ERROR ("Failed to create ModBusMethod!");
 		return false;
 	}
 
@@ -41,7 +42,7 @@ void ModBusWin64Screen::onFinalize()
 {
 	if (!ModBusEventHandler::getInstance()->removeReceiver(this))
 	{
-		qDebug() << "Failed to unregister ModBusScreen from receiver list!";
+		MODBUSLOG_ERROR ("Failed to unregister ModBusScreen from receiver list!");
 	}
 	if (!m_pModBusMethod)
 	{
@@ -64,7 +65,7 @@ void ModBusWin64Screen::dispatchEvent(ModBusEventBase* _event)
 {
 	if (!_event || ecEventType::None == _event->getType())
 	{
-		qDebug() << "Event is invalid";
+		MODBUSLOG_ERROR ("Event is invalid");
 		return;
 	}
 
@@ -78,7 +79,7 @@ void ModBusWin64Screen::dispatchEvent(ModBusEventBase* _event)
 			}
 			else
 			{
-				qDebug() << "Failed to get ModBusMethodEvent!";
+				MODBUSLOG_ERROR ("Failed to get ModBusMethodEvent!");
 				return;
 			}
 		break;
@@ -93,6 +94,6 @@ void ModBusWin64Screen::dispatchMethodEvent(ModBusMethodEvent* _methodEvent)
 	}
 	else
 	{
-		qDebug() << "MethodEvent is invalid!";
+		MODBUSLOG_ERROR ("MethodEvent is invalid!");
 	}
 }
