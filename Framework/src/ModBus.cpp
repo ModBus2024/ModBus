@@ -11,8 +11,6 @@ ModBusService* getServicePtr(const ecServiceType& _serviceType)
 		return (*iter).second;
 	}
 
-
-
 	MODBUSLOG_FATAL("Cannot find service in serviceList");
 	return nullptr;
 }
@@ -83,8 +81,6 @@ void destroyService()
 			MOD_FREE_MEMORY(servicePtr.second);
 		}
 	}
-
-
 
 	// Clear service map
 	g_servicePtrList.clear();

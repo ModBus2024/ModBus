@@ -1,14 +1,14 @@
 #include<Common/ModBusLoggerDef.h>
 #include<Factory/ModBusCreator.h>
 
-
-std::string getCurrentTime()
-{
-	std::time_t now = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
-	std::string strTime(30, '\0');
-	std::strftime(&strTime[0], strTime.size(), "%Y-%m-%d %H:%M:%S", std::localtime(&now));
-	return strTime;
-}
+/*Get current time*/
+//std::string getCurrentTime()
+//{
+//	std::time_t now = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
+//	std::string strTime(30, '\0');
+//	std::strftime(&strTime[0], strTime.size(), "%Y-%m-%d %H:%M:%S", std::localtime(&now));
+//	return strTime;
+//}
 
 bool ParseSingleLine(const char*& _pMultiLine, char* pBuffer, long _nLimitLen)
 {
@@ -97,7 +97,7 @@ void printModBusLog(ecModBusLevelType _level, const char* /*file*/, const char* 
 	ecModBusLevelType eLevelTemp = _level;
 
 	std::string currentTime = getCurrentTime();
-	sprintf(LogHeaderA, "%s [%-100.100s: %4u]", currentTime.c_str(), _function, _line);
+	sprintf(LogHeaderA, "[%-60.60s:%4u]", /*currentTime.c_str(),*/ _function, _line);
 
 	va_start(varg, _format);
 	_vsnwprintf(LogMessageW, 2046, _format, varg);
@@ -113,8 +113,8 @@ void printModBusLog(ecModBusLevelType _level, const char* /*file*/, const char* 
 	long   HeaderLen;
 	ecModBusLevelType eLevelTemp = _level;
 
-	std::string currentTime = getCurrentTime();
-	sprintf(LogHeaderA, "%s [%-60.60s: %4u]", currentTime.c_str(), _function, _line);
+	//std::string currentTime = getCurrentTime();
+	sprintf(LogHeaderA, "[%-60.60s:%4u]", /*currentTime.c_str(),*/ _function, _line);
 
 	HeaderLen = (long)strlen(LogHeaderA);
 
@@ -191,39 +191,39 @@ void ModBusLogger::printLog(ecModBusLevelType _level, const char* _message)
 	}
 }
 
-ModBusFunctionChecker::ModBusFunctionChecker(const char* _file, const char* _function) : m_fileName(nullptr), m_functionName(nullptr)
-{
-	if (ModBusLogger::getInstance().useDetailDebugLogging())
-	{
-		m_fileName = _file;
-		m_functionName = _function;
-	}
-}
-
-ModBusFunctionChecker::~ModBusFunctionChecker()
-{
-	if (ModBusLogger::getInstance().useDetailDebugLogging())
-	{
-		if ((nullptr != m_fileName) && (nullptr != m_functionName))
-		{
-			char logMessage[2048] = { static_cast<char>(0), };
-			sprintf(logMessage, "Function Exit - %s, %s", m_fileName, m_functionName);
-			ModBusLogger::getInstance().printLog(ecModBusLevelType::LOG_LEVEL_INFO, logMessage);
-		}
-	}
-}
-
-void ModBusFunctionChecker::writeLog()
-{
-	if (ModBusLogger::getInstance().useDetailDebugLogging())
-	{
-		if ((nullptr != m_fileName) && (nullptr != m_functionName))
-		{
-			char logMessage[2048] = { static_cast<char>(0), };
-			sprintf(logMessage, "Function Entry - %s, %s", m_fileName, m_functionName);
-			ModBusLogger::getInstance().printLog(ecModBusLevelType::LOG_LEVEL_INFO, logMessage);
-		}
-	}
-}
-
+//ModBusFunctionChecker::ModBusFunctionChecker(const char* _file, const char* _function) : m_fileName(nullptr), m_functionName(nullptr)
+//{
+//	if (ModBusLogger::getInstance().useDetailDebugLogging())
+//	{
+//		m_fileName = _file;
+//		m_functionName = _function;
+//	}
+//}
+//
+//ModBusFunctionChecker::~ModBusFunctionChecker()
+//{
+//	if (ModBusLogger::getInstance().useDetailDebugLogging())
+//	{
+//		if ((nullptr != m_fileName) && (nullptr != m_functionName))
+//		{
+//			char logMessage[2048] = { static_cast<char>(0), };
+//			sprintf(logMessage, "Function Exit - %s, %s", m_fileName, m_functionName);
+//			ModBusLogger::getInstance().printLog(ecModBusLevelType::LOG_LEVEL_INFO, logMessage);
+//		}
+//	}
+//}
+//
+//void ModBusFunctionChecker::writeLog()
+//{
+//	if (ModBusLogger::getInstance().useDetailDebugLogging())
+//	{
+//		if ((nullptr != m_fileName) && (nullptr != m_functionName))
+//		{
+//			char logMessage[2048] = { static_cast<char>(0), };
+//			sprintf(logMessage, "Function Entry - %s, %s", m_fileName, m_functionName);
+//			ModBusLogger::getInstance().printLog(ecModBusLevelType::LOG_LEVEL_INFO, logMessage);
+//		}
+//	}
+//}
+//
 

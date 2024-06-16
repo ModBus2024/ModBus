@@ -3,16 +3,12 @@
 #include<Common/SharedData.h>
 #include <Common/ModBusLoggerDef.h>
 
-
-
 SystemService::SystemService() :
 	ModBusService()
 {
 	m_pSystemControl = nullptr;
 	m_serviceId = ecServiceType::System;
 }
-
-
 
 SystemService::~SystemService()
 {
@@ -23,14 +19,10 @@ SystemService::~SystemService()
 	}
 }
 
-
-
 bool SystemService::action(const int& _actionID, const int& _arg1)
 {
 	bool bRtn = false;
 	ecSystemActionID actionID = static_cast<ecSystemActionID>(_actionID);
-
-
 
 	switch (actionID)
 	{
@@ -42,12 +34,8 @@ bool SystemService::action(const int& _actionID, const int& _arg1)
 		break;
 	}
 
-
-
 	return bRtn;
 }
-
-
 
 bool SystemService::onInitialize()
 {
@@ -57,15 +45,12 @@ bool SystemService::onInitialize()
 		m_pSystemControl = new SystemControl();
 	}
 
-
-
 	if (!m_pSystemControl->onInitialize())
 	{
 		MODBUSLOG_ERROR("Failed to init SystemControl!");
 		return bRtn;
 	}
 }
-
 
 
 void SystemService::onFinalize()
@@ -76,14 +61,10 @@ void SystemService::onFinalize()
 	}
 }
 
-
-
 void SystemService::update()
 {
 	// Nothing to do at this momment
 }
-
-
 
 void SystemService::dispatchEvent(ModBusEventBase* _event)
 {
