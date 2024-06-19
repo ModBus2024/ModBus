@@ -96,7 +96,7 @@ void printModBusLog(ecModBusLevelType _level, const char* /*file*/, const char* 
 	wchar_t LogMessageW[2048] = { static_cast<wchar_t>(0), };
 	ecModBusLevelType eLevelTemp = _level;
 
-	std::string currentTime = getCurrentTime();
+    //std::string currentTime = getCurrentTime();
 	sprintf(LogHeaderA, "[%-60.60s:%4u]", /*currentTime.c_str(),*/ _function, _line);
 
 	va_start(varg, _format);
