@@ -1,19 +1,17 @@
-#ifndef MAINWINDOW_H
-#define MAINWINDOW_H
-
+#pragma once
 #include<Core/pch.h>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
 
-class MainWindow : public QMainWindow
+class ModBusMainWindow : public QMainWindow
 {
     Q_OBJECT
 
 public:
-    MainWindow(QWidget *parent = nullptr);
-    ~MainWindow();
+    ModBusMainWindow(QWidget *parent = nullptr);
+    ~ModBusMainWindow();
 
 protected:
     void keyPressEvent(QKeyEvent* event) override;
@@ -21,4 +19,3 @@ protected:
 private:
     Ui::MainWindow *ui;
 };
-#endif // MAINWINDOW_H

@@ -1,16 +1,16 @@
-#include<MainWindow/mainwindow.h>
+#include<Windows/ModBusMainWindow.h>
 #include<Event/ModBusEventHandler.h>
 #include<Event/ModBusMethodEvent.h>
 #include "./ui_mainwindow.h"
 
-MainWindow::MainWindow(QWidget *parent)
+ModBusMainWindow::ModBusMainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
 }
 
-void MainWindow::keyPressEvent(QKeyEvent* event)
+void ModBusMainWindow::keyPressEvent(QKeyEvent* event)
 {
 	switch (event->key())
 	{
@@ -23,7 +23,7 @@ void MainWindow::keyPressEvent(QKeyEvent* event)
 	}
 }
 
-MainWindow::~MainWindow()
+ModBusMainWindow::~ModBusMainWindow()
 {
     if (ui)
     {
