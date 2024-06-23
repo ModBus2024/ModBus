@@ -49,7 +49,7 @@ bool ModBusWin64Application::onInitialize()
 		return false;
 	}
 
-	m_mainWindow = new MainWindow();
+	m_mainWindow = new ModBusMainWindow();
 
 	return true;
 }
