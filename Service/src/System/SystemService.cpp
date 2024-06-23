@@ -1,10 +1,9 @@
-#include<System/SystemService.h>
-#include<System/SystemControl.h>
-#include<Common/SharedData.h>
+#include <System/SystemService.h>
+#include <System/SystemControl.h>
+#include <Common/SharedData.h>
 #include <Common/ModBusLoggerDef.h>
 
-SystemService::SystemService() :
-	ModBusService()
+SystemService::SystemService() : ModBusService()
 {
 	m_pSystemControl = nullptr;
 	m_serviceId = ecServiceType::System;
@@ -19,7 +18,7 @@ SystemService::~SystemService()
 	}
 }
 
-bool SystemService::action(const int& _actionID, const int& _arg1)
+bool SystemService::action(const int &_actionID, const int &_arg1)
 {
 	bool bRtn = false;
 	ecSystemActionID actionID = static_cast<ecSystemActionID>(_actionID);
@@ -58,7 +57,6 @@ bool SystemService::onInitialize()
 	return true;
 }
 
-
 void SystemService::onFinalize()
 {
 	if (m_pSystemControl)
@@ -72,7 +70,7 @@ void SystemService::update()
 	// Nothing to do at this momment
 }
 
-void SystemService::dispatchEvent(ModBusEventBase* _event)
+void SystemService::dispatchEvent(ModBusEventBase *_event)
 {
 	if (!_event || ecEventType::None == _event->getType())
 	{
@@ -80,5 +78,3 @@ void SystemService::dispatchEvent(ModBusEventBase* _event)
 		return;
 	}
 }
-
-
