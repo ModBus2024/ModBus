@@ -1,5 +1,6 @@
 #include<Event/ModBusEventDispatcher.h>
 #include<Event/ModBusMethodEvent.h>
+#include <Common/ModBusLoggerDef.h>
 
 IModBusEventDispatcher::IModBusEventDispatcher() :
 	m_eventCommands(),
@@ -29,7 +30,7 @@ void ModBusEventDispatcher::addEvent(const ecReceiverId& _receiverId, ModBusEven
 {
 	if (!_event)
 	{
-		qDebug() << "[Added event failed] Event is NULL!";
+		MODBUSLOG_ERROR ("[Added event failed] Event is NULL!");
 		return;
 	}
 	
@@ -72,7 +73,7 @@ void ModBusEventDispatcher::addEvent(const ecReceiverId& _receiverId, ModBusEven
 		{
 			std::stringstream ss;
 			ss << "There is no receivers match receiverId " << convertReceiverIdToString(_receiverId) << " !\n";
-			qDebug() << ss.str().c_str();
+			MODBUSLOG_INFO (ss.str().c_str());
 		}
 
 		MOD_FREE_MEMORY(_event)
@@ -81,7 +82,7 @@ void ModBusEventDispatcher::addEvent(const ecReceiverId& _receiverId, ModBusEven
 	}
 	else
 	{
-		qDebug() << "[Added event failed] EventRun is not supported!";
+		MODBUSLOG_ERROR ("[Added event failed] EventRun is not supported!");
 		MOD_FREE_MEMORY(_event);
 	}
 }
@@ -104,7 +105,7 @@ void ModBusEventDispatcher::dispatchEvent()
 	{
 		if (!eventCommand.m_event)
 		{
-			qDebug() << "Event is NULL!";
+			MODBUSLOG_ERROR ("Event is NULL!");
 			continue;
 		}
 
@@ -122,7 +123,7 @@ void ModBusEventDispatcher::dispatchEvent()
 		{
 			std::stringstream ss;
 			ss << "There is no receivers match receiverId " << convertReceiverIdToString(eventCommand.m_receiverId) << " !\n";
-			qDebug() << ss.str().c_str();
+			MODBUSLOG_INFO (ss.str().c_str());
 		}
 		MOD_FREE_MEMORY(eventCommand.m_event)
 	}
@@ -156,7 +157,7 @@ bool ModBusEventDispatcher::checkEventList(const ecReceiverId& _recevierId, cons
 	bool bRtn = false;
 	if (ecReceiverId::None == _recevierId || ecEventType::None == _eventType)
 	{
-		qDebug() << "Invalid ReceiverId or EventType";
+		MODBUSLOG_ERROR ("Invalid ReceiverId or EventType");
 		return bRtn;
 	}
 
@@ -182,23 +183,23 @@ bool ModBusEventDispatcher::checkEventList(const ecReceiverId& _recevierId, cons
 					}
 					else
 					{
-						qDebug() << "Convert to method event failed!";
+						MODBUSLOG_ERROR ("Convert to method event failed!");
 					}
 				}
 			}
 		}
 		break;
 	case (int)ecEventType::Popup:
-		qDebug() << "EventType Popup is not supported yet!";
+		MODBUSLOG_ERROR ("EventType Popup is not supported yet!");
 		break;
 	case (int)ecEventType::Notify:
-		qDebug() << "EventType Notify is not supported yet!";
+		MODBUSLOG_ERROR ("EventType Notify is not supported yet!");
 		break;
 	case (int)ecEventType::Transition:
-		qDebug() << "EventType Transition is not supported yet!";
+		MODBUSLOG_ERROR ("EventType Transition is not supported yet!");
 		break;
 	default:
-		qDebug() << "EventType is not supported yet!";
+		MODBUSLOG_ERROR ("EventType is not supported yet!");
 		break;
 	}
 

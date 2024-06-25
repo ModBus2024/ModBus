@@ -1,4 +1,5 @@
 #include<Common/ModBusEnumDeclare.h>
+#include <Common/ModBusLoggerDef.h>
 
 ModBusEnumDeclare* ModBusEnumDeclare::m_pInstance = nullptr;
 
@@ -24,13 +25,13 @@ bool ModBusEnumDeclare::onInitialize()
 {
 	if (!initializeSceneId())
 	{
-		qDebug() << "Failed to init SceneId's map!";
+		MODBUSLOG_ERROR ("Failed to init SceneId's map!");
 		return false;
 	}
 
 	if (!initializeMethodId())
 	{
-		qDebug() << "Failed to init MethodId's map!";
+		MODBUSLOG_ERROR ("Failed to init MethodId's map!");
 		return false;
 	}
 
@@ -116,7 +117,7 @@ std::string ModBusEnumDeclare::convertToSceneString(const ecSceneId& _sceneId)
 		return (*iter).second;
 	}
 	
-	qDebug() << "SceneId is invalid!";
+	MODBUSLOG_ERROR ("SceneId is invalid!");
 	return "";
 }
 
@@ -129,7 +130,7 @@ ecSceneId ModBusEnumDeclare::convertToSceneId(std::string _sceneString)
 		return (*iter).second;
 	}
 	
-	qDebug() << "SceneString is invalid!";
+	MODBUSLOG_ERROR ("SceneString is invalid!");
 	return ecSceneId::None;
 
 }
@@ -143,7 +144,7 @@ std::string ModBusEnumDeclare::convertToMethodString(const ecMethodId& _methodId
 		return (*iter).second;
 	}
 	
-	qDebug() << "MethodId is invalid!";
+	MODBUSLOG_ERROR ("MethodId is invalid!");
 	return "";
 }
 
@@ -156,6 +157,6 @@ ecMethodId ModBusEnumDeclare::convertToMethodId(const std::string& _methodString
 		return (*iter).second;
 	}
 	
-	qDebug() << "MethodString is invalid!";
+	MODBUSLOG_ERROR ("MethodString is invalid!");
 	return ecMethodId::None;
 }

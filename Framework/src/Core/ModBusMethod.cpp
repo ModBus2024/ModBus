@@ -1,4 +1,5 @@
 #include<Core/ModBusMethod.h>
+#include <Common/ModBusLoggerDef.h>
 
 bool ModBusMethod::onInitialize()
 {
@@ -37,7 +38,7 @@ bool ModBusMethod::runMethod(const ecMethodId& _methodId, const std::string& _ob
 	}
 	else
 	{
-		qDebug() << "MethodId is requested again with too short interval!";
+		MODBUSLOG_WARNING ("MethodId is requested again with too short interval!");
 		return false;
 	}
 }

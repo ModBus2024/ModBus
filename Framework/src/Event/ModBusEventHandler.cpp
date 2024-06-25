@@ -1,5 +1,6 @@
 #include<Event/ModBusEventHandler.h>
 #include<Event/ModBusEventDispatcher.h>
+#include <Common/ModBusLoggerDef.h>
 
 std::string convertReceiverIdToString(const ecReceiverId& _receiverId)
 {
@@ -16,7 +17,7 @@ std::string convertReceiverIdToString(const ecReceiverId& _receiverId)
 		result = "Scene";
 		break;
 	default:
-		qDebug() << "ReceiverId is None or not supported";
+		MODBUSLOG_FATAL ("ReceiverId is None or not supported");
 		break;
 	}
 
@@ -46,14 +47,14 @@ bool ModBusEventHandler::onInitialize()
 		m_dispatcher = new ModBusEventDispatcher();
 		if (!m_dispatcher)
 		{
-			qDebug() << "Failed to create dispatcher!";
+			MODBUSLOG_ERROR ("Failed to create dispatcher!");
 			return false;
 		}
 	}
 
 	if (!m_dispatcher->onInitialize())
 	{
-		qDebug() << "Failed to initialize dispatcher!";
+		MODBUSLOG_ERROR ("Failed to initialize dispatcher!");
 		return false;
 	}
 	
@@ -64,7 +65,7 @@ void ModBusEventHandler::onFinalize()
 {
 	if (!m_dispatcher)
 	{
-		qDebug() << "Dispatcher is NULL!";
+		MODBUSLOG_ERROR ("Dispatcher is NULL!");
 		return;
 	}
 
@@ -78,7 +79,7 @@ void ModBusEventHandler::addEvent(const ecReceiverId& _receiverId, ModBusEventBa
 {
 	if (!m_dispatcher)
 	{
-		qDebug() << "Dispatcher is NULL!";
+		MODBUSLOG_ERROR ("Dispatcher is NULL!");
 		return;
 	}
 
@@ -89,7 +90,7 @@ void ModBusEventHandler::dispatchEvent()
 {
 	if (!m_dispatcher)
 	{
-		qDebug() << "Dispatcher is NULL!";
+		MODBUSLOG_ERROR ("Dispatcher is NULL!");
 		return;
 	}
 
@@ -112,7 +113,7 @@ void ModBusEventHandler::clearEvent()
 {
 	if (!m_dispatcher)
 	{
-		qDebug() << "Dispatcher is NULL!";
+		MODBUSLOG_ERROR ("Dispatcher is NULL!");
 		return;
 	}
 
@@ -124,7 +125,7 @@ bool ModBusEventHandler::addReceiver(IModBusEventReceiver* _receiver)
 	bool bRtn = false;
 	if (!_receiver || ecReceiverId::None == _receiver->getRecevierId())
 	{
-		qDebug() << "Receiver is invalid!";
+		MODBUSLOG_ERROR ("Receiver is invalid!");
 		return bRtn;
 	}
 
@@ -136,7 +137,7 @@ bool ModBusEventHandler::addReceiver(IModBusEventReceiver* _receiver)
 	}
 	else
 	{
-		qDebug() << "Receiver is already existed!";
+		MODBUSLOG_FATAL ("Receiver is already existed!");
 	}
 	return bRtn;
 }
@@ -150,6 +151,6 @@ bool ModBusEventHandler::removeReceiver(IModBusEventReceiver* _receiver)
 		return true;
 	}
 
-	qDebug() << "Recevier is not existed!";
+	MODBUSLOG_ERROR ("Recevier is not existed!");
 	return false;
 }

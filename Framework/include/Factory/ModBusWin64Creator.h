@@ -21,4 +21,9 @@ public:
 
 	//virtual ModBusDevice* createModBusDevice() override;
 	//virtual void destroyModBusDevice() override;
+
+	virtual IModBusExternalLogger* createModBusExternalLogger() override;
+	virtual void destroyModBusExternalLogger(IModBusExternalLogger* _externalLogger) override;
+
+
 };

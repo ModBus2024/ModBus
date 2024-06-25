@@ -1,4 +1,5 @@
 #include<ModBus.h>
+#include <Common/ModBusLoggerDef.h>
 
 std::unordered_map<ecServiceType, ModBusService*> g_servicePtrList;
 
@@ -10,7 +11,7 @@ ModBusService* getServicePtr(const ecServiceType& _serviceType)
 		return (*iter).second;
 	}
 
-	qDebug() << "Cannot find service in serviceList";
+	MODBUSLOG_FATAL("Cannot find service in serviceList");
 	return nullptr;
 }
 
@@ -20,7 +21,7 @@ bool addServicePtr(ModBusService* _service)
 	{
 		if (_service == servicePtr.second)
 		{
-			qDebug() << "Service is allready registered";
+			MODBUSLOG_INFO("Service is allready registered");
 			return false;
 		}
 	}
@@ -39,7 +40,7 @@ bool createService()
 		case ecServiceType::System:
 			if (!addServicePtr(new SystemService()))
 			{
-				qDebug() << "Failed to add SystemService";
+				MODBUSLOG_ERROR("Failed to add SystemService");
 				bRtn = false;
 			}
 			break;
@@ -63,7 +64,7 @@ bool initService()
 		}
 		else
 		{
-			qDebug() << "There are one or some Services is NULL!";
+			MODBUSLOG_FATAL("There are one or some Services is NULL!");
 			return false;
 		}
 	}
@@ -100,10 +101,11 @@ namespace ModBus
 			}
 			else
 			{
-				qDebug() << "Failed to get Service pointer!";
+				MODBUSLOG_ERROR("Failed to get Service pointer!");
 				return bRtn;
 			}
 			return bRtn;
 		}
 	}
 }
+

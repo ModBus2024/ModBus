@@ -1,6 +1,7 @@
 #include<System/SystemService.h>
 #include<System/SystemControl.h>
 #include<Common/SharedData.h>
+#include <Common/ModBusLoggerDef.h>
 
 SystemService::SystemService() :
 	ModBusService()
@@ -46,10 +47,11 @@ bool SystemService::onInitialize()
 
 	if (!m_pSystemControl->onInitialize())
 	{
-		qDebug() << "Failed to init SystemControl!";
+		MODBUSLOG_ERROR("Failed to init SystemControl!");
 		return bRtn;
 	}
 }
+
 
 void SystemService::onFinalize()
 {
@@ -68,7 +70,9 @@ void SystemService::dispatchEvent(ModBusEventBase* _event)
 {
 	if (!_event || ecEventType::None == _event->getType())
 	{
-		qDebug() << "Event is invalid!";
+		MODBUSLOG_ERROR("Event is invalid!");
 		return;
 	}
 }
+
+

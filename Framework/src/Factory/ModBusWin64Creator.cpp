@@ -67,3 +67,14 @@ void ModBusWin64Creator::destroyModBusMethod(ModBusMethod* _method)
 		MOD_FREE_MEMORY(_method);
 	}
 }
+
+IModBusExternalLogger* ModBusWin64Creator::createModBusExternalLogger()
+{
+	return nullptr;
+}
+
+void ModBusWin64Creator::destroyModBusExternalLogger(IModBusExternalLogger* _externalLogger)
+{
+	MOD_FREE_MEMORY(_externalLogger)
+}
+

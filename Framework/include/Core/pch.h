@@ -4,6 +4,7 @@
 #include<iostream>
 #include<string>
 #include<sstream>
+#include<Windows.h>
 #include<cassert>
 #include<functional>
 #include<random>
@@ -36,6 +37,14 @@
 #include<QTimer>
 #include<QEventLoop>
 #include<QKeyEvent>
+
+//Function libraries
+#include<stdio.h>
+#include<stdarg.h>
+#include<vadefs.h>
+#include<corecrt.h>
+#include<corecrt_wstdio.h>
+
 
 // Dynamic libraries build macro (This macro should only used in Framework's module)
 #if _ON_FRAMEWORK
