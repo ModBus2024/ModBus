@@ -2,13 +2,13 @@
 #include<Factory/ModBusCreator.h>
 
 /*Get current time*/
-//std::string getCurrentTime()
-//{
-//	std::time_t now = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
-//	std::string strTime(30, '\0');
-//	std::strftime(&strTime[0], strTime.size(), "%Y-%m-%d %H:%M:%S", std::localtime(&now));
-//	return strTime;
-//}
+std::string getCurrentTime()
+{
+    std::time_t now = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
+    std::string strTime(30, '\0');
+    std::strftime(&strTime[0], strTime.size(), "%H:%M:%S", std::localtime(&now));
+    return strTime;
+}
 
 bool ParseSingleLine(const char*& _pMultiLine, char* pBuffer, long _nLimitLen)
 {
@@ -96,8 +96,10 @@ void printModBusLog(ecModBusLevelType _level, const char* /*file*/, const char* 
 	wchar_t LogMessageW[2048] = { static_cast<wchar_t>(0), };
 	ecModBusLevelType eLevelTemp = _level;
 
-    //std::string currentTime = getCurrentTime();
-	sprintf(LogHeaderA, "[%-60.60s:%4u]", /*currentTime.c_str(),*/ _function, _line);
+    std::string currentTime = getCurrentTime();
+    std::stringstream ss;
+    ss << std::this_thread::get_id();
+    sprintf(LogHeaderA, "[%s][%s: %u][Thread id: %s]", currentTime.c_str(), _function, _line, ss.str().c_str());
 
 	va_start(varg, _format);
 	_vsnwprintf(LogMessageW, 2046, _format, varg);
@@ -113,8 +115,10 @@ void printModBusLog(ecModBusLevelType _level, const char* /*file*/, const char* 
 	long   HeaderLen;
 	ecModBusLevelType eLevelTemp = _level;
 
-	//std::string currentTime = getCurrentTime();
-	sprintf(LogHeaderA, "[%-60.60s:%4u]", /*currentTime.c_str(),*/ _function, _line);
+    std::string currentTime = getCurrentTime();
+    std::stringstream ss;
+    ss << std::this_thread::get_id();
+    sprintf(LogHeaderA, "[%s][%s: %u][Thread id: %s]", currentTime.c_str(), _function, _line, ss.str().c_str());
 
 	HeaderLen = (long)strlen(LogHeaderA);
 
