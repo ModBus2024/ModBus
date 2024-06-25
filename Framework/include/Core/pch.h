@@ -4,6 +4,7 @@
 #include<iostream>
 #include<string>
 #include<sstream>
+#include<Windows.h>
 #include<cassert>
 #include<functional>
 #include<random>

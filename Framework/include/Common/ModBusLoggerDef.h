@@ -1,6 +1,5 @@
 #pragma once
 #include<Core/pch.h>
-#include<Windows.h>
 
 enum class ecModBusLevelType {
     LOG_LEVEL_TRACE,
