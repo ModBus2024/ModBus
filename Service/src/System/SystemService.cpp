@@ -39,17 +39,23 @@ bool SystemService::action(const int& _actionID, const int& _arg1)
 
 bool SystemService::onInitialize()
 {
-	bool bRtn = false;
 	if (!m_pSystemControl)
 	{
 		m_pSystemControl = new SystemControl();
+		if (!m_pSystemControl)
+		{
+			MODBUSLOG_ERROR("Failed to create SystemControl!");
+			return false;
+		}
 	}
 
 	if (!m_pSystemControl->onInitialize())
 	{
 		MODBUSLOG_ERROR("Failed to init SystemControl!");
-		return bRtn;
+		return false;
 	}
+
+	return true;
 }
 
 
