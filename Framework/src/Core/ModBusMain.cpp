@@ -3,10 +3,29 @@
 #include<Core/ModBusApplication.h>
 #include<Core/ModBusScreen.h>
 #include<Timer/ModBusTimer.h>
-#include <Common/ModBusLoggerDef.h>
+#include<Common/ModBusLoggerDef.h>
+#include<Common/ModBusResource.h>
 
 namespace Main
 {
+	std::string getRootPath(char** _argv)
+	{
+		std::string origin(*_argv);
+		std::string result = "";
+		std::string token = "";
+		std::stringstream ss(origin);
+		while (std::getline(ss, token, '\\'))
+		{
+			if ("out" == token)
+			{
+				break;
+			}
+			result += token + "\\";
+		}
+
+		return result;
+	}
+
 	bool initialize(int _argc, char** _argv)
 	{
 		createModBusCreator();
@@ -18,6 +37,12 @@ namespace Main
 
 		ModBusApplication* pModBusApp = g_ModBusCreator->createApplication(_argc, _argv);
 		QTimer& timer = ModBusTimer::getInstance()->m_timer;
+
+		if (!ModBusResource::getInstance()->onInitialize(getRootPath(_argv)))
+		{
+			MODBUSLOG_ERROR ("Resource init failed!\n");
+			return false;
+		}
 
 		if (pModBusApp)
 		{
