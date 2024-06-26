@@ -21,7 +21,7 @@ bool ModBusResource::onInitialize(const std::string& _arg)
 		MODBUSLOG_ERROR("Failed to init resource path!");
 	}
 
-	m_BG_Main_Path = m_Resource_Path + "\\Background" + "\\MainWindow" + "\\BG_MainWindow.jfif";
+	m_BG_Main_Path = m_Resource_Path + "\\Background" + "\\MainWindow" + "\\BG_MainWindow.png";
 
 	return true;
 }
