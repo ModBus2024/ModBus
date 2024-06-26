@@ -8,8 +8,8 @@ public:
 	static ModBusResource* getInstance();
 	bool onInitialize(const std::string& _arg);
 
-	MOD_FORCE_INLINE std::string getMainBGPath() const;
-	MOD_FORCE_INLINE void setMainBGPath(const std::string& _filePath);
+	std::string getMainBGPath();
+	void setMainBGPath(const std::string& _filePath);
 
 private:
 	ModBusResource() = default;

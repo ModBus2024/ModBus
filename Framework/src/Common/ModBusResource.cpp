@@ -26,7 +26,7 @@ bool ModBusResource::onInitialize(const std::string& _arg)
 	return true;
 }
 
-std::string ModBusResource::getMainBGPath() const
+std::string ModBusResource::getMainBGPath()
 {
 	return m_BG_Main_Path;
 }
