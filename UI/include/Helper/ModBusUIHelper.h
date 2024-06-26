@@ -15,4 +15,7 @@ public:
 	virtual bool onInitialize() = 0;
 	virtual void onFinalize() = 0;
 	virtual void onUpdate() = 0;
+
+protected:
+	void paintEvent(QPaintEvent* event) override {};
 };

@@ -7,7 +7,8 @@
 #include<Common/ModBusEnumDeclare.h>
 #include<Common/ModBusDef.h>
 #include<Common/SharedData.h>
-#include <Common/ModBusLoggerDef.h>
+#include<Common/ModBusLoggerDef.h>
+#include<Helper/ModBusUIDrawHelper.h>
 
 ModBusWin64Application::ModBusWin64Application(int _argc, char** _argv) :
 	ModBusApplication(_argc, _argv)
@@ -50,6 +51,12 @@ bool ModBusWin64Application::onInitialize()
 	}
 
 	m_mainWindow = new ModBusMainWindow();
+	m_mainWindow->resize(MAIN_WINDOW_WIDTH, MAIN_WINDOW_HEIGHT);
+	if (!m_mainWindow->onInitialize())
+	{
+		MODBUSLOG_ERROR ("Failed to init main window!");
+		return false;
+	}
 
 	return true;
 }
@@ -94,6 +101,7 @@ void ModBusWin64Application::onRendering()
 {
 	// Rendering UI.
 	MODBUSLOG_INFO ("Updating UI...");
+	m_mainWindow->onUpdate();
 }
 
 void ModBusWin64Application::mainLoop()
