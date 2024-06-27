@@ -75,6 +75,10 @@ QRect* ModBusUIDrawHelper::getTarget()
 
 void ModBusUIDrawHelper::paintEvent(QPaintEvent* event)
 {
-	QPainter p(this);
-	p.drawPixmap(*m_pTarget, *m_pBackground, m_pBackground->rect());
+	QPainter painter(this);
+
+	if (!m_pBackground->isNull())
+	{
+		painter.drawPixmap(*m_pTarget, *m_pBackground, m_pBackground->rect());
+	}
 }
