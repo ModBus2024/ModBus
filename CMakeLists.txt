@@ -10,6 +10,7 @@ include_directories(
     ${CMAKE_SOURCE_DIR}/Framework/include
     ${CMAKE_SOURCE_DIR}/Framework
     ${CMAKE_SOURCE_DIR}/UI/include
+    ${CMAKE_SOURCE_DIR}/UI
     ${CMAKE_SOURCE_DIR}/Service/include
     ${CMAKE_SOURCE_DIR}/Service/
 )
@@ -40,8 +41,8 @@ add_subdirectory(UI)
 
 set(PROJECT_SOURCES
         main.cpp
-        ${UI_SOURCES}
         ${FRAMEWORK_SOURCES}
+        ${UI_SOURCES}
         ${SERVICE_SOURCES}
 )
 

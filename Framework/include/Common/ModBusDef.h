@@ -9,6 +9,9 @@
 #define DWORD_MAX	0xFFFFFFFF
 #define QWORD_MAX	0xFFFFFFFFFFFFFFFF
 
+#define MAIN_WINDOW_WIDTH 1300
+#define MAIN_WINDOW_HEIGHT 800
+
 enum class ecMethodId
 {
 	None = -1,

@@ -37,6 +37,8 @@
 #include<QTimer>
 #include<QEventLoop>
 #include<QKeyEvent>
+#include<QPainter>
+#include<QPen>
 
 //Function libraries
 #include<stdio.h>

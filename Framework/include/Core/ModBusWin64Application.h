@@ -1,6 +1,6 @@
 #pragma once
 #include<Core/ModBusApplication.h>
-#include<MainWindow/mainwindow.h>
+#include<Windows/ModBusMainWindow.h>
 
 class MOD_API ModBusWin64Application : public ModBusApplication
 {
@@ -22,5 +22,5 @@ protected:
 	virtual void onFinalizePlatform() override;
 
 private:
-	MainWindow* m_mainWindow;
+	ModBusMainWindow* m_mainWindow;
 };
