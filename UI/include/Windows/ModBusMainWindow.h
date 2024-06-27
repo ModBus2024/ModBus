@@ -1,26 +1,26 @@
 #pragma once
 #include<Core/pch.h>
+#include<Windows/ModBusWindowBase.h>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
 
 class ModBusUIDrawHelper;
-class ModBusMainWindow : public QMainWindow
+class ModBusMainWindow : public ModBusWindowBase
 {
-    Q_OBJECT
-
 public:
     ModBusMainWindow(QWidget *parent = nullptr);
-    ~ModBusMainWindow();
+    virtual ~ModBusMainWindow();
 
-    bool onInitialize();
-    void onUpdate();
+    bool onInitialize() override;
+    void onUpdate() override;
+    void onFinalize() override;
 
 protected:
+    void centerWindow();
     void keyPressEvent(QKeyEvent* event) override;
 
 private:
-    Ui::MainWindow *ui;
     ModBusUIDrawHelper* m_pDrawHelper;
 };

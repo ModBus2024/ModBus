@@ -3,14 +3,11 @@
 #include<Event/ModBusMethodEvent.h>
 #include<Helper/ModBusUIDrawHelper.h>
 #include<Common/ModBusLoggerDef.h>
-#include "./ui_mainwindow.h"
 
-ModBusMainWindow::ModBusMainWindow(QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow),
+ModBusMainWindow::ModBusMainWindow(QWidget *parent) :
+	ModBusWindowBase(parent),
 	m_pDrawHelper(nullptr)
 {
-    ui->setupUi(this);
 }
 
 bool ModBusMainWindow::onInitialize()
@@ -30,6 +27,9 @@ bool ModBusMainWindow::onInitialize()
 		MODBUSLOG_ERROR("Failed to init draw helper!");
 		return false;
 	}
+
+	// Move main window to center of screen after booting process
+	centerWindow();
 	
 	return true;
 }
@@ -37,6 +37,19 @@ bool ModBusMainWindow::onInitialize()
 void ModBusMainWindow::onUpdate()
 {
 	m_pDrawHelper->onUpdate();
+}
+
+void ModBusMainWindow::onFinalize()
+{
+	MOD_FREE_MEMORY(m_pDrawHelper)
+}
+
+void ModBusMainWindow::centerWindow()
+{
+	QRect screenGeometry = QGuiApplication::primaryScreen()->geometry();
+	int x = (screenGeometry.width() - width()) / 2;
+	int y = (screenGeometry.height() - height()) / 2;
+	move(x, y);
 }
 
 void ModBusMainWindow::keyPressEvent(QKeyEvent* event)
