@@ -16,11 +16,11 @@ namespace Main
 		std::stringstream ss(origin);
 		while (std::getline(ss, token, '\\'))
 		{
-			if ("out" == token)
+			result += token + "\\";
+			if ("ModBus" == token)
 			{
 				break;
 			}
-			result += token + "\\";
 		}
 
 		return result;
