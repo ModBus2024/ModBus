@@ -13,6 +13,8 @@ include_directories(
     ${CMAKE_SOURCE_DIR}/UI
     ${CMAKE_SOURCE_DIR}/Service/include
     ${CMAKE_SOURCE_DIR}/Service/
+    ${CMAKE_SOURCE_DIR}/CoMod/include
+    ${CMAKE_SOURCE_DIR}/CoMod/
 )
 
 file(GLOB_RECURSE UI_SOURCES 
@@ -31,12 +33,18 @@ file(GLOB_RECURSE SERVICE_SOURCES
     ${CMAKE_SOURCE_DIR}/Service/src/*.cpp
 )
 
+file(GLOB_RECURSE COMOD_SOURCES 
+    ${CMAKE_SOURCE_DIR}/CoMod/*.h
+    ${CMAKE_SOURCE_DIR}/CoMod/src/*.cpp
+)
+
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 
 add_subdirectory(Framework)
 add_subdirectory(Service)
 add_subdirectory(UI)
+add_subdirectory(CoMod)
 
 
 set(PROJECT_SOURCES
@@ -44,6 +52,7 @@ set(PROJECT_SOURCES
         ${FRAMEWORK_SOURCES}
         ${UI_SOURCES}
         ${SERVICE_SOURCES}
+        ${COMOD_SOURCES}
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
