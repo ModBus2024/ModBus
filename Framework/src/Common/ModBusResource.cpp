@@ -3,6 +3,14 @@
 
 ModBusResource* ModBusResource::m_pInstance = nullptr;
 
+ModBusResource::ModBusResource() :
+	m_Resource_Path(""),
+	m_BG_Main_Path(""),
+	m_CSS_Card_TCP_Path("")
+{
+
+}
+
 ModBusResource* ModBusResource::getInstance()
 {
 	if (!m_pInstance)
@@ -13,20 +21,23 @@ ModBusResource* ModBusResource::getInstance()
 	return m_pInstance;
 }
 
-bool ModBusResource::onInitialize(const std::string& _arg)
+bool ModBusResource::onInitialize(const std::string& _rootPath)
 {
-	m_Resource_Path = _arg + "Resource";
-	if ("" == m_Resource_Path)
+	if ("" == _rootPath)
 	{
-		MODBUSLOG_ERROR("Failed to init resource path!");
+		MODBUSLOG_ERROR("Root path is empty!");
+		return false;
 	}
 
-	m_BG_Main_Path = m_Resource_Path + "\\Background" + "\\MainWindow" + "\\BG_MainWindow.png";
+	m_Resource_Path = _rootPath + "Resource";
+
+	m_BG_Main_Path = m_Resource_Path + "\\Background\\MainWindow\\BG_MainWindow.png";
+	m_CSS_Card_TCP_Path = m_Resource_Path + "\\StyleSheet\\Card\\Card_Main_TCP.css";
 
 	return true;
 }
 
-std::string ModBusResource::getMainBGPath()
+std::string ModBusResource::getMainBGPath() const
 {
 	return m_BG_Main_Path;
 }
@@ -34,4 +45,14 @@ std::string ModBusResource::getMainBGPath()
 void ModBusResource::setMainBGPath(const std::string& _filePath)
 {
 	m_BG_Main_Path = _filePath;
+}
+
+std::string ModBusResource::getCSSCardTCPPath() const
+{
+	return m_CSS_Card_TCP_Path;
+}
+
+void ModBusResource::setCSSCardTCPPath(const std::string& _filepath)
+{
+	m_CSS_Card_TCP_Path = _filepath;
 }
