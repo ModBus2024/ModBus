@@ -4,27 +4,41 @@
 #include<Helper/ModBusUIDrawHelper.h>
 #include<Common/ModBusLoggerDef.h>
 
-ModBusMainWindow::ModBusMainWindow(QWidget *parent) :
+#include<Component/ModBusCardTCP.h>
+
+ModBusMainWindow::ModBusMainWindow(QWidget* parent) :
 	ModBusWindowBase(parent),
-	m_pDrawHelper(nullptr)
+	m_pDrawHelper(nullptr),
+	m_pCard(nullptr)
 {
+
 }
 
 bool ModBusMainWindow::onInitialize()
 {
+	m_pDrawHelper = new ModBusUIDrawHelper(this);
 	if (!m_pDrawHelper)
 	{
-		m_pDrawHelper = new ModBusUIDrawHelper(this);
-		if (!m_pDrawHelper)
-		{
-			MODBUSLOG_ERROR("Failed to create draw helper!");
-			return false;
-		}
+		MODBUSLOG_ERROR("Failed to create draw helper!");
+		return false;
 	}
 
 	if (!m_pDrawHelper->onInitialize())
 	{
 		MODBUSLOG_ERROR("Failed to init draw helper!");
+		return false;
+	}
+
+	m_pCard = new ModBusCardTCP(this);
+	if (!m_pCard)
+	{
+		MODBUSLOG_ERROR("Failed to create Menu Card");
+		return false;
+	}
+
+	if (!m_pCard->onInitialize())
+	{
+		MODBUSLOG_ERROR("Failed to init Menu Card!");
 		return false;
 	}
 
