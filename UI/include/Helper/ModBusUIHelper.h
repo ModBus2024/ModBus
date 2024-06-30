@@ -6,7 +6,8 @@ class ModBusUIHelper : public QWidget
 	Q_OBJECT	
 public:
 	explicit ModBusUIHelper(QWidget* parent=nullptr) : 
-		QWidget(parent)
+		QWidget(parent),
+		m_parent(parent)
 	{
 
 	}
@@ -18,4 +19,5 @@ public:
 
 protected:
 	void paintEvent(QPaintEvent* event) override {};
+	QWidget* m_parent;
 };
