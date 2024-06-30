@@ -9,8 +9,12 @@
 #define DWORD_MAX	0xFFFFFFFF
 #define QWORD_MAX	0xFFFFFFFFFFFFFFFF
 
+// UI definition
 #define MAIN_WINDOW_WIDTH 1300
 #define MAIN_WINDOW_HEIGHT 800
+
+// Format definition
+#define CSS_REGEX_RULE R"(([^{}]+)\{([^{}]+)\})" 
 
 enum class ecMethodId
 {

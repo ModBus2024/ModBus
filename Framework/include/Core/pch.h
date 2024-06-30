@@ -39,6 +39,9 @@
 #include<QKeyEvent>
 #include<QPainter>
 #include<QPen>
+#include<QFile>
+#include<QTextStream>
+#include<QRegularExpression>
 
 //Function libraries
 #include<stdio.h>
