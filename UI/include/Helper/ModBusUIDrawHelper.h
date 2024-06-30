@@ -17,6 +17,7 @@ public:
 	MOD_FORCE_INLINE virtual QRect* getTarget();
 
 protected:
+	bool loadBackground(const char*);
 	void paintEvent(QPaintEvent* event) override;
 
 private:

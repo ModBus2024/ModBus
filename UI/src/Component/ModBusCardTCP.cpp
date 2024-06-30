@@ -1,28 +1,29 @@
 #include<Component/ModBusCardTCP.h>
-#include<Helper/ModBusUIDrawHelper.h>
+#include<Helper/ModBusUIDrawIconHelper.h>
 #include<Helper/ModBusUIFormatHelper.h>
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusDef.h>
 
 
 ModBusCardTCP::ModBusCardTCP(QWidget* parent) :
-	ModBusCommonShape(parent)
+	ModBusCommonShape(parent),
+	m_pDrawIconHelper(nullptr)
 {
 
 }
 
 bool ModBusCardTCP::onInitialize()
 {
-	m_pDrawHelper = new ModBusUIDrawHelper(this);
-	if (!m_pDrawHelper)
+	m_pDrawIconHelper = new ModBusUIDrawIconHelper(this);
+	if (!m_pDrawIconHelper)
 	{
-		MODBUSLOG_ERROR("Failed to create Draw Helper!");
+		MODBUSLOG_ERROR("Failed to create Icon Draw Helper!");
 		return false;
 	}
 
-	if (!m_pDrawHelper->onInitialize())
+	if (!m_pDrawIconHelper->onInitialize())
 	{
-		MODBUSLOG_ERROR("Failed to init Draw Helper!");
+		MODBUSLOG_ERROR("Failed to init Icon Draw Helper!");
 		return false;
 	}
 
@@ -44,12 +45,12 @@ bool ModBusCardTCP::onInitialize()
 
 void ModBusCardTCP::onUpdate()
 {
-	m_pDrawHelper->onUpdate();
+
 }
 
 void ModBusCardTCP::onFinalize()
 {
-	MOD_FREE_MEMORY(m_pDrawHelper)
+	MOD_FREE_MEMORY(m_pDrawIconHelper)
 	MOD_FREE_MEMORY(m_pFormatHelper)
 	//MOD_FREE_MEMORY(m_pLayoutHelper)
 }

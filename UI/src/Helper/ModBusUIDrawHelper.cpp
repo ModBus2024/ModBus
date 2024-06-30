@@ -28,15 +28,12 @@ bool ModBusUIDrawHelper::onInitialize()
 		return false;
 	}
 
-	std::string mainBGPath = ModBusResource::getInstance()->getMainBGPath();
-	m_pBackground->load(QString(mainBGPath.c_str()));
-	if (!m_pBackground->load(QString(mainBGPath.c_str())))
+	if (!loadBackground(ModBusResource::getInstance()->getMainBGPath().c_str()))
 	{
-		MODBUSLOG_ERROR("Failed to load MainWindow BackGround");
 		return false;
 	}
-
-	m_pTarget = new QRect(0, 0, MAIN_WINDOW_WIDTH, MAIN_WINDOW_HEIGHT);
+	
+	m_pTarget = new QRect(0, 0, m_parent->width(), m_parent->height());
 
 	return true;
 }
@@ -81,4 +78,15 @@ void ModBusUIDrawHelper::paintEvent(QPaintEvent* event)
 	{
 		painter.drawPixmap(*m_pTarget, *m_pBackground, m_pBackground->rect());
 	}
+}
+
+bool ModBusUIDrawHelper::loadBackground(const char* _filePath)
+{
+	if (!m_pBackground->load(QString(_filePath)))
+	{
+		MODBUSLOG_ERROR("Failed to load MainWindow BackGround");
+		return false;
+	}
+
+	return true;
 }
