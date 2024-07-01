@@ -18,6 +18,5 @@ public:
 	virtual void onUpdate() = 0;
 
 protected:
-	void paintEvent(QPaintEvent* event) override {};
 	QWidget* m_parent;
 };

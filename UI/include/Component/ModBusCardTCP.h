@@ -1,7 +1,7 @@
 #pragma once
 #include<Component/ModBusCommonShape.h>
 
-class ModBusUIDrawIconHelper;
+class ModBusUIDrawHelper;
 class MOD_API ModBusCardTCP : public ModBusCommonShape
 {
 public:
@@ -16,5 +16,5 @@ protected:
     void paintEvent(QPaintEvent* event) override;
 
 private:
-    ModBusUIDrawIconHelper* m_pDrawIconHelper;
+    ModBusUIDrawHelper* m_pDrawIconHelper;
 };

@@ -1,8 +1,8 @@
 #pragma once
 #include<Core/pch.h>
-#include<Helper/ModBusUIHelper.h>
+#include<Helper/ModBusUIDrawHelper.h>
 
-class MOD_API ModBusUIDrawIconHelper : public ModBusUIHelper
+class MOD_API ModBusUIDrawIconHelper : public ModBusUIDrawHelper
 {
 public:
 	ModBusUIDrawIconHelper(QWidget* parent = nullptr);
@@ -12,7 +12,13 @@ public:
 	virtual void onFinalize() override;
 	virtual void onUpdate() override;
 
+	MOD_FORCE_INLINE virtual void setPixMap(QPixmap) override;
+	MOD_FORCE_INLINE virtual QPixmap* getPixMap() override;
+	MOD_FORCE_INLINE virtual void setTarget(QRect) override;
+	MOD_FORCE_INLINE virtual QRect* getTarget() override;
+
 protected:
+	void onDraw() override;
 	bool loadIcons(QPixmap*& _pIcon, const char*);
 	void paintEvent(QPaintEvent* event) override;
 

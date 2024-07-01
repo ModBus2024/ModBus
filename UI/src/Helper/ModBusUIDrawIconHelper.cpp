@@ -4,10 +4,8 @@
 #include<Common/ModBusDef.h>
 
 ModBusUIDrawIconHelper::ModBusUIDrawIconHelper(QWidget* parent) :
-	ModBusUIHelper(parent),
-	m_pPen(nullptr),
-	m_pIcon(nullptr),
-	m_pTarget(nullptr)
+	ModBusUIDrawHelper(parent),
+	m_pIcon(nullptr)
 {
 
 }
@@ -63,4 +61,29 @@ bool ModBusUIDrawIconHelper::loadIcons(QPixmap*& _pIcon, const char* _filePath)
 	}
 
 	return true;
+}
+
+void ModBusUIDrawIconHelper::onDraw()
+{
+
+}
+
+void ModBusUIDrawIconHelper::setPixMap(QPixmap _icon)
+{
+	m_pIcon = &_icon;
+}
+
+QPixmap* ModBusUIDrawIconHelper::getPixMap()
+{
+	return m_pIcon;
+}
+
+void ModBusUIDrawIconHelper::setTarget(QRect _target)
+{
+	m_pTarget = &_target;
+}
+
+QRect* ModBusUIDrawIconHelper::getTarget()
+{
+	return m_pTarget;
 }

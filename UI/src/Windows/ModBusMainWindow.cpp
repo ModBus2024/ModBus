@@ -1,9 +1,8 @@
 #include<Windows/ModBusMainWindow.h>
 #include<Event/ModBusEventHandler.h>
 #include<Event/ModBusMethodEvent.h>
-#include<Helper/ModBusUIDrawHelper.h>
+#include<Helper/ModBusUIDrawBackgroundHelper.h>
 #include<Common/ModBusLoggerDef.h>
-
 #include<Component/ModBusCardTCP.h>
 
 ModBusMainWindow::ModBusMainWindow(QWidget* parent) :
@@ -16,7 +15,7 @@ ModBusMainWindow::ModBusMainWindow(QWidget* parent) :
 
 bool ModBusMainWindow::onInitialize()
 {
-	m_pDrawHelper = new ModBusUIDrawHelper(this);
+	m_pDrawHelper = new ModBusUIDrawBackgroundHelper(this);
 	if (!m_pDrawHelper)
 	{
 		MODBUSLOG_ERROR("Failed to create draw helper!");
