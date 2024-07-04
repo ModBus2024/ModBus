@@ -2,6 +2,7 @@
 #include<Helper/ModBusUIDrawIconHelper.h>
 #include<Helper/ModBusUIFormatHelper.h>
 #include<Common/ModBusLoggerDef.h>
+#include<Common/ModBusResource.h>
 #include<Common/ModBusDef.h>
 
 
@@ -14,18 +15,18 @@ ModBusCardTCP::ModBusCardTCP(QWidget* parent) :
 
 bool ModBusCardTCP::onInitialize()
 {
-	m_pDrawIconHelper = new ModBusUIDrawIconHelper(this);
-	if (!m_pDrawIconHelper)
-	{
-		MODBUSLOG_ERROR("Failed to create Icon Draw Helper!");
-		return false;
-	}
+	//m_pDrawIconHelper = new ModBusUIDrawIconHelper(this);
+	//if (!m_pDrawIconHelper)
+	//{
+	//	MODBUSLOG_ERROR("Failed to create Icon Draw Helper!");
+	//	return false;
+	//}
 
-	if (!m_pDrawIconHelper->onInitialize())
-	{
-		MODBUSLOG_ERROR("Failed to init Icon Draw Helper!");
-		return false;
-	}
+	//if (!m_pDrawIconHelper->onInitialize())
+	//{
+	//	MODBUSLOG_ERROR("Failed to init Icon Draw Helper!");
+	//	return false;
+	//}
 
 	m_pFormatHelper = new ModBusUIFormatHelper(this);
 	if (!m_pFormatHelper)
@@ -34,7 +35,7 @@ bool ModBusCardTCP::onInitialize()
 		return false;
 	}
 
-	if (!m_pFormatHelper->onInitialize())
+	if (!m_pFormatHelper->onInitialize(ModBusResource::getInstance()->getCSSCardTCPPath()))
 	{
 		MODBUSLOG_ERROR("Failed to init Format Helper!");
 		return false;
@@ -55,7 +56,13 @@ void ModBusCardTCP::onFinalize()
 	//MOD_FREE_MEMORY(m_pLayoutHelper)
 }
 
-void ModBusCardTCP::paintEvent(QPaintEvent* event)
+void ModBusCardTCP::setStyle()
 {
-	
+	std::string style = (*m_pFormatHelper->getFrames().begin());
+	setStyleSheet(QString(style.c_str()));
 }
+
+//void ModBusCardTCP::paintEvent(QPaintEvent* event)
+//{
+//
+//}

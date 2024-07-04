@@ -12,8 +12,10 @@ public:
     virtual void onFinalize() override;
     virtual void onUpdate() override;
 
-protected:
-    void paintEvent(QPaintEvent* event) override;
+    void setStyle();
+
+//protected:
+//    void paintevent(QPaintEvent* event) override;
 
 private:
     ModBusUIDrawHelper* m_pDrawIconHelper;

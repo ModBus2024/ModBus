@@ -2,7 +2,9 @@
 #include<Event/ModBusEventHandler.h>
 #include<Event/ModBusMethodEvent.h>
 #include<Helper/ModBusUIDrawBackgroundHelper.h>
+#include<Helper/ModBusUIFormatHelper.h>
 #include<Common/ModBusLoggerDef.h>
+#include<Common/ModBusResource.h>
 #include<Component/ModBusCardTCP.h>
 
 ModBusMainWindow::ModBusMainWindow(QWidget* parent) :
@@ -22,13 +24,13 @@ bool ModBusMainWindow::onInitialize()
 		return false;
 	}
 
-	if (!m_pDrawHelper->onInitialize())
+	if (!m_pDrawHelper->onInitialize(ModBusResource::getInstance()->getMainBGPath()))
 	{
 		MODBUSLOG_ERROR("Failed to init draw helper!");
 		return false;
 	}
 
-	m_pCard = new ModBusCardTCP(this);
+	m_pCard = new ModBusCardTCP(m_pDrawHelper);
 	if (!m_pCard)
 	{
 		MODBUSLOG_ERROR("Failed to create Menu Card");
@@ -40,6 +42,29 @@ bool ModBusMainWindow::onInitialize()
 		MODBUSLOG_ERROR("Failed to init Menu Card!");
 		return false;
 	}
+
+	m_pCard->setFixedWidth(this->width()/2);
+	m_pCard->setFixedHeight(this->height()/2);
+	m_pCard->setStyle();
+	m_pCard->raise();
+
+	//ModBusUIFormatHelper* formatHelper = new ModBusUIFormatHelper();
+	//formatHelper->onInitialize(ModBusResource::getInstance()->getCSSCardTCPPath());
+
+	//QPushButton* m_test = new QPushButton(this);
+
+	//std::string style = *formatHelper->getFrames().begin();
+	//m_test->setFixedWidth(this->width() / 2.3);
+	//m_test->setFixedHeight(this->height() / 2.3);
+	//m_test->setStyleSheet(QString(style.c_str()));
+	//m_test->raise();
+	//QGraphicsBlurEffect blur;
+	//blur.setBlurRadius(1000);
+	//m_test->setGraphicsEffect(&blur);
+	//QRect screenGeometry = this->geometry();
+	//int x = (screenGeometry.width() - m_test->width()) / 2;
+	//int y = (screenGeometry.height() - m_test->height()) / 2;
+	//m_test->move(x, y);
 
 	// Move main window to center of screen after booting process
 	centerWindow();
@@ -55,6 +80,7 @@ void ModBusMainWindow::onUpdate()
 void ModBusMainWindow::onFinalize()
 {
 	MOD_FREE_MEMORY(m_pDrawHelper)
+	MOD_FREE_MEMORY(m_pCard)
 }
 
 void ModBusMainWindow::centerWindow()

@@ -40,7 +40,10 @@
 #include<QPainter>
 #include<QPen>
 #include<QFile>
+#include<QFrame>
+#include<QPushButton>
 #include<QTextStream>
+#include<QGraphicsBlurEffect>
 #include<QRegularExpression>
 
 //Function libraries
