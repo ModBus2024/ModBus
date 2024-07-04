@@ -7,7 +7,7 @@ public:
 	ModBusUIDrawBackgroundHelper(QWidget* parent = nullptr);
 	virtual ~ModBusUIDrawBackgroundHelper() = default;
 
-	virtual bool onInitialize(const std::string& _path = "") override;
+	virtual bool onInitialize(const std::string& _path = "", const ecComponentType& _componentType=ecComponentType::None) override;
 	virtual void onFinalize() override;
 	virtual void onUpdate() override;
 

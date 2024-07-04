@@ -16,6 +16,5 @@ public:
     virtual void onUpdate() = 0;
 
 protected:
-    ModBusUIFormatHelper* m_pFormatHelper;
     //ModBusUILayoutHelper* m_pLayoutHelper;
 };

@@ -10,7 +10,7 @@ ModBusUIDrawBackgroundHelper::ModBusUIDrawBackgroundHelper(QWidget* parent) :
 	this->resize(parent->width(), parent->height());
 }
 
-bool ModBusUIDrawBackgroundHelper::onInitialize(const std::string& _path)
+bool ModBusUIDrawBackgroundHelper::onInitialize(const std::string& _path, const ecComponentType& _componentType)
 {
 	m_pPen = new QPen();
 	if (!m_pPen)

@@ -7,7 +7,7 @@ public:
 	ModBusUIDrawHelper(QWidget* parent = nullptr);
 	virtual ~ModBusUIDrawHelper() = default;
 
-	virtual bool onInitialize(const std::string& _path = "") = 0;
+	virtual bool onInitialize(const std::string& _path = "", const ecComponentType& _componentType=ecComponentType::None) = 0;
 	virtual void onFinalize() = 0;
 	virtual void onUpdate() = 0;
 

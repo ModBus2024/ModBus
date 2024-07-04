@@ -2,6 +2,7 @@
 #include<Component/ModBusCommonShape.h>
 
 class ModBusUIDrawHelper;
+class ModBusUIFormatCardHelper;
 class MOD_API ModBusCardTCP : public ModBusCommonShape
 {
 public:
@@ -18,5 +19,6 @@ public:
 //    void paintevent(QPaintEvent* event) override;
 
 private:
+    ModBusUIFormatCardHelper* m_pFormatHelper;
     ModBusUIDrawHelper* m_pDrawIconHelper;
 };

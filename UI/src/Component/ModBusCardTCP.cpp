@@ -1,6 +1,6 @@
 #include<Component/ModBusCardTCP.h>
 #include<Helper/ModBusUIDrawIconHelper.h>
-#include<Helper/ModBusUIFormatHelper.h>
+#include<Helper/ModBusUIFormatCardHelper.h>
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusResource.h>
 #include<Common/ModBusDef.h>
@@ -8,7 +8,8 @@
 
 ModBusCardTCP::ModBusCardTCP(QWidget* parent) :
 	ModBusCommonShape(parent),
-	m_pDrawIconHelper(nullptr)
+	m_pDrawIconHelper(nullptr),
+	m_pFormatHelper(nullptr)
 {
 
 }
@@ -28,7 +29,7 @@ bool ModBusCardTCP::onInitialize()
 	//	return false;
 	//}
 
-	m_pFormatHelper = new ModBusUIFormatHelper(this);
+	m_pFormatHelper = new ModBusUIFormatCardHelper(this);
 	if (!m_pFormatHelper)
 	{
 		MODBUSLOG_ERROR("Failed to create Draw Helper!");
@@ -58,7 +59,7 @@ void ModBusCardTCP::onFinalize()
 
 void ModBusCardTCP::setStyle()
 {
-	std::string style = (*m_pFormatHelper->getFrames().begin());
+	std::string style = m_pFormatHelper->getFrames();
 	setStyleSheet(QString(style.c_str()));
 }
 
