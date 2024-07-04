@@ -13,8 +13,25 @@
 #define MAIN_WINDOW_WIDTH 1300
 #define MAIN_WINDOW_HEIGHT 800
 
-// Format definition
+/*-------------------- Format definition --------------------*/
 #define CSS_REGEX_RULE R"(([^{}]+)\{([^{}]+)\})" 
+
+enum class ecComponentType
+{
+	None = -1,
+	Card,
+	Button,
+	Tab,
+	Bar
+};
+
+enum eLayoutDirection
+{
+	Horizontal = 0,
+	Vertical
+};
+
+/*---------------------------------------------------------*/
 
 enum class ecMethodId
 {
