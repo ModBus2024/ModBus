@@ -1,20 +1,12 @@
 .card-TCP {
   align-items: center;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.05) 16.15%,
-    rgba(255, 255, 255, 0.15) 31.4%,
-    rgba(255, 255, 255, 0.05) 45.4%
-  );
-  background-color: rgba(255, 255, 255, 1);
-  border: 0.5px solid;
-  border-color: #5d5d5d;
   border-radius: 40px;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 48px;
-  padding: 48px 100px;
-  position: relative;
+border: 0.5px solid #5D5D5D;
+background: qlineargradient(spread:pad, x1:0.5, y1:1, x2:0, y2:0, 
+							stop:0.1615 rgba(255, 255, 255, 0.05), 
+							stop:0.314 rgba(255, 255, 255, 0.15), 
+							stop:0.4979 rgba(255, 255, 255, 0.05));
+backdrop-filter: blur(2.5px);
 }
 
 .card-TCP .text-wrapper {
