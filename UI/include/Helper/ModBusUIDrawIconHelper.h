@@ -8,7 +8,7 @@ public:
 	ModBusUIDrawIconHelper(QWidget* parent = nullptr);
 	virtual ~ModBusUIDrawIconHelper() = default;
 
-	virtual bool onInitialize() override;
+	virtual bool onInitialize(const std::string& _path = "") override;
 	virtual void onFinalize() override;
 	virtual void onUpdate() override;
 

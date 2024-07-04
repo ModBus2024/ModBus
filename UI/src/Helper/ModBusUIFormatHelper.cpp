@@ -11,9 +11,9 @@ ModBusUIFormatHelper::ModBusUIFormatHelper(QWidget* parent) :
 
 }
 
-bool ModBusUIFormatHelper::onInitialize()
+bool ModBusUIFormatHelper::onInitialize(const std::string& _path)
 {
-	if (!this->loadCSSMap(ModBusResource::getInstance()->getCSSCardTCPPath()))
+	if (!this->loadCSSMap(_path))
 	{
 		MODBUSLOG_ERROR("Failed to load CSS map!");
 		return false;
@@ -70,6 +70,7 @@ bool ModBusUIFormatHelper::loadCSSMap(const std::string& _CSSPath)
 
 	m_pTextStream = new QTextStream(m_pCSSFile);
 
+	// Read all contents in css file
 	QString styleSheet = m_pTextStream->readAll();
 
 	if ("" == styleSheet)
@@ -89,6 +90,16 @@ bool ModBusUIFormatHelper::loadCSSMap(const std::string& _CSSPath)
 		std::string selector = matchCase.captured(1).trimmed().toStdString();
 		std::string rule = matchCase.captured(2).trimmed().toStdString();
 		m_cssMap.emplace(selector, rule);
+		updateComponentList(selector);
+		// Update frame list if selector does not contain any space (which is a style of a frame)
+		if (selector.find(' ') == std::string::npos)
+		{
+			m_Frames.emplace_back((*m_cssMap.begin()).second);
+		}
+		else if (selector.find(".buttons") != std::string::npos)
+		{
+
+		}
 	}
 
 	return true;
@@ -112,4 +123,20 @@ std::list<std::string> ModBusUIFormatHelper::getFrames() const
 std::list<std::string> ModBusUIFormatHelper::getTexts() const
 {
 	return m_Texts;
+}
+
+void ModBusUIFormatHelper::updateComponentList(const std::string& _header)
+{
+	if (_header.find(".button-") != std::string::npos)
+	{
+		m_Buttons.emplace_back(m_cssMap[_header]);
+	}
+	else if (_header.find(".text-wrapper") != std::string::npos)
+	{
+		m_Texts.emplace_back(m_cssMap[_header]);
+	}
+	else if (_header.find(".buttons-") != std::string::npos)
+	{
+		m_buttonInCardFormat = m_cssMap[_header];
+	}
 }

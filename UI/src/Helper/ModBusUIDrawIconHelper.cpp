@@ -1,6 +1,5 @@
 #include<Helper/ModBusUIDrawIconHelper.h>
 #include<Common/ModBusLoggerDef.h>
-#include<Common/ModBusResource.h>
 #include<Common/ModBusDef.h>
 
 ModBusUIDrawIconHelper::ModBusUIDrawIconHelper(QWidget* parent) :
@@ -10,7 +9,7 @@ ModBusUIDrawIconHelper::ModBusUIDrawIconHelper(QWidget* parent) :
 
 }
 
-bool ModBusUIDrawIconHelper::onInitialize()
+bool ModBusUIDrawIconHelper::onInitialize(const std::string& _path)
 {
 	m_pPen = new QPen();
 	if (!m_pPen)
@@ -26,7 +25,7 @@ bool ModBusUIDrawIconHelper::onInitialize()
 		return false;
 	}
 
-	if (!loadIcons(m_pIcon, ModBusResource::getInstance()->getMainBGPath().c_str()))
+	if (!loadIcons(m_pIcon, _path.c_str()))
 	{
 		return false;
 	}
