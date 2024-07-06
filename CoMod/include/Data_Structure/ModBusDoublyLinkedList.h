@@ -1,10 +1,9 @@
 #pragma once
 #include <Core/pch.h>
-#include "ModBusLinkedListBase.h"
-#include "ModBusNode.h"
+#include <Data_Structure/ModBusLinkedListBase.h>
 
 template <typename T>
-class ModBus_Doubly_LinkedList : public ModBus_LinkedList_Base
+class ModBus_Doubly_LinkedList : public ModBus_LinkedList_Base<T>
 {
 public:
 	ModBus_Doubly_LinkedList();

@@ -1,6 +1,6 @@
 #pragma once
 #include <Core/pch.h>
-#include "ModBusSingleLinkedList.h"
+#include <Data_Structure/ModBusSingleLinkedList.h>
 
 template <typename T>
 ModBus_Single_LinkedList<T>::ModBus_Single_LinkedList()
@@ -289,7 +289,7 @@ bool ModBus_Single_LinkedList<T>::find(const T& _data, int& _index)
 }
 
 template<typename T>
-ModBus_Single_LinkedList<T>& ModBus_Single_LinkedList<T>::removeDuplicate()
+ModBus_LinkedList_Base<T>* ModBus_Single_LinkedList<T>::removeDuplicate()
 {
 	ModBus_Node<T>* p = m_first;
 	ModBus_Node<T>* q = m_first;
@@ -321,7 +321,7 @@ T& ModBus_Single_LinkedList<T>::operator[](const int& _index)
 }
 
 template <typename T>
-void ModBus_Single_LinkedList<T>::mergeByValue(ModBus_Single_LinkedList<T>& _list, int l, int m, int r, bool _reverse)
+void ModBus_Single_LinkedList<T>::mergeByValue(ModBus_LinkedList_Base<T>* _list, int l, int m, int r, bool _reverse)
 {
 	int leftArrSize = m - l + 1;
 	int rightArrSize = r - m;
