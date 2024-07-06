@@ -27,3 +27,8 @@ bool ModBusSharedData::getTerminateProgramStatus()
 {
 	return m_bQuitProgram;
 }
+
+COMOD_ALGORITHM_COMMON_SPLITSTRING ModBusSharedData::getSplitStringPtr()
+{
+	return std::bind(&CoMod::Algorithm::Common::spitString, std::placeholders::_1, std::placeholders::_2);
+}
