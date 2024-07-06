@@ -2,6 +2,7 @@
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusResource.h>
 #include<Common/ModBusDef.h>
+#include<Common/SharedData.h>
 
 ModBusUIFormatCardHelper::ModBusUIFormatCardHelper(QWidget* parent) :
 	ModBusUIFormatHelper(parent),
@@ -9,6 +10,17 @@ ModBusUIFormatCardHelper::ModBusUIFormatCardHelper(QWidget* parent) :
 	m_textWrapperFormat("")
 {
 
+}
+
+bool ModBusUIFormatCardHelper::onInitialize(const std::string& _path, const ecComponentType& _componentType)
+{
+	if (!ModBusUIFormatHelper::onInitialize(_path, _componentType))
+	{
+		MODBUSLOG_ERROR("Failed to init Common format helper");
+		return false;
+	}
+
+	convertStyleToCardFormat(m_card);
 }
 
 void ModBusUIFormatCardHelper::onFinalize()
@@ -40,7 +52,7 @@ std::list<std::string> ModBusUIFormatCardHelper::getButtons() const
 
 std::string ModBusUIFormatCardHelper::getFrames() const
 {
-	return m_Frames;
+	return m_card;
 }
 
 std::list<std::string> ModBusUIFormatCardHelper::getTexts() const
@@ -66,8 +78,65 @@ void ModBusUIFormatCardHelper::updateComponentList(const std::string& _header)
 	}
 	else if (_header.find(".card-") != std::string::npos)
 	{
-		m_Frames = m_cssMap[_header];
+		m_card = m_cssMap[_header];
 	}
 
 	MODBUSLOG_DEBUG("Parsing format Done!");
+}
+
+void ModBusUIFormatCardHelper::convertStyleToCardFormat(const std::string& _cssStyle)
+{
+	std::unordered_map<std::string, std::string> cardStyleMapping;
+	COMOD_ALGORITHM_COMMON_SPLITSTRING splitStringFuncPtr = ModBusSharedData::getInstance()->getSplitStringPtr();
+
+	std::vector<std::string> parsedProperties = splitStringFuncPtr(_cssStyle, ';');
+
+	for (auto& sProperty : parsedProperties)
+	{
+		std::vector<std::string> field = splitStringFuncPtr(sProperty, ':');
+		addToCardFormat(field, m_cardFormat);
+	}
+}
+
+void ModBusUIFormatCardHelper::addToCardFormat(std::vector<std::string> _property, stCardFormat& _stCardFormat)
+{
+	if ("align-items" == _property.at(0))
+	{
+		_stCardFormat.mAlign_items = _property.at(1);
+	}
+	else if ("background" == _property.at(0))
+	{
+		_stCardFormat.mBackground = _property.at(1);
+	}
+	else if ("background-color" == _property.at(0))
+	{
+		_stCardFormat.mBackgroundColor = _property.at(1);
+	}
+	else if ("border" == _property.at(0))
+	{
+		_stCardFormat.mBorderRadius = _property.at(1);
+	}
+	else if ("border-color" == _property.at(0))
+	{
+		_stCardFormat.mBorderColor = _property.at(1);
+	}
+	else if ("flex-direction" == _property.at(0))
+	{
+		if ("column" == _property.at(1))
+		{
+			_stCardFormat.mLayoutDirection = Vertical;
+		}
+		else
+		{
+			_stCardFormat.mLayoutDirection = Horizontal;
+		}
+	}
+	else if ("gap" == _property.at(0))
+	{
+		_stCardFormat.mLayoutInsidePadding = _property.at(1);
+	}
+	else if ("padding" == _property.at(0))
+	{
+		_stCardFormat.mLayoutOutsidePadding = _property.at(1);
+	}
 }

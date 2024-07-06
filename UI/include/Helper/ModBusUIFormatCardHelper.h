@@ -7,6 +7,8 @@ struct stCardFormat
 	std::string mBackground;
 	std::string mBackgroundColor;
 	eLayoutDirection mLayoutDirection;
+	std::string mLayoutInsidePadding;
+	std::string mLayoutOutsidePadding;
 	std::string mBorderColor;
 	std::string mBorderRadius;
 
@@ -16,7 +18,9 @@ struct stCardFormat
 		mBackgroundColor(""),
 		mBorderColor(""),
 		mBorderRadius(""),
-		mLayoutDirection(Horizontal)
+		mLayoutDirection(Horizontal),
+		mLayoutInsidePadding(""),
+		mLayoutOutsidePadding("")
 	{
 
 	}
@@ -30,6 +34,7 @@ public:
 	ModBusUIFormatCardHelper(QWidget* parent = nullptr);
 	virtual ~ModBusUIFormatCardHelper() = default;
 
+	virtual bool onInitialize(const std::string& _path = "", const ecComponentType& _componentType = ecComponentType::None) override;
 	virtual void onFinalize() override;
 	virtual void onUpdate() override;
 
@@ -39,15 +44,17 @@ public:
 
 protected:
 	void updateComponentList(const std::string&) override;
+	void convertStyleToCardFormat(const std::string&);
+	void addToCardFormat(std::vector<std::string>, stCardFormat&);
 
 private:
-	std::unordered_map<std::string, std::string> m_cssMap;
 	std::list<std::string> m_Buttons;
 	std::list<std::string> m_Texts;
 	std::list<std::string> m_Icons;
-	std::string m_Frames;
+	std::string m_card;
 	std::string m_buttonInCardFormat;
 	std::string m_textWrapperFormat;
+	stCardFormat m_cardFormat;
 	QFile* m_pCSSFile;
 	ecComponentType m_componentType;
 	QTextStream* m_pTextStream;
