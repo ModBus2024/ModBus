@@ -44,14 +44,15 @@ public:
 
 protected:
 	void updateComponentList(const std::string&) override;
-	void convertStyleToCardFormat(const std::string&);
+	bool convertStyleToCardFormat(const std::string&);
+	bool applyCSSFormat(const stCardFormat&);
 	void addToCardFormat(std::vector<std::string>, stCardFormat&);
 
 private:
 	std::list<std::string> m_Buttons;
 	std::list<std::string> m_Texts;
 	std::list<std::string> m_Icons;
-	std::string m_card;
+	std::string m_CardStyle;
 	std::string m_buttonInCardFormat;
 	std::string m_textWrapperFormat;
 	stCardFormat m_cardFormat;

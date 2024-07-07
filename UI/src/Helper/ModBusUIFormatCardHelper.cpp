@@ -1,6 +1,7 @@
 #include<Helper/ModBusUIFormatCardHelper.h>
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusResource.h>
+#include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusDef.h>
 #include<Common/SharedData.h>
 
@@ -20,7 +21,18 @@ bool ModBusUIFormatCardHelper::onInitialize(const std::string& _path, const ecCo
 		return false;
 	}
 
-	convertStyleToCardFormat(m_card);
+	if (!convertStyleToCardFormat(m_CardStyle))
+	{
+		MODBUSLOG_ERROR("Failed to convert CSS_Style to Card format");
+		return false;
+	}
+
+	return true;
+}
+
+bool ModBusUIFormatCardHelper::applyCSSFormat(const stCardFormat& _cardFormat)
+{
+
 }
 
 void ModBusUIFormatCardHelper::onFinalize()
@@ -52,7 +64,7 @@ std::list<std::string> ModBusUIFormatCardHelper::getButtons() const
 
 std::string ModBusUIFormatCardHelper::getFrames() const
 {
-	return m_card;
+	return m_CardStyle;
 }
 
 std::list<std::string> ModBusUIFormatCardHelper::getTexts() const
@@ -78,16 +90,22 @@ void ModBusUIFormatCardHelper::updateComponentList(const std::string& _header)
 	}
 	else if (_header.find(".card-") != std::string::npos)
 	{
-		m_card = m_cssMap[_header];
+		m_CardStyle = m_cssMap[_header];
 	}
 
 	MODBUSLOG_DEBUG("Parsing format Done!");
 }
 
-void ModBusUIFormatCardHelper::convertStyleToCardFormat(const std::string& _cssStyle)
+bool ModBusUIFormatCardHelper::convertStyleToCardFormat(const std::string& _cssStyle)
 {
-	std::unordered_map<std::string, std::string> cardStyleMapping;
+	// Get spitString's function pointer
 	COMOD_ALGORITHM_COMMON_SPLITSTRING splitStringFuncPtr = ModBusSharedData::getInstance()->getSplitStringPtr();
+
+	if (!splitStringFuncPtr)
+	{
+		MODBUSLOG_ERROR("Failed to get splitString function pointer!");
+		return false;
+	}
 
 	std::vector<std::string> parsedProperties = splitStringFuncPtr(_cssStyle, ';');
 
@@ -96,6 +114,8 @@ void ModBusUIFormatCardHelper::convertStyleToCardFormat(const std::string& _cssS
 		std::vector<std::string> field = splitStringFuncPtr(sProperty, ':');
 		addToCardFormat(field, m_cardFormat);
 	}
+
+	return true;
 }
 
 void ModBusUIFormatCardHelper::addToCardFormat(std::vector<std::string> _property, stCardFormat& _stCardFormat)
