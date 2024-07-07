@@ -28,7 +28,16 @@ enum class ecComponentType
 enum eLayoutDirection
 {
 	Horizontal = 0,
-	Vertical
+	Vertical,
+	Grid
+};
+
+enum eOutSidePaddingIndex
+{
+	Top = 0,
+	Bottom,
+	Left,
+	Right
 };
 
 /*---------------------------------------------------------*/

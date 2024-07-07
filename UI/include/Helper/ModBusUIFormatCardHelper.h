@@ -7,8 +7,8 @@ struct stCardFormat
 	std::string mBackground;
 	std::string mBackgroundColor;
 	eLayoutDirection mLayoutDirection;
-	std::string mLayoutInsidePadding;
-	std::string mLayoutOutsidePadding;
+	int mLayoutInsidePadding;
+	int* mLayoutOutsidePadding;
 	std::string mBorderColor;
 	std::string mBorderRadius;
 
@@ -19,10 +19,14 @@ struct stCardFormat
 		mBorderColor(""),
 		mBorderRadius(""),
 		mLayoutDirection(Horizontal),
-		mLayoutInsidePadding(""),
-		mLayoutOutsidePadding("")
+		mLayoutInsidePadding(0)
 	{
+		mLayoutOutsidePadding = (int*)calloc(4, sizeof(int));
+	}
 
+	~stCardFormat()
+	{
+		free(mLayoutOutsidePadding);
 	}
 
 	std::string exportStyleSheet();

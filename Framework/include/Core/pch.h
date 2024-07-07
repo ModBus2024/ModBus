@@ -45,6 +45,10 @@
 #include<QTextStream>
 #include<QGraphicsBlurEffect>
 #include<QRegularExpression>
+#include<QVBoxLayout>
+#include<QHBoxLayout>
+#include<QGridLayout>
+#include<QFormLayout>
 
 //Function libraries
 #include<stdio.h>

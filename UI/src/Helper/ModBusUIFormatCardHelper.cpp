@@ -1,4 +1,4 @@
-#include<Helper/ModBusUIFormatCardHelper.h>
+﻿#include<Helper/ModBusUIFormatCardHelper.h>
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusResource.h>
 #include<Common/ModBusLoggerDef.h>
@@ -153,10 +153,26 @@ void ModBusUIFormatCardHelper::addToCardFormat(std::vector<std::string> _propert
 	}
 	else if ("gap" == _property.at(0))
 	{
-		_stCardFormat.mLayoutInsidePadding = _property.at(1);
+		_stCardFormat.mLayoutInsidePadding = std::stoi(_property.at(1).substr(0, _property.at(1).find_first_not_of("0123456789")));
 	}
 	else if ("padding" == _property.at(0))
 	{
-		_stCardFormat.mLayoutOutsidePadding = _property.at(1);
+		COMOD_ALGORITHM_COMMON_SPLITSTRING splitStringFuncPtr = ModBusSharedData::getInstance()->getSplitStringPtr();
+
+		if (!splitStringFuncPtr)
+		{
+			MODBUSLOG_ERROR("Failed to get splitString function pointer!");
+			return;
+		}
+		std::vector<std::string> outSidePaddingToken = splitStringFuncPtr(_property.at(1), ' ');
+
+		int verticalPadding = std::stoi(outSidePaddingToken.at(0).substr(0, outSidePaddingToken.at(0).find_first_not_of("0123456789")));
+		int horizontalPadding = std::stoi(outSidePaddingToken.at(1).substr(0, outSidePaddingToken.at(1).find_first_not_of("0123456789")));
+
+		// Set value padding into OutSidePadding array
+		_stCardFormat.mLayoutOutsidePadding[Top] = verticalPadding;
+		_stCardFormat.mLayoutOutsidePadding[Bottom] = verticalPadding;
+		_stCardFormat.mLayoutOutsidePadding[Left] = horizontalPadding;
+		_stCardFormat.mLayoutOutsidePadding[Right] = horizontalPadding;
 	}
 }
