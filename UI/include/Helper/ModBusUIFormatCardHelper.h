@@ -31,7 +31,7 @@ struct stCardFormat
 class MOD_API ModBusUIFormatCardHelper : public ModBusUIFormatHelper
 {
 public:
-	ModBusUIFormatCardHelper(QWidget* parent = nullptr);
+	ModBusUIFormatCardHelper(QWidget* _target = nullptr);
 	virtual ~ModBusUIFormatCardHelper() = default;
 
 	virtual bool onInitialize(const std::string& _path = "", const ecComponentType& _componentType = ecComponentType::None) override;

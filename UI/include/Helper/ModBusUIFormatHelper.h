@@ -4,7 +4,7 @@
 class MOD_API ModBusUIFormatHelper : public ModBusUIHelper
 {
 public:
-	ModBusUIFormatHelper(QWidget* parent = nullptr);
+	ModBusUIFormatHelper(QWidget* _target = nullptr);
 	virtual ~ModBusUIFormatHelper() = default;
 
 	virtual bool onInitialize(const std::string& _path = "", const ecComponentType& _componentType=ecComponentType::None) override;

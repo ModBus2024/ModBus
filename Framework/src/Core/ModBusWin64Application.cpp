@@ -122,6 +122,6 @@ void ModBusWin64Application::mainLoop()
 int ModBusWin64Application::runMainLoop()
 {
 	ModBusTimer::getInstance()->m_timer.start(MODBUS_MAIN_DELAYTIME);
-	m_mainWindow->show();
+	m_mainWindow->onShow();
 	return exec();
 }

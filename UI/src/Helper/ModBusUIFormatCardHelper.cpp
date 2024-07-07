@@ -5,8 +5,8 @@
 #include<Common/ModBusDef.h>
 #include<Common/SharedData.h>
 
-ModBusUIFormatCardHelper::ModBusUIFormatCardHelper(QWidget* parent) :
-	ModBusUIFormatHelper(parent),
+ModBusUIFormatCardHelper::ModBusUIFormatCardHelper(QWidget* _target) :
+	ModBusUIFormatHelper(_target),
 	m_buttonInCardFormat(""),
 	m_textWrapperFormat("")
 {
@@ -32,7 +32,7 @@ bool ModBusUIFormatCardHelper::onInitialize(const std::string& _path, const ecCo
 
 bool ModBusUIFormatCardHelper::applyCSSFormat(const stCardFormat& _cardFormat)
 {
-
+	return true;
 }
 
 void ModBusUIFormatCardHelper::onFinalize()

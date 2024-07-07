@@ -5,7 +5,7 @@
 class MOD_API ModBusUIDrawIconHelper : public ModBusUIDrawHelper
 {
 public:
-	ModBusUIDrawIconHelper(QWidget* parent = nullptr);
+	ModBusUIDrawIconHelper(QWidget* _target = nullptr);
 	virtual ~ModBusUIDrawIconHelper() = default;
 
 	virtual bool onInitialize(const std::string& _path = "", const ecComponentType& _componentType=ecComponentType::None) override;
@@ -17,10 +17,10 @@ public:
 	MOD_FORCE_INLINE virtual void setTarget(QRect) override;
 	MOD_FORCE_INLINE virtual QRect* getTarget() override;
 
-protected:
 	void onDraw() override;
+
+protected:
 	bool loadIcons(QPixmap*& _pIcon, const char*);
-	void paintEvent(QPaintEvent* event) override;
 
 private:
 	QPen* m_pPen;

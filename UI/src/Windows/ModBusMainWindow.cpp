@@ -30,23 +30,23 @@ bool ModBusMainWindow::onInitialize()
 		return false;
 	}
 
-	m_pCard = new ModBusCardTCP(m_pDrawHelper);
-	if (!m_pCard)
-	{
-		MODBUSLOG_ERROR("Failed to create Menu Card");
-		return false;
-	}
+	//m_pCard = new ModBusCardTCP(this);
+	//if (!m_pCard)
+	//{
+	//	MODBUSLOG_ERROR("Failed to create Menu Card");
+	//	return false;
+	//}
 
-	if (!m_pCard->onInitialize())
-	{
-		MODBUSLOG_ERROR("Failed to init Menu Card!");
-		return false;
-	}
+	//if (!m_pCard->onInitialize())
+	//{
+	//	MODBUSLOG_ERROR("Failed to init Menu Card!");
+	//	return false;
+	//}
 
-	m_pCard->setFixedWidth(this->width()/2);
-	m_pCard->setFixedHeight(this->height()/2);
-	m_pCard->setStyle();
-	m_pCard->raise();
+	//m_pCard->setFixedWidth(this->width()/2);
+	//m_pCard->setFixedHeight(this->height()/2);
+	//m_pCard->setStyle();
+	//m_pCard->raise();
 
 	//ModBusUIFormatHelper* formatHelper = new ModBusUIFormatHelper();
 	//formatHelper->onInitialize(ModBusResource::getInstance()->getCSSCardTCPPath());
@@ -104,6 +104,12 @@ void ModBusMainWindow::keyPressEvent(QKeyEvent* event)
 	}
 }
 
+void ModBusMainWindow::onShow()
+{
+	//m_pDrawHelper->onDraw();
+	this->show();
+}
+
 ModBusMainWindow::~ModBusMainWindow()
 {
     if (ui)
@@ -113,3 +119,7 @@ ModBusMainWindow::~ModBusMainWindow()
     }
 }
 
+void ModBusMainWindow::paintEvent(QPaintEvent* event)
+{
+	m_pDrawHelper->onDraw();
+}

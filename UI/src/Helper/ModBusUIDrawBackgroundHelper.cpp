@@ -3,11 +3,12 @@
 #include<Common/ModBusResource.h>
 #include<Common/ModBusDef.h>
 
-ModBusUIDrawBackgroundHelper::ModBusUIDrawBackgroundHelper(QWidget* parent) :
-	ModBusUIDrawHelper(parent),
-	m_pBackground(nullptr)
+ModBusUIDrawBackgroundHelper::ModBusUIDrawBackgroundHelper(QWidget* _target) :
+	ModBusUIDrawHelper(_target),
+	m_pBackground(nullptr),
+	m_pTargetRect(nullptr)
 {
-	this->resize(parent->width(), parent->height());
+
 }
 
 bool ModBusUIDrawBackgroundHelper::onInitialize(const std::string& _path, const ecComponentType& _componentType)
@@ -31,7 +32,7 @@ bool ModBusUIDrawBackgroundHelper::onInitialize(const std::string& _path, const 
 		return false;
 	}
 	
-	m_pTarget = new QRect(0, 0, m_parent->width(), m_parent->height());
+	m_pTargetRect = new QRect(0, 0, m_target->width(), m_target->height());
 
 	return true;
 }
@@ -39,13 +40,13 @@ bool ModBusUIDrawBackgroundHelper::onInitialize(const std::string& _path, const 
 void ModBusUIDrawBackgroundHelper::onFinalize()
 {
 	MOD_FREE_MEMORY(m_pBackground)
-	MOD_FREE_MEMORY(m_pTarget)
+	MOD_FREE_MEMORY(m_pTargetRect)
 	MOD_FREE_MEMORY(m_pPen)
 }
 
 void ModBusUIDrawBackgroundHelper::onUpdate()
 {
-	update();
+	onDraw();
 }
 
 void ModBusUIDrawBackgroundHelper::setPixMap(QPixmap _background)
@@ -60,17 +61,12 @@ QPixmap* ModBusUIDrawBackgroundHelper::getPixMap()
 
 void ModBusUIDrawBackgroundHelper::setTarget(QRect _target)
 {
-	m_pTarget = &_target;
+	m_pTargetRect = &_target;
 }
 
 QRect* ModBusUIDrawBackgroundHelper::getTarget()
 {
-	return m_pTarget;
-}
-
-void ModBusUIDrawBackgroundHelper::paintEvent(QPaintEvent* event)
-{
-	this->onDraw();
+	return m_pTargetRect;
 }
 
 bool ModBusUIDrawBackgroundHelper::loadBackground(const char* _filePath)
@@ -86,10 +82,10 @@ bool ModBusUIDrawBackgroundHelper::loadBackground(const char* _filePath)
 
 void ModBusUIDrawBackgroundHelper::onDraw()
 {
-	QPainter painter(this);
+	QPainter painter(m_target);
 
 	if (!m_pBackground->isNull())
 	{
-		painter.drawPixmap(*m_pTarget, *m_pBackground, m_pBackground->rect());
+		painter.drawPixmap(*m_pTargetRect, *m_pBackground, m_pBackground->rect());
 	}
 }

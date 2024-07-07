@@ -4,7 +4,7 @@
 class ModBusUIDrawBackgroundHelper : public ModBusUIDrawHelper
 {
 public:
-	ModBusUIDrawBackgroundHelper(QWidget* parent = nullptr);
+	ModBusUIDrawBackgroundHelper(QWidget* _target = nullptr);
 	virtual ~ModBusUIDrawBackgroundHelper() = default;
 
 	virtual bool onInitialize(const std::string& _path = "", const ecComponentType& _componentType=ecComponentType::None) override;
@@ -16,13 +16,13 @@ public:
 	MOD_FORCE_INLINE virtual void setTarget(QRect) override;
 	MOD_FORCE_INLINE virtual QRect* getTarget() override;
 
-protected:
 	void onDraw() override;
+
+protected:
 	bool loadBackground(const char*);
-	void paintEvent(QPaintEvent* event) override;
 
 private:
 	QPen* m_pPen;
 	QPixmap* m_pBackground;
-	QRect* m_pTarget;
+	QRect* m_pTargetRect;
 };

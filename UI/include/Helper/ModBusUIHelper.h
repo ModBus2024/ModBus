@@ -2,13 +2,11 @@
 #include<Core/pch.h>
 #include<Common/ModBusDef.h>
 
-class ModBusUIHelper : public QWidget
+class ModBusUIHelper
 {
-	Q_OBJECT	
 public:
-	explicit ModBusUIHelper(QWidget* parent=nullptr) : 
-		QWidget(parent),
-		m_parent(parent)
+	explicit ModBusUIHelper(QWidget* _target=nullptr) : 
+		m_target(_target)
 	{
 
 	}
@@ -19,5 +17,5 @@ public:
 	virtual void onUpdate() = 0;
 
 protected:
-	QWidget* m_parent;
+	QWidget* m_target;
 };

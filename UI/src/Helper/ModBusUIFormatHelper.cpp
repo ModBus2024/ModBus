@@ -3,8 +3,8 @@
 #include<Common/ModBusResource.h>
 #include<Common/ModBusDef.h>
 
-ModBusUIFormatHelper::ModBusUIFormatHelper(QWidget* parent) :
-	ModBusUIHelper(parent),
+ModBusUIFormatHelper::ModBusUIFormatHelper(QWidget* _target) :
+	ModBusUIHelper(_target),
 	m_pCSSFile(nullptr),
 	m_pTextStream(nullptr),
 	m_componentType(ecComponentType::None)

@@ -2,8 +2,8 @@
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusDef.h>
 
-ModBusUIDrawIconHelper::ModBusUIDrawIconHelper(QWidget* parent) :
-	ModBusUIDrawHelper(parent),
+ModBusUIDrawIconHelper::ModBusUIDrawIconHelper(QWidget* _target) :
+	ModBusUIDrawHelper(_target),
 	m_pIcon(nullptr)
 {
 
@@ -30,7 +30,7 @@ bool ModBusUIDrawIconHelper::onInitialize(const std::string& _path, const ecComp
 		return false;
 	}
 	
-	m_pTarget = new QRect(0, 0, m_parent->width(), m_parent->height());
+	m_pTarget = new QRect(0, 0, m_target->width(), m_target->height());
 
 	return true;
 
@@ -42,11 +42,6 @@ void ModBusUIDrawIconHelper::onFinalize()
 }
 
 void ModBusUIDrawIconHelper::onUpdate()
-{
-
-}
-
-void ModBusUIDrawIconHelper::paintEvent(QPaintEvent* event)
 {
 
 }

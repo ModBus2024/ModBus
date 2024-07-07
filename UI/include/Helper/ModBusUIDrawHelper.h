@@ -4,7 +4,7 @@
 class ModBusUIDrawHelper : public ModBusUIHelper
 {
 public:
-	ModBusUIDrawHelper(QWidget* parent = nullptr);
+	ModBusUIDrawHelper(QWidget* _target = nullptr);
 	virtual ~ModBusUIDrawHelper() = default;
 
 	virtual bool onInitialize(const std::string& _path = "", const ecComponentType& _componentType=ecComponentType::None) = 0;
@@ -16,7 +16,7 @@ public:
 	MOD_FORCE_INLINE virtual void setTarget(QRect) = 0;
 	MOD_FORCE_INLINE virtual QRect* getTarget() = 0;
 
-protected:
+public:
 	virtual void onDraw() = 0;
 
 private:

@@ -3,10 +3,10 @@
 #include<Common/ModBusResource.h>
 #include<Common/ModBusDef.h>
 
-ModBusUIDrawHelper::ModBusUIDrawHelper(QWidget* parent) :
-	ModBusUIHelper(parent),
+ModBusUIDrawHelper::ModBusUIDrawHelper(QWidget* _target) :
+	ModBusUIHelper(_target),
 	m_pPen(nullptr),
 	m_pTarget(nullptr)
 {
-	this->resize(parent->width(), parent->height());
+
 }
