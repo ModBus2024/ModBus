@@ -115,5 +115,6 @@ template struct ModBusSize<double>;
 
 // CoMod's function pointer definition
 using COMOD_ALGORITHM_COMMON_SPLITSTRING = std::function<std::vector<std::string>(const std::string&, const char&)>;
+using COMOD_ALGORITHM_COMMON_REPLACESUBSTRING = std::function<void(std::string&, const std::string&, const std::string&)>;
 
 extern std::string convertReceiverIdToString(const ecReceiverId& _receiverId);

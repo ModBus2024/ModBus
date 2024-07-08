@@ -16,6 +16,7 @@ public:
 
 	// Get function pointer of splitstring algorihm from CoMod
 	COMOD_ALGORITHM_COMMON_SPLITSTRING getSplitStringPtr();
+	COMOD_ALGORITHM_COMMON_REPLACESUBSTRING getReplaceSubString();
 	
 private:
 	ModBusSharedData() = default;

@@ -19,6 +19,21 @@ namespace CoMod
 
 				return result;
 			}
+
+			void replaceSubString(std::string& _originString, const std::string& _oldString, const std::string& _newString)
+			{
+				int nPos = 0;
+				while (true)
+				{
+					nPos = _originString.find(_oldString, nPos);
+					if (std::string::npos == nPos)
+					{
+						break;
+					}
+					_originString.replace(nPos, _oldString.length(), _newString);
+					nPos += _oldString.length();
+				}
+			}
 		}
 	}
 }

@@ -32,3 +32,8 @@ COMOD_ALGORITHM_COMMON_SPLITSTRING ModBusSharedData::getSplitStringPtr()
 {
 	return std::bind(&CoMod::Algorithm::Common::spitString, std::placeholders::_1, std::placeholders::_2);
 }
+
+COMOD_ALGORITHM_COMMON_REPLACESUBSTRING ModBusSharedData::getReplaceSubString()
+{
+	return std::bind(&CoMod::Algorithm::Common::replaceSubString, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3);
+}
