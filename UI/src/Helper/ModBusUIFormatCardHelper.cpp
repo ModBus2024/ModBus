@@ -32,6 +32,14 @@ bool ModBusUIFormatCardHelper::onInitialize(const std::string& _path)
 
 bool ModBusUIFormatCardHelper::applyCSSFormat(const stCardFormat& _cardFormat)
 {
+	std::string cssFormat = "";
+	std::string background = _cardFormat.mBackground;
+	COMOD_ALGORITHM_COMMON_REPLACESUBSTRING replaceSubStringPtr = ModBusSharedData::getInstance()->getReplaceSubString();
+	replaceSubStringPtr(background, "linear-gradient", "qlineargradient");
+	//replaceSubStringPtr(background, "linear-gradient", "qlineargradient");
+	//replaceSubStringPtr(background, "linear-gradient", "qlineargradient");
+	//replaceSubStringPtr(background, "linear-gradient", "qlineargradient");
+
 	return true;
 }
 
