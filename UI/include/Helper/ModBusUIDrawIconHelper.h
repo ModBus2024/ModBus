@@ -1,6 +1,6 @@
 #pragma once
 #include<Core/pch.h>
-#include<Helper/ModBusUIDrawHelper.h>
+#include<Helper/Interface/ModBusUIDrawHelper.h>
 
 class MOD_API ModBusUIDrawIconHelper : public ModBusUIDrawHelper
 {
@@ -8,7 +8,7 @@ public:
 	ModBusUIDrawIconHelper(QWidget* _target = nullptr);
 	virtual ~ModBusUIDrawIconHelper() = default;
 
-	virtual bool onInitialize(const std::string& _path = "", const ecComponentType& _componentType=ecComponentType::None) override;
+	virtual bool onInitialize(const std::string& _path = "") override;
 	virtual void onFinalize() override;
 	virtual void onUpdate() override;
 

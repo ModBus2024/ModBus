@@ -9,7 +9,7 @@ ModBusUIDrawIconHelper::ModBusUIDrawIconHelper(QWidget* _target) :
 
 }
 
-bool ModBusUIDrawIconHelper::onInitialize(const std::string& _path, const ecComponentType& _componentType)
+bool ModBusUIDrawIconHelper::onInitialize(const std::string& _path)
 {
 	m_pPen = new QPen();
 	if (!m_pPen)

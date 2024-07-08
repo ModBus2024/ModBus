@@ -1,5 +1,5 @@
 #pragma once
-#include<Helper/ModBusUIFormatHelper.h>
+#include<Helper/Interface/ModBusUIFormatHelper.h>
 
 struct stCardFormat
 {
@@ -38,7 +38,7 @@ public:
 	ModBusUIFormatCardHelper(QWidget* _target = nullptr);
 	virtual ~ModBusUIFormatCardHelper() = default;
 
-	virtual bool onInitialize(const std::string& _path = "", const ecComponentType& _componentType = ecComponentType::None) override;
+	virtual bool onInitialize(const std::string& _path = "") override;
 	virtual void onFinalize() override;
 	virtual void onUpdate() override;
 
@@ -61,6 +61,5 @@ private:
 	std::string m_textWrapperFormat;
 	stCardFormat m_cardFormat;
 	QFile* m_pCSSFile;
-	ecComponentType m_componentType;
 	QTextStream* m_pTextStream;
 };

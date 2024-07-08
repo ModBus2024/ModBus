@@ -1,0 +1,60 @@
+#include<Component/ModBusCard_TCP.h>
+#include<Helper/ModBusUIFormatCardHelper.h>
+#include<Helper/ModBusUILayoutHelper.h>
+#include<Common/ModBusLoggerDef.h>
+#include<Common/ModBusResource.h>
+#include<Common/ModBusDef.h>
+
+ModBusCard_TCP::ModBusCard_TCP(QWidget* parent) :
+	ModBusCard(parent)
+{
+	
+}
+
+bool ModBusCard_TCP::onInitialize()
+{
+	m_pFormatHelper = new ModBusUIFormatCardHelper(this);
+	if (!m_pFormatHelper)
+	{
+		MODBUSLOG_ERROR("Failed to create Draw Helper!");
+		return false;
+	}
+
+	if (!m_pFormatHelper->onInitialize(ModBusResource::getInstance()->getCSSCardTCPPath()))
+	{
+		MODBUSLOG_ERROR("Failed to init Format Helper!");
+		return false;
+	}
+
+	m_pLayoutHelper = new ModBusUILayoutHelper(this);
+	if (!m_pFormatHelper)
+	{
+		MODBUSLOG_ERROR("Failed to create Layout Helper!");
+		return false;
+	}
+
+	if (!m_pLayoutHelper->onInitialize())
+	{
+		MODBUSLOG_ERROR("Failed to init Layout Helper!");
+		return false;
+	}
+
+	return true;
+}
+
+void ModBusCard_TCP::onUpdate()
+{
+
+}
+
+void ModBusCard_TCP::onFinalize()
+{
+	MOD_FREE_MEMORY(m_pFormatHelper)
+	MOD_FREE_MEMORY(m_pLayoutHelper)
+}
+
+void ModBusCard_TCP::setStyle()
+{
+	//std::string style = m_pFormatHelper->getFrames();
+	//setStyleSheet(QString(style.c_str()));
+}

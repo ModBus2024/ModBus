@@ -13,17 +13,8 @@
 #define MAIN_WINDOW_WIDTH 1300
 #define MAIN_WINDOW_HEIGHT 800
 
-/*-------------------- Format definition --------------------*/
+/*-------------------- UI definition --------------------*/
 #define CSS_REGEX_RULE R"(([^{}]+)\{([^{}]+)\})" 
-
-enum class ecComponentType
-{
-	None = -1,
-	Card,
-	Button,
-	Tab,
-	Bar
-};
 
 enum eLayoutDirection
 {
@@ -39,9 +30,10 @@ enum eOutSidePaddingIndex
 	Left,
 	Right
 };
-
 /*---------------------------------------------------------*/
 
+/*-------------------- Core definition --------------------*/
+#define CSS_REGEX_RULE R"(([^{}]+)\{([^{}]+)\})" 
 enum class ecMethodId
 {
 	None = -1,
@@ -84,6 +76,7 @@ enum class ecServiceType
 	System,
 	MAX
 };
+/*---------------------------------------------------------*/
 
 template<typename T>
 struct ModBusSize

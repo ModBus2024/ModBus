@@ -1,5 +1,5 @@
 #pragma once
-#include<Helper/ModBusUIDrawHelper.h>
+#include<Helper/Interface/ModBusUIDrawHelper.h>
 
 class ModBusUIDrawBackgroundHelper : public ModBusUIDrawHelper
 {
@@ -7,7 +7,7 @@ public:
 	ModBusUIDrawBackgroundHelper(QWidget* _target = nullptr);
 	virtual ~ModBusUIDrawBackgroundHelper() = default;
 
-	virtual bool onInitialize(const std::string& _path = "", const ecComponentType& _componentType=ecComponentType::None) override;
+	virtual bool onInitialize(const std::string& _path = "") override;
 	virtual void onFinalize() override;
 	virtual void onUpdate() override;
 

@@ -8,7 +8,6 @@
 #include<Common/ModBusDef.h>
 #include<Common/SharedData.h>
 #include<Common/ModBusLoggerDef.h>
-#include<Helper/ModBusUIDrawHelper.h>
 
 ModBusWin64Application::ModBusWin64Application(int _argc, char** _argv) :
 	ModBusApplication(_argc, _argv)

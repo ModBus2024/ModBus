@@ -11,7 +11,7 @@ ModBusUIDrawBackgroundHelper::ModBusUIDrawBackgroundHelper(QWidget* _target) :
 
 }
 
-bool ModBusUIDrawBackgroundHelper::onInitialize(const std::string& _path, const ecComponentType& _componentType)
+bool ModBusUIDrawBackgroundHelper::onInitialize(const std::string& _path)
 {
 	m_pPen = new QPen();
 	if (!m_pPen)

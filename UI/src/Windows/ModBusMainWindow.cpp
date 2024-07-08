@@ -2,10 +2,10 @@
 #include<Event/ModBusEventHandler.h>
 #include<Event/ModBusMethodEvent.h>
 #include<Helper/ModBusUIDrawBackgroundHelper.h>
-#include<Helper/ModBusUIFormatHelper.h>
+//#include<Helper/ModBusUIFormatHelper.h>
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusResource.h>
-#include<Component/ModBusCardTCP.h>
+#include<Component/ModBusCard_TCP.h>
 
 ModBusMainWindow::ModBusMainWindow(QWidget* parent) :
 	ModBusWindowBase(parent),

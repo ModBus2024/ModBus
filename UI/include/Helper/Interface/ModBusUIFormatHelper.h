@@ -1,5 +1,5 @@
 #pragma once
-#include<Helper/ModBusUIHelper.h>
+#include<Helper/Interface/ModBusUIHelper.h>
 
 class MOD_API ModBusUIFormatHelper : public ModBusUIHelper
 {
@@ -7,7 +7,7 @@ public:
 	ModBusUIFormatHelper(QWidget* _target = nullptr);
 	virtual ~ModBusUIFormatHelper() = default;
 
-	virtual bool onInitialize(const std::string& _path = "", const ecComponentType& _componentType=ecComponentType::None) override;
+	virtual bool onInitialize(const std::string& _path = "") override;
 	virtual void onFinalize() override;
 	virtual void onUpdate() override;
 
@@ -20,6 +20,5 @@ protected:
 protected:
 	std::unordered_map<std::string, std::string> m_cssMap;
 	QFile* m_pCSSFile;
-	ecComponentType m_componentType;
 	QTextStream* m_pTextStream;
 };

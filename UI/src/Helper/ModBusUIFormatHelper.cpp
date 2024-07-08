@@ -1,4 +1,4 @@
-#include<Helper/ModBusUIFormatHelper.h>
+#include<Helper/Interface/ModBusUIFormatHelper.h>
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusResource.h>
 #include<Common/ModBusDef.h>
@@ -6,16 +6,13 @@
 ModBusUIFormatHelper::ModBusUIFormatHelper(QWidget* _target) :
 	ModBusUIHelper(_target),
 	m_pCSSFile(nullptr),
-	m_pTextStream(nullptr),
-	m_componentType(ecComponentType::None)
+	m_pTextStream(nullptr)
 {
 
 }
 
-bool ModBusUIFormatHelper::onInitialize(const std::string& _path, const ecComponentType& _componentType)
+bool ModBusUIFormatHelper::onInitialize(const std::string& _path)
 {
-	m_componentType = _componentType;
-
 	if (!this->loadCSSMap(_path))
 	{
 		MODBUSLOG_ERROR("Failed to load CSS map!");

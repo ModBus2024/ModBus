@@ -1,6 +1,6 @@
 #pragma once
 #include<Core/pch.h>
-#include<Helper/ModBusUIHelper.h>
+#include<Helper/Interface/ModBusUIHelper.h>
 
 enum eLayoutDirection;
 class MOD_API ModBusUILayoutHelper : public ModBusUIHelper
@@ -9,7 +9,7 @@ public:
 	ModBusUILayoutHelper(QWidget* _target=nullptr);
 	virtual ~ModBusUILayoutHelper() = default;
 
-	virtual bool onInitialize(const std::string& _path="", const ecComponentType& _componentType=ecComponentType::None) override;
+	virtual bool onInitialize(const std::string& _path="") override;
 	virtual void onFinalize() override;
 	virtual void onUpdate() override;
 

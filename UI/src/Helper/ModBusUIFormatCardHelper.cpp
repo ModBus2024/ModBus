@@ -13,9 +13,9 @@ ModBusUIFormatCardHelper::ModBusUIFormatCardHelper(QWidget* _target) :
 
 }
 
-bool ModBusUIFormatCardHelper::onInitialize(const std::string& _path, const ecComponentType& _componentType)
+bool ModBusUIFormatCardHelper::onInitialize(const std::string& _path)
 {
-	if (!ModBusUIFormatHelper::onInitialize(_path, _componentType))
+	if (!ModBusUIFormatHelper::onInitialize(_path))
 	{
 		MODBUSLOG_ERROR("Failed to init Common format helper");
 		return false;

@@ -10,7 +10,7 @@ ModBusUILayoutHelper::ModBusUILayoutHelper(QWidget* _target) :
 
 }
 
-bool ModBusUILayoutHelper::onInitialize(const std::string& _path, const ecComponentType& _componentType)
+bool ModBusUILayoutHelper::onInitialize(const std::string& _path)
 {
 	// ModBusUILayoutHelper doesn't need to init anything at this momment
 	return true;
