@@ -12,5 +12,5 @@ public:
     virtual void onUpdate() override;
 
 public:
-    virtual void setStyle() override;
+    virtual bool setStyle() override;
 };

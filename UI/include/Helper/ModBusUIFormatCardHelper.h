@@ -1,5 +1,6 @@
 #pragma once
 #include<Helper/Interface/ModBusUIFormatHelper.h>
+#include<Common/ModBusDef.h>
 
 struct stCardFormat
 {
@@ -10,6 +11,7 @@ struct stCardFormat
 	int mLayoutInsidePadding;
 	int* mLayoutOutsidePadding;
 	std::string mBorderColor;
+	std::string mBorderColorGradient;
 	std::string mBorderRadius;
 
 	stCardFormat() :
@@ -18,6 +20,7 @@ struct stCardFormat
 		mBackgroundColor(""),
 		mBorderColor(""),
 		mBorderRadius(""),
+		mBorderColorGradient(""),
 		mLayoutDirection(Horizontal),
 		mLayoutInsidePadding(0)
 	{
@@ -41,16 +44,27 @@ public:
 	virtual bool onInitialize(const std::string& _path = "") override;
 	virtual void onFinalize() override;
 	virtual void onUpdate() override;
+	virtual void applyCSSFormatToTarget() override;
 
 	std::list<std::string> getButtons() const;
 	std::list<std::string> getTexts() const;
 	std::string getFrames() const;
+	stCardFormat getCardFormat() const;
 
 protected:
 	void updateComponentList(const std::string&) override;
+
+private:
+	// Methods to create stCardFormat m_cardFormat
 	bool convertStyleToCardFormat(const std::string&);
-	bool applyCSSFormat(const stCardFormat&);
-	void addToCardFormat(std::vector<std::string>, stCardFormat&);
+	void setCardFormat(std::vector<std::string>);
+
+	// Methods to convert attributes in m_cardFormat from CSS to Qt language
+	void convertCSSToQtFormat();
+	std::string convertGradientColorToQStyle(const std::string&);
+
+	// Methods to create new Qt-Style format through stCardFormat m_cardFormat
+	std::string createQtStyleSheet();
 
 private:
 	std::list<std::string> m_Buttons;
@@ -60,6 +74,8 @@ private:
 	std::string m_buttonInCardFormat;
 	std::string m_textWrapperFormat;
 	stCardFormat m_cardFormat;
-	QFile* m_pCSSFile;
-	QTextStream* m_pTextStream;
+	COMOD_ALGORITHM_COMMON_SPLITSTRING splitStringFunc;
+	COMOD_ALGORITHM_COMMON_REPLACESUBSTRING replaceSubStringFunc;
+	COMOD_ALGORITHM_COMMON_ANGLETOCOORDINATE angleToCoordinateFunc;
+	COMOD_ALGORITHM_COMMON_STRINGTONUMBER stringToNumberFunc;
 };

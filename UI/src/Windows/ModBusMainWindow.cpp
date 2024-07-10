@@ -30,41 +30,33 @@ bool ModBusMainWindow::onInitialize()
 		return false;
 	}
 
-	//m_pCard = new ModBusCardTCP(this);
-	//if (!m_pCard)
-	//{
-	//	MODBUSLOG_ERROR("Failed to create Menu Card");
-	//	return false;
-	//}
+	m_pCard = new ModBusCard_TCP(this);
+	if (!m_pCard)
+	{
+		MODBUSLOG_ERROR("Failed to create Menu Card");
+		return false;
+	}
 
-	//if (!m_pCard->onInitialize())
-	//{
-	//	MODBUSLOG_ERROR("Failed to init Menu Card!");
-	//	return false;
-	//}
+	if (!m_pCard->onInitialize())
+	{
+		MODBUSLOG_ERROR("Failed to init Menu Card!");
+		return false;
+	}
 
-	//m_pCard->setFixedWidth(this->width()/2);
-	//m_pCard->setFixedHeight(this->height()/2);
-	//m_pCard->setStyle();
-	//m_pCard->raise();
+	m_pCard->setFixedWidth(this->width() / 2.3);
+	m_pCard->setFixedHeight(this->height() / 2.3);
 
-	//ModBusUIFormatHelper* formatHelper = new ModBusUIFormatHelper();
-	//formatHelper->onInitialize(ModBusResource::getInstance()->getCSSCardTCPPath());
+	if (!m_pCard->setStyle())
+	{
+		MODBUSLOG_ERROR("Failed to set Card's style!");
+		return false;
+	}
 
-	//QPushButton* m_test = new QPushButton(this);
-
-	//std::string style = *formatHelper->getFrames().begin();
-	//m_test->setFixedWidth(this->width() / 2.3);
-	//m_test->setFixedHeight(this->height() / 2.3);
-	//m_test->setStyleSheet(QString(style.c_str()));
-	//m_test->raise();
-	//QGraphicsBlurEffect blur;
-	//blur.setBlurRadius(1000);
-	//m_test->setGraphicsEffect(&blur);
-	//QRect screenGeometry = this->geometry();
-	//int x = (screenGeometry.width() - m_test->width()) / 2;
-	//int y = (screenGeometry.height() - m_test->height()) / 2;
-	//m_test->move(x, y);
+	m_pCard->raise();
+	QRect screenGeometry = this->geometry();
+	int x = (screenGeometry.width() - m_pCard->width()) / 2;
+	int y = (screenGeometry.height() - m_pCard->height()) / 2;
+	m_pCard->move(x, y);
 
 	// Move main window to center of screen after booting process
 	centerWindow();

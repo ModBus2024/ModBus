@@ -37,3 +37,13 @@ COMOD_ALGORITHM_COMMON_REPLACESUBSTRING ModBusSharedData::getReplaceSubString()
 {
 	return std::bind(&CoMod::Algorithm::Common::replaceSubString, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3);
 }
+
+COMOD_ALGORITHM_COMMON_ANGLETOCOORDINATE ModBusSharedData::getAngleToCoordinate()
+{
+	return std::bind(&CoMod::Algorithm::Common::angleToCoordinate, std::placeholders::_1);
+}
+
+COMOD_ALGORITHM_COMMON_STRINGTONUMBER ModBusSharedData::getStringtoNumber()
+{
+	return std::bind(&CoMod::Algorithm::Common::stringToNumber, std::placeholders::_1);
+}

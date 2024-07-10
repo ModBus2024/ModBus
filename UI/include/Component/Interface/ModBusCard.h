@@ -7,6 +7,6 @@ public:
     ModBusCard(QWidget* parent = nullptr);
 	virtual ~ModBusCard() = default;
 
-    virtual bool loadFormat() = 0;
-    virtual void setStyle() = 0;
+    //virtual bool loadFormat() = 0;
+    virtual bool setStyle() = 0;
 };

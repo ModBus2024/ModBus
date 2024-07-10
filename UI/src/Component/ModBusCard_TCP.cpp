@@ -53,8 +53,15 @@ void ModBusCard_TCP::onFinalize()
 	MOD_FREE_MEMORY(m_pLayoutHelper)
 }
 
-void ModBusCard_TCP::setStyle()
+bool ModBusCard_TCP::setStyle()
 {
-	//std::string style = m_pFormatHelper->getFrames();
-	//setStyleSheet(QString(style.c_str()));
+	if (!m_pFormatHelper)
+	{
+		MODBUSLOG_ERROR("Format Helper pointer is NULL or Invalid!");
+		return false;
+	}
+
+	m_pFormatHelper->applyCSSFormatToTarget();
+
+	return true;
 }

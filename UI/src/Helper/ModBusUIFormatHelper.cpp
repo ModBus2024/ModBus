@@ -72,8 +72,9 @@ bool ModBusUIFormatHelper::loadCSSMap(const std::string& _CSSPath)
 		std::string selector = matchCase.captured(1).trimmed().toStdString();
 		std::string rule = matchCase.captured(2).trimmed().toStdString();
 		m_cssMap.emplace(selector, rule);
+		
+		// Call updateComponentList existed in Widget -> This function is belong to concrete class
 		updateComponentList(selector);
-		// Update frame list if selector does not contain any space (which is a style of a frame)
 	}
 
 	return true;

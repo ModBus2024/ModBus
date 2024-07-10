@@ -7,7 +7,7 @@ namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
 
 class ModBusUIDrawHelper;
-class ModBusCardTCP;
+class ModBusCard_TCP;
 class ModBusMainWindow : public ModBusWindowBase
 {
 public:
@@ -26,5 +26,5 @@ protected:
 
 private:
     ModBusUIDrawHelper* m_pDrawHelper;
-    ModBusCardTCP* m_pCard;
+    ModBusCard_TCP* m_pCard;
 };

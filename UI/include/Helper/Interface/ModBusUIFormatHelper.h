@@ -12,6 +12,7 @@ public:
 	virtual void onUpdate() override;
 
 	std::unordered_map<std::string, std::string> getCSSMap() const;
+	virtual void applyCSSFormatToTarget() = 0;
 
 protected:
 	virtual void updateComponentList(const std::string&) = 0;

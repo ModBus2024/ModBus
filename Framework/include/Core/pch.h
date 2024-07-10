@@ -15,6 +15,8 @@
 #include<algorithm>
 #include<limits>
 #include<fstream>
+#include<math.h>
+#include<regex>
 
 // CXX container
 #include<vector>
