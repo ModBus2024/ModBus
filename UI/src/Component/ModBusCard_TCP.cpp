@@ -5,8 +5,8 @@
 #include<Common/ModBusResource.h>
 #include<Common/ModBusDef.h>
 
-ModBusCard_TCP::ModBusCard_TCP(QWidget* parent) :
-	ModBusCard(parent)
+ModBusCard_TCP::ModBusCard_TCP(QWidget* parent, Qt::WindowFlags f) :
+	ModBusCard(parent, f)
 {
 	
 }
@@ -64,4 +64,9 @@ bool ModBusCard_TCP::setStyle()
 	m_pFormatHelper->applyCSSFormatToTarget();
 
 	return true;
+}
+
+std::string ModBusCard_TCP::getStyle()
+{
+	return m_pFormatHelper->getStyleSheet();
 }

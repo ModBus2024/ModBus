@@ -1,12 +1,25 @@
 #pragma once
-#include<Component/Interface/ModBusComponentBase.h>
+#include<Core/pch.h>
 
-class MOD_API ModBusCard : public ModBusComponentBase
+class ModBusUILayoutHelper;
+class ModBusUIFormatCardHelper;
+
+class MOD_API ModBusCard : public QFrame
 {
-public:
-    ModBusCard(QWidget* parent = nullptr);
-	virtual ~ModBusCard() = default;
+    Q_OBJECT
 
-    //virtual bool loadFormat() = 0;
-    virtual bool setStyle() = 0;
+public:
+    ModBusCard(QWidget* parent = nullptr, Qt::WindowFlags f = Qt::WindowFlags());
+    virtual ~ModBusCard() = default;
+
+    virtual bool onInitialize() = 0;
+    virtual void onFinalize() = 0;
+    virtual void onUpdate() = 0;
+
+public:
+    bool virtual setStyle() = 0;
+
+protected:
+    ModBusUILayoutHelper* m_pLayoutHelper;
+    ModBusUIFormatCardHelper* m_pFormatHelper;
 };

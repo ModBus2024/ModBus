@@ -50,6 +50,7 @@ public:
 	std::list<std::string> getTexts() const;
 	std::string getFrames() const;
 	stCardFormat getCardFormat() const;
+	std::string getStyleSheet();
 
 protected:
 	void updateComponentList(const std::string&) override;

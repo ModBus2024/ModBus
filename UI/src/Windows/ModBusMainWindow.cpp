@@ -52,11 +52,22 @@ bool ModBusMainWindow::onInitialize()
 		return false;
 	}
 
-	m_pCard->raise();
 	QRect screenGeometry = this->geometry();
 	int x = (screenGeometry.width() - m_pCard->width()) / 2;
 	int y = (screenGeometry.height() - m_pCard->height()) / 2;
 	m_pCard->move(x, y);
+
+	//ModBusCard_TCP* newCard = new ModBusCard_TCP(this);
+	//newCard->setStyleSheet(QString(style.c_str()));
+
+	////QWidget* frame = new QWidget(this);
+	////frame->setStyleSheet(QString(style.c_str()));
+	//newCard->setFixedWidth(this->width() / 2.3);
+	//newCard->setFixedHeight(this->height() / 2.3);
+	//QRect screenGeometry1 = this->geometry();
+	//int x1 = (screenGeometry1.width() - newCard->width()) / 2;
+	//int y1 = (screenGeometry1.height() - newCard->height()) / 2;
+	//newCard->move(x1, y1);
 
 	// Move main window to center of screen after booting process
 	centerWindow();

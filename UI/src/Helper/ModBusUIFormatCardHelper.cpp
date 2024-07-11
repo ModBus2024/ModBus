@@ -51,6 +51,11 @@ void ModBusUIFormatCardHelper::applyCSSFormatToTarget()
 	m_target->setStyleSheet(QString(styleSheet.c_str()));
 }
 
+std::string ModBusUIFormatCardHelper::getStyleSheet()
+{
+	return this->createQtStyleSheet();
+}
+
 void ModBusUIFormatCardHelper::onFinalize()
 {
 	ModBusUIFormatHelper::onFinalize();

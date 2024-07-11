@@ -4,7 +4,7 @@
 class MOD_API ModBusCard_TCP : public ModBusCard
 {
 public:
-    ModBusCard_TCP(QWidget* parent = nullptr);
+    ModBusCard_TCP(QWidget* parent = nullptr, Qt::WindowFlags f = Qt::WindowFlags());
 	virtual ~ModBusCard_TCP() = default;
 
     virtual bool onInitialize() override;
@@ -13,4 +13,5 @@ public:
 
 public:
     virtual bool setStyle() override;
+    std::string getStyle();
 };
