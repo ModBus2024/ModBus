@@ -167,9 +167,13 @@ void ModBusUIFormatCardHelper::setCardFormat(std::vector<std::string> _property)
 		{
 			m_cardFormat.mLayoutDirection = Vertical;
 		}
-		else
+		else if ("row" == _property.at(1))
 		{
 			m_cardFormat.mLayoutDirection = Horizontal;
+		}
+		else
+		{
+			MODBUSLOG_WARNING("Unknown layout direction!");
 		}
 	}
 	else if ("gap" == _property.at(0))

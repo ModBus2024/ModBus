@@ -17,7 +17,9 @@ public:
     virtual void onUpdate() = 0;
 
 public:
-    bool virtual setStyle() = 0;
+    virtual bool setStyle() = 0;
+    virtual std::string getStyle() = 0;
+    virtual bool addLayout() = 0;
 
 protected:
     ModBusUILayoutHelper* m_pLayoutHelper;

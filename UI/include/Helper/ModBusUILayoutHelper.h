@@ -16,7 +16,7 @@ public:
 public:
 	bool createLayout(const eLayoutDirection&);
 	QLayout* getLayout(const eLayoutDirection&);
-	void applyLayout(const eLayoutDirection&, const int&, int*);
+	bool applyLayout(const eLayoutDirection&, const int&, int*);
 	void addComponentToLayout(const eLayoutDirection&, QWidget*&);
 
 protected:

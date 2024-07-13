@@ -82,26 +82,54 @@ QLayout* ModBusUILayoutHelper::getLayout(const eLayoutDirection& _layoutDirectio
 	}
 }
 
-void ModBusUILayoutHelper::applyLayout(const eLayoutDirection& _layoutDirection, const int& _insidePadding, int* _outsidePadding)
+bool ModBusUILayoutHelper::applyLayout(const eLayoutDirection& _layoutDirection, const int& _insidePadding, int* _outsidePadding)
 {
+	bool bRtn = false;
+
 	switch (_layoutDirection)
 	{
 	case Horizontal:
-		m_pHorizontalLayout->setSpacing(_insidePadding);
-		m_pHorizontalLayout->setContentsMargins(_outsidePadding[Top], _outsidePadding[Bottom], _outsidePadding[Left], _outsidePadding[Right]);
+		if (m_pHorizontalLayout)
+		{
+			m_pHorizontalLayout->setSpacing(_insidePadding);
+			m_pHorizontalLayout->setContentsMargins(_outsidePadding[Top], _outsidePadding[Bottom], _outsidePadding[Left], _outsidePadding[Right]);
+			bRtn = true;
+		}
+		else
+		{
+			MODBUSLOG_ERROR("Horizontal layout is not set! Cannot apply horizontal layout!");
+		}
 		break;
 	case Vertical:
-		m_pVerticalLayout->setSpacing(_insidePadding);
-		m_pVerticalLayout->setContentsMargins(_outsidePadding[Top], _outsidePadding[Bottom], _outsidePadding[Left], _outsidePadding[Right]);
+		if (m_pVerticalLayout)
+		{
+			m_pVerticalLayout->setSpacing(_insidePadding);
+			m_pVerticalLayout->setContentsMargins(_outsidePadding[Top], _outsidePadding[Bottom], _outsidePadding[Left], _outsidePadding[Right]);
+			bRtn = true;
+		}
+		else
+		{
+			MODBUSLOG_ERROR("Vertical layout is not set! Cannot apply vertical layout!");
+		}
 		break;
 	case Grid:
-		m_pGridLayout->setSpacing(_insidePadding);
-		m_pGridLayout->setContentsMargins(_outsidePadding[Top], _outsidePadding[Bottom], _outsidePadding[Left], _outsidePadding[Right]);
+		if (m_pGridLayout)
+		{
+			m_pGridLayout->setSpacing(_insidePadding);
+			m_pGridLayout->setContentsMargins(_outsidePadding[Top], _outsidePadding[Bottom], _outsidePadding[Left], _outsidePadding[Right]);
+			bRtn = true;
+		}
+		else
+		{
+			MODBUSLOG_ERROR("Grid layout is not set! Cannot apply grid layout!");
+		}
 		break;
 	default:
 		MODBUSLOG_WARNING("Layout Direction is not supported!");
 		break;
 	}
+
+	return bRtn;
 }
 
 void ModBusUILayoutHelper::addComponentToLayout(const eLayoutDirection& _layoutDirection, QWidget*& _component)

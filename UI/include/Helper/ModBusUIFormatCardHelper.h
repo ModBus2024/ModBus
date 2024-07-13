@@ -21,7 +21,7 @@ struct stCardFormat
 		mBorderColor(""),
 		mBorderRadius(""),
 		mBorderColorGradient(""),
-		mLayoutDirection(Horizontal),
+		mLayoutDirection(None),
 		mLayoutInsidePadding(0)
 	{
 		mLayoutOutsidePadding = (int*)calloc(4, sizeof(int));

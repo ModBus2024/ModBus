@@ -18,7 +18,8 @@
 
 enum eLayoutDirection
 {
-	Horizontal = 0,
+	None = 0,
+	Horizontal,
 	Vertical,
 	Grid
 };

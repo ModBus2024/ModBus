@@ -1,6 +1,7 @@
 #pragma once
 #include<Component/Interface/ModBusCard.h>
 
+struct stCardFormat;
 class MOD_API ModBusCard_TCP : public ModBusCard
 {
 public:
@@ -12,6 +13,7 @@ public:
     virtual void onUpdate() override;
 
 public:
-    virtual bool setStyle() override;
-    std::string getStyle();
+    bool setStyle() override;
+    std::string getStyle() override;
+    bool addLayout() override;
 };

@@ -66,6 +66,26 @@ bool ModBusCard_TCP::setStyle()
 	return true;
 }
 
+bool ModBusCard_TCP::addLayout()
+{
+	stCardFormat format = m_pFormatHelper->getCardFormat();
+	eLayoutDirection direction = format.mLayoutDirection;
+
+	if (None == direction)
+	{
+		MODBUSLOG_ERROR("Layout direction is None!");
+		return false;
+	}
+
+	m_pLayoutHelper->createLayout(direction);
+
+	if (!m_pLayoutHelper->applyLayout(direction, format.mLayoutInsidePadding, format.mLayoutOutsidePadding))
+	{
+		MODBUSLOG_WARNING("Failed to apply layout!");
+		return false;
+	}
+}
+
 std::string ModBusCard_TCP::getStyle()
 {
 	return m_pFormatHelper->getStyleSheet();
