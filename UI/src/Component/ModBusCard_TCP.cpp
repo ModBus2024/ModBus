@@ -3,7 +3,6 @@
 #include<Helper/ModBusUILayoutHelper.h>
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusResource.h>
-#include<Common/ModBusDef.h>
 
 ModBusCard_TCP::ModBusCard_TCP(QWidget* parent, Qt::WindowFlags f) :
 	ModBusCard(parent, f)
@@ -71,12 +70,6 @@ bool ModBusCard_TCP::addLayout()
 	stCardFormat format = m_pFormatHelper->getCardFormat();
 	eLayoutDirection direction = format.mLayoutDirection;
 
-	if (None == direction)
-	{
-		MODBUSLOG_ERROR("Layout direction is None!");
-		return false;
-	}
-
 	m_pLayoutHelper->createLayout(direction);
 
 	if (!m_pLayoutHelper->applyLayout(direction, format.mLayoutInsidePadding, format.mLayoutOutsidePadding))
@@ -89,4 +82,9 @@ bool ModBusCard_TCP::addLayout()
 std::string ModBusCard_TCP::getStyle()
 {
 	return m_pFormatHelper->getStyleSheet();
+}
+
+void ModBusCard_TCP::getComponentList(CSS_MAP& _cssMap)
+{
+
 }

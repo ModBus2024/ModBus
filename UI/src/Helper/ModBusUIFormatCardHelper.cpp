@@ -5,26 +5,18 @@
 #include<Common/SharedData.h>
 
 ModBusUIFormatCardHelper::ModBusUIFormatCardHelper(QWidget* _target) :
-	ModBusUIFormatHelper(_target),
-	m_buttonInCardFormat(""),
-	m_textWrapperFormat("")
+	ModBusUIFormatHelper(_target)
 {
 
 }
 
 bool ModBusUIFormatCardHelper::onInitialize(const std::string& _path)
 {
-	// Get all function pointers that will be used in this method
-	splitStringFunc = ModBusSharedData::getInstance()->getSplitStringPtr();
-	replaceSubStringFunc = ModBusSharedData::getInstance()->getReplaceSubString();
-	angleToCoordinateFunc = ModBusSharedData::getInstance()->getAngleToCoordinate();
-	stringToNumberFunc = ModBusSharedData::getInstance()->getStringtoNumber();
-
 	/*
 		This operation for:
 		- Load file CSS
 		- Init m_css from file CSS
-		- Init all component list that exist in this card (include m_CardStyle)
+		- Init all component list that exist in this card (include m_mainStyle)
 	*/
 	if (!ModBusUIFormatHelper::onInitialize(_path))
 	{
@@ -32,8 +24,8 @@ bool ModBusUIFormatCardHelper::onInitialize(const std::string& _path)
 		return false;
 	}
 
-	// Init struct stCardFormat m_cardFormat from m_CardStyle
-	if (!convertStyleToCardFormat(m_CardStyle))
+	// Init struct stCardFormat m_cardFormat from m_mainStyle
+	if (!convertStyleToCardFormat(m_mainStyle))
 	{
 		MODBUSLOG_ERROR("Failed to convert CSS_Style to Card format");
 		return false;
@@ -59,18 +51,6 @@ std::string ModBusUIFormatCardHelper::getStyleSheet()
 void ModBusUIFormatCardHelper::onFinalize()
 {
 	ModBusUIFormatHelper::onFinalize();
-
-	if (!m_Buttons.empty())
-	{
-		m_Buttons.clear();
-		std::list<std::string>().swap(m_Buttons);
-	}
-
-	if (!m_Texts.empty())
-	{
-		m_Texts.clear();
-		std::list<std::string>().swap(m_Texts);
-	}
 }
 
 void ModBusUIFormatCardHelper::onUpdate()
@@ -78,48 +58,14 @@ void ModBusUIFormatCardHelper::onUpdate()
 	// Nothing to do at this time!
 }
 
-std::list<std::string> ModBusUIFormatCardHelper::getButtons() const
-{
-	return m_Buttons;
-}
-
-std::string ModBusUIFormatCardHelper::getFrames() const
-{
-	return m_CardStyle;
-}
-
-std::list<std::string> ModBusUIFormatCardHelper::getTexts() const
-{
-	return m_Texts;
-}
-
 stCardFormat ModBusUIFormatCardHelper::getCardFormat() const
 {
 	return m_cardFormat;
 }
 
-void ModBusUIFormatCardHelper::updateComponentList(const std::string& _header)
+void ModBusUIFormatCardHelper::getMainComponentList()
 {
-	MODBUSLOG_DEBUG("Parsing format for Card_*** component!");
 
-	if (_header.find(".button-") != std::string::npos)
-	{
-		m_Buttons.emplace_back(m_cssMap[_header]);
-	}
-	else if (_header.find(".text-wrapper") != std::string::npos)
-	{
-		m_Texts.emplace_back(m_cssMap[_header]);
-	}
-	else if (_header.find(".buttons-") != std::string::npos)
-	{
-		m_buttonInCardFormat = m_cssMap[_header];
-	}
-	else if (_header.find(".card-") != std::string::npos)
-	{
-		m_CardStyle = m_cssMap[_header];
-	}
-
-	MODBUSLOG_DEBUG("Parsing format Done!");
 }
 
 bool ModBusUIFormatCardHelper::convertStyleToCardFormat(const std::string& _cssStyle)
@@ -173,6 +119,7 @@ void ModBusUIFormatCardHelper::setCardFormat(std::vector<std::string> _property)
 		}
 		else
 		{
+			m_cardFormat.mLayoutDirection = Horizontal;
 			MODBUSLOG_WARNING("Unknown layout direction!");
 		}
 	}

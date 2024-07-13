@@ -1,5 +1,6 @@
 #pragma once
 #include<Core/pch.h>
+#include<Common/ModBusDef.h>
 
 class ModBusUILayoutHelper;
 class ModBusUIFormatCardHelper;
@@ -17,6 +18,7 @@ public:
     virtual void onUpdate() = 0;
 
 public:
+    virtual void getComponentList(CSS_MAP&) = 0;
     virtual bool setStyle() = 0;
     virtual std::string getStyle() = 0;
     virtual bool addLayout() = 0;
@@ -24,4 +26,5 @@ public:
 protected:
     ModBusUILayoutHelper* m_pLayoutHelper;
     ModBusUIFormatCardHelper* m_pFormatHelper;
+    std::list<std::string> m_componentList;
 };

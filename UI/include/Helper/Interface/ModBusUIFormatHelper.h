@@ -11,15 +11,20 @@ public:
 	virtual void onFinalize() override;
 	virtual void onUpdate() override;
 
-	std::unordered_map<std::string, std::string> getCSSMap() const;
+	CSS_MAP getCSSMap() const;
 	virtual void applyCSSFormatToTarget() = 0;
 
 protected:
-	virtual void updateComponentList(const std::string&) = 0;
+	virtual void getMainComponentList() = 0;
 	bool loadCSSMap(const std::string& _CSSPath);
 
 protected:
-	std::unordered_map<std::string, std::string> m_cssMap;
+	CSS_MAP m_cssMap;
+	std::string m_mainStyle;
 	QFile* m_pCSSFile;
 	QTextStream* m_pTextStream;
+	COMOD_ALGORITHM_COMMON_SPLITSTRING splitStringFunc;
+	COMOD_ALGORITHM_COMMON_REPLACESUBSTRING replaceSubStringFunc;
+	COMOD_ALGORITHM_COMMON_ANGLETOCOORDINATE angleToCoordinateFunc;
+	COMOD_ALGORITHM_COMMON_STRINGTONUMBER stringToNumberFunc;
 };

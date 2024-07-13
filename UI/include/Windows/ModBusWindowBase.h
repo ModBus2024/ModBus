@@ -1,10 +1,13 @@
 #pragma once
 #include<Core/pch.h>
+#include<Common/SharedData.h>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
 
+class ModBusUIFormatHelper;
+class ModBusUILayoutHelper;
 class ModBusWindowBase : public QMainWindow
 {
     Q_OBJECT
@@ -18,5 +21,9 @@ public:
 	virtual void onShow() = 0;
 
 protected:
+	virtual void getComponentList(CSS_MAP&) = 0;
+	ModBusUIFormatHelper* m_pFormatHelper;
+	ModBusUILayoutHelper* m_pLayoutHelper;
+    std::list<std::string> m_componentList;
     Ui::MainWindow *ui;
 };
