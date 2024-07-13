@@ -15,6 +15,7 @@
 
 /*-------------------- UI definition --------------------*/
 #define CSS_REGEX_RULE R"(([^{}]+)\{([^{}]+)\})" 
+#define CSS_MAP std::unordered_map<std::string, std::string>
 
 enum eLayoutDirection
 {
@@ -30,6 +31,76 @@ enum eOutSidePaddingIndex
 	Bottom,
 	Left,
 	Right
+};
+
+struct stCardFormat
+{
+	std::string mAlign_items;
+	std::string mBackground;
+	std::string mBackgroundColor;
+	eLayoutDirection mLayoutDirection;
+	int mLayoutInsidePadding;
+	int* mLayoutOutsidePadding;
+	std::string mBorderColor;
+	std::string mBorderColorGradient;
+	std::string mBorderRadius;
+
+	stCardFormat():
+		mAlign_items(""),
+		mBackground(""),
+		mBackgroundColor(""),
+		mBorderColor(""),
+		mBorderRadius(""),
+		mBorderColorGradient(""),
+		mLayoutDirection(Horizontal),	// Default direction is horizontal group
+		mLayoutInsidePadding(0)
+	{
+		mLayoutOutsidePadding = (int*)calloc(4, sizeof(int));
+	}
+
+	~stCardFormat()
+	{
+		free(mLayoutOutsidePadding);
+	}
+};
+
+struct stWindowFormat
+{
+	eLayoutDirection mLayoutDirection;
+	int mLayoutInsidePadding;
+	int* mLayoutOutsidePadding;
+	int width;
+	int height;
+	std::string mAlign_items;
+	std::string mBackground;
+	std::string mBackgroundColor;
+	std::string mBackgroundSize;
+	std::string mBackgroundPosition;
+	std::string mBorderColor;
+	std::string mBorderColorGradient;
+	std::string mBorderRadius;
+
+	stWindowFormat():
+		mAlign_items(""),
+		mBackground(""),
+		mBackgroundColor(""),
+		mBorderColor(""),
+		mBorderRadius(""),
+		mBorderColorGradient(""),
+		mBackgroundSize(""),
+		mBackgroundPosition(""),
+		mLayoutDirection(Horizontal),
+		mLayoutInsidePadding(0),
+		width(0),
+		height(0)
+	{
+		mLayoutOutsidePadding = (int*)calloc(4, sizeof(int));
+	}
+
+	~stWindowFormat()
+	{
+		free(mLayoutOutsidePadding);
+	}
 };
 /*---------------------------------------------------------*/
 

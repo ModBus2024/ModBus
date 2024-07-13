@@ -31,8 +31,12 @@ bool ModBusResource::onInitialize(const std::string& _rootPath)
 
 	m_Resource_Path = _rootPath + "Resource";
 
-	m_BG_Main_Path = m_Resource_Path + "\\Background\\MainWindow\\BG_MainWindow.png";
-	m_CSS_Card_TCP_Path = m_Resource_Path + "\\StyleSheet\\Card\\Card_Main_TCP.css";
+	/* Set images path */
+	setMainBGPath(m_Resource_Path + g_sPathToMainBG);
+
+	/* Set CSS format path */
+	setCSSCardTCPPath(m_Resource_Path + g_sPathToTCPCardFormat);
+	setCSSMainWindowPath(m_Resource_Path + g_sPathToMainWindowFormat);
 
 	return true;
 }
@@ -55,4 +59,14 @@ std::string ModBusResource::getCSSCardTCPPath() const
 void ModBusResource::setCSSCardTCPPath(const std::string& _filepath)
 {
 	m_CSS_Card_TCP_Path = _filepath;
+}
+
+std::string ModBusResource::getCSSMainWindowPath() const
+{
+	return m_CSS_Window_Main_path;
+}
+
+void ModBusResource::setCSSMainWindowPath(const std::string& _filepath)
+{
+	m_CSS_Window_Main_path = _filepath;
 }

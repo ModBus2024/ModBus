@@ -6,7 +6,6 @@
 #include<Event/ModBusMethodEvent.h>
 #include<Common/ModBusEnumDeclare.h>
 #include<Common/ModBusDef.h>
-#include<Common/SharedData.h>
 #include<Common/ModBusLoggerDef.h>
 
 ModBusWin64Application::ModBusWin64Application(int _argc, char** _argv) :
