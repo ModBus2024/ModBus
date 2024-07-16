@@ -1,6 +1,7 @@
 #pragma once
 #include<Helper/Interface/ModBusUIHelper.h>
 
+struct stComponentFormat;
 class MOD_API ModBusUIFormatHelper : public ModBusUIHelper
 {
 public:
@@ -12,6 +13,8 @@ public:
 	virtual void onUpdate() override;
 
 	CSS_MAP getCSSMap() const;
+	virtual stComponentFormat getMainFormat() const = 0;
+	virtual std::string getStyleSheet() = 0;
 	virtual void applyCSSFormatToTarget() = 0;
 
 protected:

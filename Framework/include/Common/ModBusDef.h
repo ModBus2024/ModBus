@@ -33,44 +33,13 @@ enum eOutSidePaddingIndex
 	Right
 };
 
-struct stCardFormat
-{
-	std::string mAlign_items;
-	std::string mBackground;
-	std::string mBackgroundColor;
-	eLayoutDirection mLayoutDirection;
-	int mLayoutInsidePadding;
-	int* mLayoutOutsidePadding;
-	std::string mBorderColor;
-	std::string mBorderColorGradient;
-	std::string mBorderRadius;
-
-	stCardFormat():
-		mAlign_items(""),
-		mBackground(""),
-		mBackgroundColor(""),
-		mBorderColor(""),
-		mBorderRadius(""),
-		mBorderColorGradient(""),
-		mLayoutDirection(Horizontal),	// Default direction is horizontal group
-		mLayoutInsidePadding(0)
-	{
-		mLayoutOutsidePadding = (int*)calloc(4, sizeof(int));
-	}
-
-	~stCardFormat()
-	{
-		free(mLayoutOutsidePadding);
-	}
-};
-
-struct stWindowFormat
+struct stComponentFormat
 {
 	eLayoutDirection mLayoutDirection;
 	int mLayoutInsidePadding;
 	int* mLayoutOutsidePadding;
-	int width;
-	int height;
+	int mWidth;
+	int mHeight;
 	std::string mAlign_items;
 	std::string mBackground;
 	std::string mBackgroundColor;
@@ -79,8 +48,11 @@ struct stWindowFormat
 	std::string mBorderColor;
 	std::string mBorderColorGradient;
 	std::string mBorderRadius;
+	std::string mBGUrl;
+	std::string mStroke;
+	std::string mStrokeWidth;
 
-	stWindowFormat():
+	stComponentFormat():
 		mAlign_items(""),
 		mBackground(""),
 		mBackgroundColor(""),
@@ -89,19 +61,23 @@ struct stWindowFormat
 		mBorderColorGradient(""),
 		mBackgroundSize(""),
 		mBackgroundPosition(""),
+		mStroke(""),
+		mStrokeWidth(""),
 		mLayoutDirection(Horizontal),
 		mLayoutInsidePadding(0),
-		width(0),
-		height(0)
+		mBGUrl(""),
+		mWidth(0),
+		mHeight(0)
 	{
 		mLayoutOutsidePadding = (int*)calloc(4, sizeof(int));
 	}
 
-	~stWindowFormat()
+	~stComponentFormat()
 	{
 		free(mLayoutOutsidePadding);
 	}
 };
+
 /*---------------------------------------------------------*/
 
 /*-------------------- Core definition --------------------*/

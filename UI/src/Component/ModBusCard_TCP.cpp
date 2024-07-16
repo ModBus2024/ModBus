@@ -10,8 +10,14 @@ ModBusCard_TCP::ModBusCard_TCP(QWidget* parent, Qt::WindowFlags f) :
 	
 }
 
-bool ModBusCard_TCP::onInitialize()
+bool ModBusCard_TCP::onInitialize(const std::string& _cssPath)
 {
+	if (_cssPath.compare("") == 0)
+	{
+		MODBUSLOG_ERROR("CSS filepath is empty or invalid!");
+		return false;
+	}
+
 	m_pFormatHelper = new ModBusUIFormatCardHelper(this);
 	if (!m_pFormatHelper)
 	{
@@ -19,7 +25,7 @@ bool ModBusCard_TCP::onInitialize()
 		return false;
 	}
 
-	if (!m_pFormatHelper->onInitialize(ModBusResource::getInstance()->getCSSCardTCPPath()))
+	if (!m_pFormatHelper->onInitialize(_cssPath))
 	{
 		MODBUSLOG_ERROR("Failed to init Format Helper!");
 		return false;
@@ -67,7 +73,7 @@ bool ModBusCard_TCP::setStyle()
 
 bool ModBusCard_TCP::addLayout()
 {
-	stCardFormat format = m_pFormatHelper->getCardFormat();
+	stComponentFormat format = m_pFormatHelper->getMainFormat();
 	eLayoutDirection direction = format.mLayoutDirection;
 
 	m_pLayoutHelper->createLayout(direction);

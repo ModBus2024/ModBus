@@ -32,13 +32,14 @@
 
 // Qt framework
 #include<QApplication>
+#include<QGraphicsEffect>
+#include<QGraphicsRotation>
+#include<QMatrix4x4>
 #include<QDebug>
 #include<QMainWindow>
 #include<QThread>
 #include<QDir>
 #include<QTimer>
-#include<QEventLoop>
-#include<QKeyEvent>
 #include<QPainter>
 #include<QPen>
 #include<QFile>
@@ -51,6 +52,11 @@
 #include<QHBoxLayout>
 #include<QGridLayout>
 #include<QFormLayout>
+
+// Qt Events
+#include<QEventLoop>
+#include<QKeyEvent>
+#include<QMouseEvent>
 
 //Function libraries
 #include<stdio.h>

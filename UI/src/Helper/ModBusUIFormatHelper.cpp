@@ -90,7 +90,7 @@ bool ModBusUIFormatHelper::loadCSSMap(const std::string& _CSSPath)
 		// Set mainStyle for this format
 		if (selector.compare(".main") == 0)
 		{
-			m_mainStyle = selector;
+			m_mainStyle = rule;
 		}
 	}
 

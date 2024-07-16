@@ -12,11 +12,11 @@ public:
 	virtual void onFinalize() override;
 	virtual void onUpdate() override;
 	virtual void applyCSSFormatToTarget() override;
-	stWindowFormat getWindowFormat() const;
-	std::string getStyleSheet();
+	stComponentFormat getMainFormat() const override;
+	virtual std::string getStyleSheet() override;
 
 private:
-	// Methods to create stWindowFormat m_windowFormat
+	// Methods to create stComponentFormat m_windowFormat
 	bool convertStyleToWindowFormat(const std::string&);
 	void setWindowFormat(std::vector<std::string>);
 
@@ -24,9 +24,9 @@ private:
 	void convertCSSToQtFormat();
 	std::string convertGradientColorToQStyle(const std::string&);
 
-	// Methods to create new Qt-Style format through stWindowFormat m_windowFormat
+	// Methods to create new Qt-Style format through stComponentFormat m_windowFormat
 	std::string createQtStyleSheet();
 
 private:
-	stWindowFormat m_windowFormat;
+	stComponentFormat m_windowFormat;
 };

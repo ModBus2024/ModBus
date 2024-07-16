@@ -8,7 +8,7 @@ public:
     ModBusCard_TCP(QWidget* parent = nullptr, Qt::WindowFlags f = Qt::WindowFlags());
 	virtual ~ModBusCard_TCP() = default;
 
-    virtual bool onInitialize() override;
+    virtual bool onInitialize(const std::string&) override;
     virtual void onFinalize() override;
     virtual void onUpdate() override;
 

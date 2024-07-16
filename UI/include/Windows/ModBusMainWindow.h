@@ -8,6 +8,7 @@ QT_END_NAMESPACE
 
 class ModBusUIDrawHelper;
 class ModBusCard_TCP;
+class ModBusButton_Style;
 class ModBusMainWindow : public ModBusWindowBase
 {
 public:
@@ -21,9 +22,13 @@ public:
 
 protected:
 	virtual void getComponentList(CSS_MAP&) override;
-    void centerWindow();
+    void centerComponent(QWidget* _src=nullptr, QWidget* _dst=nullptr) override;
     void keyPressEvent(QKeyEvent* event) override;
     void paintEvent(QPaintEvent* event) override;
+    void addLayout();
+
+    // Test method
+    void onTestButtonClicked();
 
 private:
     bool loadComponentList();
@@ -31,5 +36,6 @@ private:
 private:
     ModBusUIDrawHelper* m_pDrawHelper;
     ModBusCard_TCP* m_pCard;
+    ModBusButton_Style* styledButton;
     std::list<QWidget*> m_componentList;
 };

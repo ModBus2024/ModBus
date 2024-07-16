@@ -1,11 +1,12 @@
 .main {
   background-color: transparent;
+  background-position: 50% 50%;
+  background-size: cover;
+  background-image: \\Image\\Background\\MainWindow\\main-window.png;
   display: flex;
   flex-direction: column;
   justify-content: center;
   width: 100%;
-  background-position: 50% 50%;
-  background-size: cover;
   overflow: hidden;
   width: 1080px;
   height: 768px;

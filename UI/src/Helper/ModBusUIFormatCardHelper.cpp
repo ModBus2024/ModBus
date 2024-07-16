@@ -58,7 +58,7 @@ void ModBusUIFormatCardHelper::onUpdate()
 	// Nothing to do at this time!
 }
 
-stCardFormat ModBusUIFormatCardHelper::getCardFormat() const
+stComponentFormat ModBusUIFormatCardHelper::getMainFormat() const
 {
 	return m_cardFormat;
 }

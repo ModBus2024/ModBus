@@ -3,7 +3,7 @@
 #include<Common/ModBusDef.h>
 
 class ModBusUILayoutHelper;
-class ModBusUIFormatCardHelper;
+class ModBusUIFormatHelper;
 
 class MOD_API ModBusCard : public QFrame
 {
@@ -13,7 +13,7 @@ public:
     ModBusCard(QWidget* parent = nullptr, Qt::WindowFlags f = Qt::WindowFlags());
     virtual ~ModBusCard() = default;
 
-    virtual bool onInitialize() = 0;
+    virtual bool onInitialize(const std::string&) = 0;
     virtual void onFinalize() = 0;
     virtual void onUpdate() = 0;
 
@@ -25,6 +25,6 @@ public:
 
 protected:
     ModBusUILayoutHelper* m_pLayoutHelper;
-    ModBusUIFormatCardHelper* m_pFormatHelper;
+    ModBusUIFormatHelper* m_pFormatHelper;
     std::list<std::string> m_componentList;
 };

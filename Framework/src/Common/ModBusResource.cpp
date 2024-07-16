@@ -37,6 +37,7 @@ bool ModBusResource::onInitialize(const std::string& _rootPath)
 	/* Set CSS format path */
 	setCSSCardTCPPath(m_Resource_Path + g_sPathToTCPCardFormat);
 	setCSSMainWindowPath(m_Resource_Path + g_sPathToMainWindowFormat);
+	setCSSMainWindowNextButtonPath(m_Resource_Path + g_sPathToMainWindowButtonNext);
 
 	return true;
 }
@@ -69,4 +70,19 @@ std::string ModBusResource::getCSSMainWindowPath() const
 void ModBusResource::setCSSMainWindowPath(const std::string& _filepath)
 {
 	m_CSS_Window_Main_path = _filepath;
+}
+
+std::string ModBusResource::getCSSMainWindowNextButtonPath() const
+{
+	return m_CSS_Window_Main_Next_Button_Path;
+}
+
+void ModBusResource::setCSSMainWindowNextButtonPath(const std::string& _filePath)
+{
+	m_CSS_Window_Main_Next_Button_Path = _filePath;
+}
+
+std::string ModBusResource::getImagePath(const std::string& _sUrl)
+{
+	return m_Resource_Path + _sUrl;
 }

@@ -68,6 +68,7 @@ namespace Main
 		if (!initialize(_argc, _argv))
 		{
 			MODBUSLOG_ERROR ("ModBusMain: Initialize failed!\n");
+			return EXIT_FAILURE;
 		}
 
 		int nRtn = runMainLoop(_argc, _argv);

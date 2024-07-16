@@ -22,6 +22,7 @@ public:
 
 protected:
 	virtual void getComponentList(CSS_MAP&) = 0;
+	virtual void centerComponent(QWidget* _src=nullptr, QWidget* _dst=nullptr) = 0;
 	ModBusUIFormatHelper* m_pFormatHelper;
 	ModBusUILayoutHelper* m_pLayoutHelper;
     std::list<std::string> m_componentList;

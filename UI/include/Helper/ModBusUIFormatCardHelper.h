@@ -13,8 +13,8 @@ public:
 	virtual void onUpdate() override;
 	virtual void applyCSSFormatToTarget() override;
 
-	stCardFormat getCardFormat() const;
-	std::string getStyleSheet();
+	stComponentFormat getMainFormat() const override;
+	virtual std::string getStyleSheet() override;
 
 protected:
 	virtual void getMainComponentList() override;
@@ -32,5 +32,5 @@ private:
 	std::string createQtStyleSheet();
 
 private:
-	stCardFormat m_cardFormat;
+	stComponentFormat m_cardFormat;
 };

@@ -16,7 +16,7 @@ bool ModBusUIFormatWindowHelper::onInitialize(const std::string& _path)
 		This operation for:
 		- Load file CSS
 		- Init m_css from file CSS
-		- Init all component list that exist in this card (include m_mainStyle)
+		- Init all component list that exist in this button (include m_mainStyle)
 	*/
 	if (!ModBusUIFormatHelper::onInitialize(_path))
 	{
@@ -24,10 +24,10 @@ bool ModBusUIFormatWindowHelper::onInitialize(const std::string& _path)
 		return false;
 	}
 
-	// Init struct stCardFormat m_windowFormat from m_mainStyle
+	// Init struct stComponentFormat m_windowFormat from m_mainStyle
 	if (!convertStyleToWindowFormat(m_mainStyle))
 	{
-		MODBUSLOG_ERROR("Failed to convert CSS_Style to Card format");
+		MODBUSLOG_ERROR("Failed to convert CSS_Style to button format");
 		return false;
 	}
 
@@ -58,7 +58,7 @@ void ModBusUIFormatWindowHelper::onUpdate()
 	// Nothing to do at this time!
 }
 
-stWindowFormat ModBusUIFormatWindowHelper::getWindowFormat() const
+stComponentFormat ModBusUIFormatWindowHelper::getMainFormat() const
 {
 	return m_windowFormat;
 }
