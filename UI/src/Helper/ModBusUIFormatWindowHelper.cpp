@@ -39,7 +39,7 @@ bool ModBusUIFormatWindowHelper::onInitialize(const std::string& _path)
 
 void ModBusUIFormatWindowHelper::applyCSSFormatToTarget()
 {
-	std::string styleSheet = this->createQtStyleSheet();
+	std::string styleSheet = getStyleSheet();
 	m_target->setStyleSheet(QString(styleSheet.c_str()));
 }
 
