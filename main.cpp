@@ -4,6 +4,7 @@
 
 int main(int argc, char *argv[])
 {
+	/* Test commit with detail */
 	int a[6] = { 1, 4, 5, 3, 5, 2 };
 	ModBus_Single_LinkedList<int> singlyLikedList(a, a + 6);
 
