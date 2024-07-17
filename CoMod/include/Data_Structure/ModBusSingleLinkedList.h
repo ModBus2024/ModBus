@@ -43,3 +43,7 @@ private:
 	int m_size;
 	bool m_isUnique;	// Unique status of ModBus_Single_LinkedList
 };
+
+// explicit instantiations
+template class ModBus_Single_LinkedList<int>;
+template class ModBus_Single_LinkedList<float>;

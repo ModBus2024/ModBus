@@ -411,7 +411,7 @@ void ModBus_Single_LinkedList<T>::sortByValue(int l, int r, bool _reverse)
 	int m = (l + r) / 2;
 	sortByValue(l, m, _reverse);
 	sortByValue(m + 1, r, _reverse);
-	mergeByValue(*this, l, m, r, _reverse);
+	mergeByValue(this, l, m, r, _reverse);
 }
 
 template <typename T>
