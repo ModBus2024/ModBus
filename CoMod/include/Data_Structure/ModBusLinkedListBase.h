@@ -31,7 +31,7 @@ public:
 	virtual int getSize() = 0;
 
 protected:
-	virtual void mergeByValue(ModBus_LinkedList_Base<T>* _list, int l, int m, int r, bool _reverse = false) = 0;
+	virtual void mergeByValue(ModBus_LinkedList_Base<T>& _list, int l, int m, int r, bool _reverse = false) = 0;
 	virtual void mergeByLink(ModBus_Node<T>** _headNode, ModBus_Node<T>* _leftArr, ModBus_Node<T>* _rightArr, bool _reverse = false) = 0;
 	virtual void split(ModBus_Node<T>* _headNode, ModBus_Node<T>** leftArr, ModBus_Node<T>** rightArr) = 0;								// Seperate input list to 2 halves
 };

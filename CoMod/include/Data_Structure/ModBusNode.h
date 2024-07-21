@@ -14,3 +14,6 @@ public:
 	ModBus_Node<T>* m_next;
 	ModBus_Node<T>* m_prev;
 };
+
+template class ModBus_Node<int>;
+template class ModBus_Node<float>;

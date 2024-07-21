@@ -321,7 +321,7 @@ T& ModBus_Single_LinkedList<T>::operator[](const int& _index)
 }
 
 template <typename T>
-void ModBus_Single_LinkedList<T>::mergeByValue(ModBus_LinkedList_Base<T>* _list, int l, int m, int r, bool _reverse)
+void ModBus_Single_LinkedList<T>::mergeByValue(ModBus_LinkedList_Base<T>& _list, int l, int m, int r, bool _reverse)
 {
 	int leftArrSize = m - l + 1;
 	int rightArrSize = r - m;
@@ -411,7 +411,7 @@ void ModBus_Single_LinkedList<T>::sortByValue(int l, int r, bool _reverse)
 	int m = (l + r) / 2;
 	sortByValue(l, m, _reverse);
 	sortByValue(m + 1, r, _reverse);
-	mergeByValue(this, l, m, r, _reverse);
+	mergeByValue(*this, l, m, r, _reverse);
 }
 
 template <typename T>
