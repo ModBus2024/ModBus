@@ -34,7 +34,7 @@ public:
 	int getSize() override;
 
 protected:
-	void mergeByValue(ModBus_LinkedList_Base<T>* _list, int l, int m, int r, bool _reverse = false) override;
+	void mergeByValue(ModBus_LinkedList_Base<T>& _list, int l, int m, int r, bool _reverse = false) override;
 	void mergeByLink(ModBus_Node<T>** _headNode, ModBus_Node<T>* _leftArr, ModBus_Node<T>* _rightArr, bool _reverse = false) override;
 	void split(ModBus_Node<T>* _headNode, ModBus_Node<T>** leftArr, ModBus_Node<T>** rightArr) override;								// Seperate input list to 2 halves
 
