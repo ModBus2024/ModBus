@@ -7,8 +7,6 @@ namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
 
 class ModBusUIDrawHelper;
-class ModBusCard_TCP;
-class ModBusButton_Style;
 class ModBusMainWindow : public ModBusWindowBase
 {
 public:
@@ -21,7 +19,7 @@ public:
     void onShow() override;
 
 protected:
-	virtual void getComponentList(CSS_MAP&) override;
+	virtual bool loadComponentList() override;
     void centerComponent(QWidget* _src=nullptr, QWidget* _dst=nullptr) override;
     void keyPressEvent(QKeyEvent* event) override;
     void paintEvent(QPaintEvent* event) override;
@@ -31,11 +29,5 @@ protected:
     void onTestButtonClicked();
 
 private:
-    bool loadComponentList();
-
-private:
     ModBusUIDrawHelper* m_pDrawHelper;
-    ModBusCard_TCP* m_pCard;
-    ModBusButton_Style* styledButton;
-    std::list<QWidget*> m_componentList;
 };

@@ -9,7 +9,7 @@ ModBusButton_Style::ModBusButton_Style(QWidget* parent) :
 	ModBusButton(parent),
 	m_pDrawHelper(nullptr)
 {
-
+	m_type = ecComponentType::Style_Button;
 }
 
 bool ModBusButton_Style::onInitialize(const std::string& _cssPath)
@@ -34,7 +34,7 @@ bool ModBusButton_Style::onInitialize(const std::string& _cssPath)
 	}
 
 	m_pLayoutHelper = new ModBusUILayoutHelper(this);
-	if (!m_pFormatHelper)
+	if (!m_pLayoutHelper)
 	{
 		MODBUSLOG_ERROR("Failed to create Layout Helper!");
 		return false;
@@ -67,7 +67,7 @@ void ModBusButton_Style::onUpdate()
 void ModBusButton_Style::onFinalize()
 {
 	MOD_FREE_MEMORY(m_pFormatHelper)
-		MOD_FREE_MEMORY(m_pLayoutHelper)
+	MOD_FREE_MEMORY(m_pLayoutHelper)
 }
 
 bool ModBusButton_Style::setStyle()

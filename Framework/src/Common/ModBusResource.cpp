@@ -1,12 +1,17 @@
 #include<Common/ModBusResource.h>
 #include<Common/ModBusLoggerDef.h>
+#include<Common/ModBusDef.h>
 
 ModBusResource* ModBusResource::m_pInstance = nullptr;
 
 ModBusResource::ModBusResource() :
 	m_Resource_Path(""),
 	m_BG_Main_Path(""),
-	m_CSS_Card_TCP_Path("")
+	m_CSS_Card_TCP_Path(""),
+	m_Card_StyleSheet_Path(""),
+	m_Style_Button_StyleSheet_Path(""),
+	m_Normal_Button_StyleSheet_Path(""),
+	m_Window_StyleSheet_Path("")
 {
 
 }
@@ -38,6 +43,11 @@ bool ModBusResource::onInitialize(const std::string& _rootPath)
 	setCSSCardTCPPath(m_Resource_Path + g_sPathToTCPCardFormat);
 	setCSSMainWindowPath(m_Resource_Path + g_sPathToMainWindowFormat);
 	setCSSMainWindowNextButtonPath(m_Resource_Path + g_sPathToMainWindowButtonNext);
+
+	m_Card_StyleSheet_Path = m_Resource_Path + "\\StyleSheet\\Card\\";
+	m_Style_Button_StyleSheet_Path = m_Resource_Path + "\\StyleSheet\\Button\\Style_Button\\";
+	m_Normal_Button_StyleSheet_Path = m_Resource_Path + "\\StyleSheet\\Button\\Normal_Button\\";
+	m_Window_StyleSheet_Path = m_Resource_Path + "\\StyleSheet\\Window\\";
 
 	return true;
 }
@@ -85,4 +95,32 @@ void ModBusResource::setCSSMainWindowNextButtonPath(const std::string& _filePath
 std::string ModBusResource::getImagePath(const std::string& _sUrl)
 {
 	return m_Resource_Path + _sUrl;
+}
+
+std::string ModBusResource::getStylePath(const std::string& _componentName, const ecComponentType& _componentType)
+{
+	std::string styleSheetPath = "";
+	switch (_componentType)
+	{
+	case ecComponentType::Card:
+		styleSheetPath = m_Card_StyleSheet_Path + _componentName;
+		break;
+	case ecComponentType::Style_Button:
+		styleSheetPath = m_Style_Button_StyleSheet_Path + _componentName;
+		break;
+	case ecComponentType::Normal_Button:
+		MODBUSLOG_INFO("Normal Button style sheet is not supported yet!");
+		break;
+	case ecComponentType::Label:
+		MODBUSLOG_INFO("Label style sheet is not supported yet!");
+		break;
+	case ecComponentType::TextField:
+		MODBUSLOG_INFO("TextField style sheet is not supported yet!");
+		break;
+	default:
+		MODBUSLOG_WARNING("Component type is None or invalid!");
+		break;
+	}
+
+	return (styleSheetPath.compare("") == 0) ? styleSheetPath : styleSheetPath + ".css";
 }

@@ -2,9 +2,11 @@
 #include<Component/Interface/ModBusButton.h>
 
 class ModBusUIDrawHelper;
+class ModBusMainWindow;
 class MOD_API ModBusButton_Style : public ModBusButton
 {
 public:
+    friend class ModBusMainWindow;
 	ModBusButton_Style(QWidget* parent = nullptr);
 	virtual ~ModBusButton_Style() = default;
 

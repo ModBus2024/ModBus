@@ -21,10 +21,16 @@ public:
 	virtual void onShow() = 0;
 
 protected:
-	virtual void getComponentList(CSS_MAP&) = 0;
+	virtual bool getComponentList(CSS_MAP&);
+	virtual bool loadComponentList() = 0;
 	virtual void centerComponent(QWidget* _src=nullptr, QWidget* _dst=nullptr) = 0;
+
+protected:
+    Ui::MainWindow *ui;
 	ModBusUIFormatHelper* m_pFormatHelper;
 	ModBusUILayoutHelper* m_pLayoutHelper;
-    std::list<std::string> m_componentList;
-    Ui::MainWindow *ui;
+
+	ecComponentType m_type{ ecComponentType::Window };
+    std::unordered_map<std::string, QWidget*> m_componentList;
+
 };

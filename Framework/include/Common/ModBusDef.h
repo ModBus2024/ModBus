@@ -33,6 +33,13 @@ enum eOutSidePaddingIndex
 	Right
 };
 
+struct stLayout
+{
+	std::string mName{ "" };
+	eLayoutDirection mDirection{ Horizontal };
+	std::list<QWidget*> mChildComponent;
+};
+
 struct stComponentFormat
 {
 	eLayoutDirection mLayoutDirection;
@@ -76,6 +83,20 @@ struct stComponentFormat
 	{
 		free(mLayoutOutsidePadding);
 	}
+};
+
+enum class ecComponentType
+{
+	None,
+	Style_Button,
+	Normal_Button,
+	Label,
+	TextField,
+	Card,
+	Window,
+	TextImage,
+	Icon,
+	MAX
 };
 
 /*---------------------------------------------------------*/

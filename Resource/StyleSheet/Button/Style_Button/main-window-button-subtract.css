@@ -1,0 +1,9 @@
+.main {
+  display: flex;
+  width: 60px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  url: \Image\Icon\Main_Window_Subtract_Buttton.png
+}

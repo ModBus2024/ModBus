@@ -30,6 +30,7 @@ public:
 //    void mousePressEvent(QMouseEvent* event) override;
 
 protected:
+    ecComponentType m_type{ecComponentType::Normal_Button};
     CSS_MAP m_cssMap;
     stComponentFormat m_buttonFormat;
     ModBusUILayoutHelper* m_pLayoutHelper;

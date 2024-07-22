@@ -1,13 +1,20 @@
 #pragma once
-#include<Factory/ModBusWin64Creator.h>
-#include<Core/ModBusWin64Application.h>
-#include<Core/ModBusWin64Screen.h>
-#include<Core/ModBusMethod.h>
+#include <Factory/ModBusWin64Creator.h>
 
-IModBusCreator* g_ModBusCreator = nullptr;
-ModBusScreen* g_pScreen = nullptr;
+#include <Core/ModBusWin64Application.h>
+#include <Core/ModBusWin64Screen.h>
+#include <Core/ModBusMethod.h>
 
-IModBusCreator* createModBusCreator()
+#include <Common/ModBusDef.h>
+#include <Common/ModBusLoggerDef.h>
+
+#include <Component/ModBusButton_Style.h>
+#include <Component/ModBusCard_TCP.h>
+
+IModBusCreator *g_ModBusCreator = nullptr;
+ModBusScreen *g_pScreen = nullptr;
+
+IModBusCreator *createModBusCreator()
 {
 	if (!g_ModBusCreator)
 	{
@@ -24,7 +31,7 @@ void destroyModBusCreator()
 	}
 }
 
-ModBusApplication* ModBusWin64Creator::createApplication(int _argc, char** _argv)
+ModBusApplication *ModBusWin64Creator::createApplication(int _argc, char **_argv)
 {
 	if (!m_ModBusApp)
 	{
@@ -55,12 +62,12 @@ void ModBusWin64Creator::destroyScreen()
 	}
 }
 
-ModBusMethod* ModBusWin64Creator::createModBusMethod()
+ModBusMethod *ModBusWin64Creator::createModBusMethod()
 {
 	return new ModBusMethod();
 }
 
-void ModBusWin64Creator::destroyModBusMethod(ModBusMethod* _method)
+void ModBusWin64Creator::destroyModBusMethod(ModBusMethod *_method)
 {
 	if (_method)
 	{
@@ -68,3 +75,44 @@ void ModBusWin64Creator::destroyModBusMethod(ModBusMethod* _method)
 	}
 }
 
+QWidget *ModBusWin64Creator::createComponent(const ecComponentType &_type, QWidget *_parent)
+{
+	QWidget *component = nullptr;
+	if (!_parent || ecComponentType::None == _type)
+	{
+		MODBUSLOG_ERROR("Parent widget is null or Component type is None!");
+		return component;
+	}
+
+	switch (_type)
+	{
+	case ecComponentType::Style_Button:
+		component = new ModBusButton_Style(_parent);
+		break;
+	case ecComponentType::Normal_Button:
+		MODBUSLOG_INFO("Normal button component type is not supported yet!");
+		break;
+	case ecComponentType::Label:
+		MODBUSLOG_INFO("Label component type is not supported yet!");
+		break;
+	case ecComponentType::TextField:
+		MODBUSLOG_INFO("Normal button component type is not supported yet!");
+		break;
+	case ecComponentType::Card:
+		component = new ModBusCard_TCP(_parent);
+		break;
+	case ecComponentType::Window:
+		MODBUSLOG_INFO("Window component type is not supported yet!");
+		break;
+	default:
+		MODBUSLOG_ERROR("Invalid component type!");
+		break;
+	}
+
+	return component;
+}
+
+void ModBusWin64Creator::destroyComponent(QWidget *_component)
+{
+	MOD_FREE_MEMORY(_component);
+}

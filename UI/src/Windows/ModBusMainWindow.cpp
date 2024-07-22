@@ -11,9 +11,7 @@
 
 ModBusMainWindow::ModBusMainWindow(QWidget* parent) :
 	ModBusWindowBase(parent),
-	m_pDrawHelper(nullptr),
-	m_pCard(nullptr),
-	styledButton(nullptr)
+	m_pDrawHelper(nullptr)
 {
 
 }
@@ -71,25 +69,9 @@ bool ModBusMainWindow::onInitialize()
 	/* Layout Helper Setup Finished */
 	#pragma endregion
 
-	styledButton = new ModBusButton_Style(this);
-	if (!styledButton->onInitialize(ModBusResource::getInstance()->getCSSMainWindowNextButtonPath()))
-	{
-		MODBUSLOG_ERROR("Failed to init button!");
-		return false;
-	}
-	
-	if (!styledButton->setStyle())
-	{
-		MODBUSLOG_ERROR("Failed to set style for button!");
-		return false;
-	}
-
-	centerComponent(styledButton, this);
 
 	// Move main window to center of screen after booting process
 	centerComponent(this);
-
-	connect(styledButton, &QPushButton::clicked, this, &ModBusMainWindow::onTestButtonClicked);
 	
 	return true;
 }
@@ -98,26 +80,16 @@ bool ModBusMainWindow::onInitialize()
 void ModBusMainWindow::onUpdate()
 {
 	m_pDrawHelper->onUpdate();
-	styledButton->onUpdate();
 }
 
 void ModBusMainWindow::onFinalize()
 {
 	MOD_FREE_MEMORY(m_pDrawHelper)
-	MOD_FREE_MEMORY(m_pCard)
 }
 
 void ModBusMainWindow::addLayout()
 {
 
-}
-
-void ModBusMainWindow::getComponentList(CSS_MAP& _cssMap)
-{
-	//for (auto pair : _cssMap)
-	//{
-
-	//}
 }
 
 void ModBusMainWindow::centerComponent(QWidget* _src, QWidget* _dst)
@@ -171,4 +143,27 @@ void ModBusMainWindow::paintEvent(QPaintEvent* event)
 void ModBusMainWindow::onTestButtonClicked()
 {
 	MODBUSLOG_DEBUG("Button next Clicked!!!");
+}
+
+bool ModBusMainWindow::loadComponentList()
+{
+	CSS_MAP cssMap = m_pFormatHelper->getCSSMap();
+	if (cssMap.size() == 0)
+	{
+		MODBUSLOG_ERROR("CSS Map is empty or failed to get!");
+		return false;
+	}
+
+	/* Collect all component that is child of main window */
+	if (!ModBusWindowBase::getComponentList(cssMap))
+	{
+		MODBUSLOG_ERROR("Failed to get component list!");
+		return false;
+	}
+
+	/* Init all components */
+	for (auto& component : m_componentList)
+	{
+		// Need to implement method to convert type here!	
+	}
 }

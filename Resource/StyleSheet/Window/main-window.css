@@ -12,82 +12,25 @@
   height: 768px;
 }
 
-.card-TCP {
-  -webkit-backdrop-filter: blur(5px) brightness(100%);
-  align-items: center;
-  backdrop-filter: blur(5px) brightness(100%);
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.05) 16.15%,
-    rgba(255, 255, 255, 0.15) 31.4%,
-    rgba(255, 255, 255, 0.05) 45.4%
-  );
-  border: 0.5px solid;
-  border-color: #5d5d5d;
-  border-radius: 40px;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 48px;
-  left: 280px;
-  padding: 48px 100px;
-  position: absolute;
-  top: 176px;
+.main-window-card-TCP {
+	type: Card
 }
 
-.card-serial {
-  -webkit-backdrop-filter: blur(3.25px) brightness(100%);
-  align-items: center;
-  backdrop-filter: blur(3.25px) brightness(100%);
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.05) 16.15%,
-    rgba(255, 255, 255, 0.15) 31.4%,
-    rgba(255, 255, 255, 0.05) 45.4%
-  );
-  border: 0.5px solid;
-  border-color: #5d5d5d;
-  border-radius: 26px;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 32px;
-  left: 900px;
-  padding: 32px 66px;
-  position: absolute;
-  top: 238px;
+.main-window-card-serial {
+	type: Card
 }
 
-.card-serial  {
-  -webkit-backdrop-filter: blur(3.25px) brightness(100%);
-  align-items: center;
-  backdrop-filter: blur(3.25px) brightness(100%);
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.05) 16.15%,
-    rgba(255, 255, 255, 0.15) 31.4%,
-    rgba(255, 255, 255, 0.05) 45.4%
-  );
-  border: 0.5px solid;
-  border-color: #5d5d5d;
-  border-radius: 26px;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 32px;
-  left: -160px;
-  padding: 32px 66px;
-  position: absolute;
-  top: 238px;
-}
-
-.label {
+.main-window-text-image-main-title {
+	type: TextImage
   height: 25px;
   left: 416px;
   position: absolute;
   top: 68px;
   width: 248px;
-  content: Connect your device
+  url: \Image\TextImage\Main_Window_Main_Title.png
 }
 
-.layout1 {
+.layout-button-next-prev {
   align-items: flex-start;
   display: inline-flex;
   gap: 28px;
@@ -96,22 +39,30 @@
   top: 592px;
 }
 
-.layout1 .button-next {
-  height: 86.12px;
-  margin-bottom: -21.06px;
-  margin-left: -12px;
-  margin-right: -9px;
-  margin-top: -5.06px;
-  position: relative;
-  width: 81px;
+.layout-button-next-prev .main-window-button-next {
+	type: Style_Button
 }
 
-.layout1 .button-prev {
-  height: 86.12px;
-  margin-bottom: -21.06px;
-  margin-left: -1px;
-  margin-right: -20px;
-  margin-top: -5.06px;
-  position: relative;
-  width: 81px;
+.layout-button-next-prev .main-window-button-prev {
+	type: Style_Button
+}
+
+.main-window-logo-modbus-icon {
+  top: 28px;
+  left: 40px;
+  url: \Image\Icon\Main_Window_Logo_ModBus_Icon.png
+}
+
+.main-window-logo-modbus-label {
+  top: 28px;
+  left: 80px;
+  url: \Image\TextImage\Main_Window_Logo_ModBus_Label.png
+}
+
+.main-window-button-subtract {
+	type: Style_Button
+}
+
+.main-window-button-close {
+	type: Style_Button
 }

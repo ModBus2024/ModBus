@@ -9,6 +9,7 @@ const std::string g_sPathToTCPCardFormat = "\\StyleSheet\\Card\\card-TCP.css";
 const std::string g_sPathToMainWindowFormat = "\\StyleSheet\\Window\\main-window.css";
 const std::string g_sPathToMainWindowButtonNext = "\\StyleSheet\\Button\\Main_Window_Next_Next_Button.css";
 
+enum class ecComponentType;
 class MOD_API ModBusResource
 {
 public:
@@ -29,6 +30,7 @@ public:
 	void setCSSMainWindowNextButtonPath(const std::string& _filePath);
 
 	std::string getImagePath(const std::string&);
+	std::string getStylePath(const std::string&, const ecComponentType&);
 
 private:
 	ModBusResource();
@@ -44,4 +46,9 @@ private:
 	std::string m_CSS_Card_TCP_Path;
 	std::string m_CSS_Window_Main_path;
 	std::string m_CSS_Window_Main_Next_Button_Path;
+
+	std::string m_Card_StyleSheet_Path;
+	std::string m_Style_Button_StyleSheet_Path;
+	std::string m_Normal_Button_StyleSheet_Path;
+	std::string m_Window_StyleSheet_Path;
 };

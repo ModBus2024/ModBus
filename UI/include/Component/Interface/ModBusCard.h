@@ -24,6 +24,7 @@ public:
     virtual bool addLayout() = 0;
 
 protected:
+    ecComponentType m_type{ ecComponentType::Card };
     ModBusUILayoutHelper* m_pLayoutHelper;
     ModBusUIFormatHelper* m_pFormatHelper;
     std::list<std::string> m_componentList;
