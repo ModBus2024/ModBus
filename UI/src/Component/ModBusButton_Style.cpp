@@ -5,8 +5,8 @@
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusResource.h>
 
-ModBusButton_Style::ModBusButton_Style(QWidget* parent) :
-	ModBusButton(parent),
+ModBusButton_Style::ModBusButton_Style(QWidget* parent, const std::string& _id) :
+	ModBusButton(parent, _id),
 	m_pDrawHelper(nullptr)
 {
 	m_type = ecComponentType::Style_Button;

@@ -94,9 +94,9 @@
 
 // Static assert macro
 #if defined(__clang__) || defined(__gcc__)
-	#define MOD_RUNTIME_ASSERT _Static_assert
+	#define MOD_STATIC_ASSERT _Static_assert
 #else
-	#define MOD_RUNTIME_ASSERT static_assert
+	#define MOD_STATIC_ASSERT static_assert
 #endif
 
 // Inline macro

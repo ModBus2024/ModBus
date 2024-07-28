@@ -10,7 +10,7 @@ class MOD_API ModBusCard : public QFrame
     Q_OBJECT
 
 public:
-    ModBusCard(QWidget* parent = nullptr, Qt::WindowFlags f = Qt::WindowFlags());
+    ModBusCard(QWidget* parent = nullptr, Qt::WindowFlags f = Qt::WindowFlags(), const std::string& _id = "");
     virtual ~ModBusCard() = default;
 
     virtual bool onInitialize(const std::string&) = 0;
@@ -23,7 +23,11 @@ public:
     virtual std::string getStyle() = 0;
     virtual bool addLayout() = 0;
 
+public:
+    MOD_FORCE_INLINE virtual void setType(const ecComponentType& _type);
+
 protected:
+    std::string m_id;
     ecComponentType m_type{ ecComponentType::Card };
     ModBusUILayoutHelper* m_pLayoutHelper;
     ModBusUIFormatHelper* m_pFormatHelper;

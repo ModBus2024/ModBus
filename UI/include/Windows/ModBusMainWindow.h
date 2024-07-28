@@ -19,7 +19,7 @@ public:
     void onShow() override;
 
 protected:
-	virtual bool loadComponentList() override;
+	virtual bool initComponentList() override;
     void centerComponent(QWidget* _src=nullptr, QWidget* _dst=nullptr) override;
     void keyPressEvent(QKeyEvent* event) override;
     void paintEvent(QPaintEvent* event) override;

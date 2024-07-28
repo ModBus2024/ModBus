@@ -1,10 +1,13 @@
 #include<Windows/ModBusWindowBase.h>
 
+// Factory includes
 #include<Factory/ModBusWin64Creator.h>
 
+// Helper includes
 #include<Helper/Interface/ModBusUIFormatHelper.h>
 #include<Helper/ModBusUILayoutHelper.h>
 
+// Common includes
 #include<Common/ModBusDef.h>
 #include<Common/ModBusEnumDeclare.h>
 #include<Common/ModBusLoggerDef.h>
@@ -13,11 +16,12 @@
 
 extern IModBusCreator* g_ModBusCreator;
 
-ModBusWindowBase::ModBusWindowBase(QWidget* parent) :
+ModBusWindowBase::ModBusWindowBase(QWidget* parent, const std::string& _id) :
 	QMainWindow(parent),
 	ui(new Ui::MainWindow),
 	m_pFormatHelper(nullptr),
-	m_pLayoutHelper(nullptr)
+	m_pLayoutHelper(nullptr),
+	m_id(_id)
 {
 	ui->setupUi(this);
 
@@ -32,9 +36,21 @@ ModBusWindowBase::ModBusWindowBase(QWidget* parent) :
 bool ModBusWindowBase::getComponentList(CSS_MAP& _cssMap)
 {
 	COMOD_ALGORITHM_COMMON_SPLITSTRING splitStringFunc = ModBusSharedData::getInstance()->getSplitStringPtr();
+	/* Parse css's rule for each element found in css format file */
 	for (auto pair : _cssMap)
 	{
-		std::vector<std::string> tokens = splitStringFunc(pair.second, ':');
+		/* Get type's property in origin rule */
+		std::vector<std::string> properties = splitStringFunc(pair.second, ';');
+		auto typeIdxIter = std::find(properties.begin(), properties.end(), "type: ");
+		std::string sTypeRule = (typeIdxIter != properties.end()) ? *typeIdxIter : "";
+		if (sTypeRule.compare("") == 0)
+		{
+			MODBUSLOG_ERROR("Component type is empty or invalid!");
+			return false;
+		}
+
+		/* Create specified component base on type known */
+		std::vector<std::string> tokens = splitStringFunc(sTypeRule, ':');
 		ecComponentType componentType = ModBusEnumDeclare::getInstance()->convertToComponentType(tokens[1]);
 		QWidget* component = g_ModBusCreator->createComponent(componentType, this);
 

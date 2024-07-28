@@ -4,10 +4,10 @@
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusResource.h>
 
-ModBusCard_TCP::ModBusCard_TCP(QWidget* parent, Qt::WindowFlags f) :
-	ModBusCard(parent, f)
+ModBusCard_TCP::ModBusCard_TCP(QWidget* parent, Qt::WindowFlags f, const std::string& _id) :
+	ModBusCard(parent, f, _id)
 {
-	
+	m_type = ecComponentType::Card;
 }
 
 bool ModBusCard_TCP::onInitialize(const std::string& _cssPath)

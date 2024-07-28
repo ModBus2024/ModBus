@@ -13,7 +13,7 @@ class ModBusWindowBase : public QMainWindow
     Q_OBJECT
 
 public:
-	ModBusWindowBase(QWidget* parent = nullptr);
+	ModBusWindowBase(QWidget* parent = nullptr, const std::string& _id="");
 	virtual ~ModBusWindowBase() = default;
 	virtual bool onInitialize() = 0;
 	virtual void onUpdate() = 0;
@@ -22,10 +22,11 @@ public:
 
 protected:
 	virtual bool getComponentList(CSS_MAP&);
-	virtual bool loadComponentList() = 0;
+	virtual bool initComponentList() = 0;
 	virtual void centerComponent(QWidget* _src=nullptr, QWidget* _dst=nullptr) = 0;
 
 protected:
+	std::string m_id;
     Ui::MainWindow *ui;
 	ModBusUIFormatHelper* m_pFormatHelper;
 	ModBusUILayoutHelper* m_pLayoutHelper;

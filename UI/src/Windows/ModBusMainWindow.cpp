@@ -145,7 +145,7 @@ void ModBusMainWindow::onTestButtonClicked()
 	MODBUSLOG_DEBUG("Button next Clicked!!!");
 }
 
-bool ModBusMainWindow::loadComponentList()
+bool ModBusMainWindow::initComponentList()
 {
 	CSS_MAP cssMap = m_pFormatHelper->getCSSMap();
 	if (cssMap.size() == 0)

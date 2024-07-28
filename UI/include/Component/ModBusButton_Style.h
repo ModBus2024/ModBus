@@ -7,7 +7,7 @@ class MOD_API ModBusButton_Style : public ModBusButton
 {
 public:
     friend class ModBusMainWindow;
-	ModBusButton_Style(QWidget* parent = nullptr);
+	ModBusButton_Style(QWidget* parent = nullptr, const std::string& _id = "");
 	virtual ~ModBusButton_Style() = default;
 
     virtual bool onInitialize(const std::string&) override;
