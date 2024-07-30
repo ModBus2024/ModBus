@@ -3,9 +3,7 @@
 
 ModBusButton::ModBusButton(QWidget* parent, const std::string& _id) :
 	QPushButton(parent),
-	m_pFormatHelper(nullptr),
-	m_pLayoutHelper(nullptr),
-	m_id(_id)
+	IWidgetBase(_id)
 {
 
 }

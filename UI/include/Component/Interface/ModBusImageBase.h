@@ -1,9 +1,7 @@
 #pragma once
-#include<Core/pch.h>
-#include<Common/ModBusDef.h>
+#include<Component/Interface/IWidgetBase.h>
 
-class ModBusUIDrawHelper;
-class MOD_API ModBusImageBase : public QWidget
+class MOD_API ModBusImageBase : public QWidget, public IWidgetBase
 {
     Q_OBJECT
 
@@ -11,19 +9,16 @@ public:
 	ModBusImageBase(QWidget* parent = nullptr, const std::string& _id = "");
 	virtual ~ModBusImageBase() = default;
 
-    virtual bool onInitialize(const std::string&) = 0; // The init method of ModBusImage expected a cssRule as input, instead of component name
+    virtual bool onInitialize(const std::string&) = 0;
     virtual void onFinalize() = 0;
     virtual void onUpdate() = 0;
 
 public:
-    virtual stImageFormat getStyle() = 0;
+    virtual void getChilds (CSS_MAP&) = 0;
+    virtual bool setStyle() = 0;
+    virtual std::string getStyle() = 0;
+    virtual bool addLayout() = 0;
 
 public:
-    MOD_FORCE_INLINE virtual void setType(const ecComponentType& _type);
-
-protected:
-    std::string m_id;
-    ecComponentType m_type{ ecComponentType::TextImage };
-    stImageFormat m_mainFormat;
-    ModBusUIDrawHelper* m_pDrawHelper;
+    MOD_FORCE_INLINE virtual void setType(const ecComponentType& _type) override;
 };

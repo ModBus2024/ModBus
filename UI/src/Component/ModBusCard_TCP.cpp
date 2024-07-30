@@ -90,7 +90,7 @@ std::string ModBusCard_TCP::getStyle()
 	return m_pFormatHelper->getStyleSheet();
 }
 
-void ModBusCard_TCP::getComponentList(CSS_MAP& _cssMap)
+void ModBusCard_TCP::getChilds(CSS_MAP& _cssMap)
 {
 
 }

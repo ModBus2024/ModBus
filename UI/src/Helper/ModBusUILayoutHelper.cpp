@@ -82,7 +82,7 @@ QLayout* ModBusUILayoutHelper::getLayout(const eLayoutDirection& _layoutDirectio
 	}
 }
 
-bool ModBusUILayoutHelper::applyLayout(const eLayoutDirection& _layoutDirection, const int& _insidePadding, int* _outsidePadding)
+bool ModBusUILayoutHelper::applyLayout(const eLayoutDirection& _layoutDirection, const int& _insidePadding, double* _outsidePadding)
 {
 	bool bRtn = false;
 

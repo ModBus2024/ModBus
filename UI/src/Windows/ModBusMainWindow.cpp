@@ -69,6 +69,25 @@ bool ModBusMainWindow::onInitialize()
 	/* Layout Helper Setup Finished */
 	#pragma endregion
 
+	CSS_MAP cssMap = m_pFormatHelper->getCSSMap();
+	if (cssMap.size() == 0)
+	{
+		MODBUSLOG_ERROR("CSS Map is empty or failed to get!");
+		return false;
+	}
+
+	/* Collect all component that is child of main window */
+	if (!ModBusWindowBase::getChilds(cssMap))
+	{
+		MODBUSLOG_ERROR("Failed to get child list!");
+		return false;
+	}
+
+	if (!initChilds())
+	{
+		MODBUSLOG_ERROR("Failed to init childs!");
+		return false;
+	}
 
 	// Move main window to center of screen after booting process
 	centerComponent(this);
@@ -145,25 +164,13 @@ void ModBusMainWindow::onTestButtonClicked()
 	MODBUSLOG_DEBUG("Button next Clicked!!!");
 }
 
-bool ModBusMainWindow::initComponentList()
+bool ModBusMainWindow::initChilds()
 {
-	CSS_MAP cssMap = m_pFormatHelper->getCSSMap();
-	if (cssMap.size() == 0)
-	{
-		MODBUSLOG_ERROR("CSS Map is empty or failed to get!");
-		return false;
-	}
-
-	/* Collect all component that is child of main window */
-	if (!ModBusWindowBase::getComponentList(cssMap))
-	{
-		MODBUSLOG_ERROR("Failed to get component list!");
-		return false;
-	}
-
 	/* Init all components */
-	for (auto& component : m_componentList)
+	for (auto& child : m_childs)
 	{
 		// Need to implement method to convert type here!	
 	}
+
+	return true;
 }

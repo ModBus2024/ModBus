@@ -33,7 +33,7 @@ ModBusWindowBase::ModBusWindowBase(QWidget* parent, const std::string& _id) :
 	this->setAttribute(Qt::WA_TranslucentBackground);
 }
 
-bool ModBusWindowBase::getComponentList(CSS_MAP& _cssMap)
+bool ModBusWindowBase::getChilds(CSS_MAP& _cssMap)
 {
 	COMOD_ALGORITHM_COMMON_SPLITSTRING splitStringFunc = ModBusSharedData::getInstance()->getSplitStringPtr();
 	/* Parse css's rule for each element found in css format file */
@@ -52,15 +52,15 @@ bool ModBusWindowBase::getComponentList(CSS_MAP& _cssMap)
 		/* Create specified component base on type known */
 		std::vector<std::string> tokens = splitStringFunc(sTypeRule, ':');
 		ecComponentType componentType = ModBusEnumDeclare::getInstance()->convertToComponentType(tokens[1]);
-		QWidget* component = g_ModBusCreator->createComponent(componentType, this);
+		QWidget* child = g_ModBusCreator->createComponent(componentType, this);
 
-		if (!component)
+		if (!child)
 		{
-			MODBUSLOG_WARNING("Failed to create component: %s!", ModBusEnumDeclare::getInstance()->convertToComponentTypeString(componentType));
+			MODBUSLOG_WARNING("Failed to create child: %s!", ModBusEnumDeclare::getInstance()->convertToComponentTypeString(componentType));
 			return false;
 		}
 
-		m_componentList.emplace(pair.first.substr(1), component);
+		m_childs.emplace(pair.first.substr(1), child);
 	}
 
 	return true;

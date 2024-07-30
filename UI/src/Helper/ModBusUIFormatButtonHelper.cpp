@@ -131,8 +131,8 @@ void ModBusUIFormatButtonHelper::setButtonFormat(std::vector<std::string> _prope
 	{
 		std::vector<std::string> outSidePaddingToken = splitStringFunc(_property.at(1), ' ');
 
-		int verticalPadding = std::stoi(outSidePaddingToken.at(0).substr(0, outSidePaddingToken.at(0).find_first_not_of("0123456789")));
-		int horizontalPadding = std::stoi(outSidePaddingToken.at(1).substr(0, outSidePaddingToken.at(1).find_first_not_of("0123456789")));
+		double verticalPadding = std::stod(outSidePaddingToken.at(0).substr(0, outSidePaddingToken.at(0).find_first_not_of("0123456789.")));
+		double horizontalPadding = std::stod(outSidePaddingToken.at(1).substr(0, outSidePaddingToken.at(1).find_first_not_of("0123456789.")));
 
 		// Set value padding into OutSidePadding array
 		m_buttonFormat.mLayoutOutsidePadding[Top] = verticalPadding;

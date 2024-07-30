@@ -1,11 +1,7 @@
 #pragma once
-#include<Core/pch.h>
-#include<Common/ModBusDef.h>
+#include<Component/Interface/IWidgetBase.h>
 
-class ModBusUILayoutHelper;
-class ModBusUIFormatHelper;
-
-class MOD_API ModBusCard : public QFrame
+class MOD_API ModBusCard : public QFrame, public IWidgetBase
 {
     Q_OBJECT
 
@@ -18,18 +14,11 @@ public:
     virtual void onUpdate() = 0;
 
 public:
-    virtual void getComponentList(CSS_MAP&) = 0;
+    virtual void getChilds (CSS_MAP&) = 0;
     virtual bool setStyle() = 0;
     virtual std::string getStyle() = 0;
     virtual bool addLayout() = 0;
 
 public:
-    MOD_FORCE_INLINE virtual void setType(const ecComponentType& _type);
-
-protected:
-    std::string m_id;
-    ecComponentType m_type{ ecComponentType::Card };
-    ModBusUILayoutHelper* m_pLayoutHelper;
-    ModBusUIFormatHelper* m_pFormatHelper;
-    std::list<std::string> m_componentList;
+    MOD_FORCE_INLINE virtual void setType(const ecComponentType& _type) override;
 };

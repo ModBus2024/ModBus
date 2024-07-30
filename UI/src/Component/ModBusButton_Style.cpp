@@ -6,8 +6,7 @@
 #include<Common/ModBusResource.h>
 
 ModBusButton_Style::ModBusButton_Style(QWidget* parent, const std::string& _id) :
-	ModBusButton(parent, _id),
-	m_pDrawHelper(nullptr)
+	ModBusButton(parent, _id)
 {
 	m_type = ecComponentType::Style_Button;
 }
@@ -102,7 +101,7 @@ std::string ModBusButton_Style::getStyle()
 	return m_pFormatHelper->getStyleSheet();
 }
 
-void ModBusButton_Style::getComponentList(CSS_MAP& _cssMap)
+void ModBusButton_Style::getChilds(CSS_MAP& _cssMap)
 {
 
 }

@@ -40,20 +40,20 @@ bool ModBusTextImage::onInitialize(const std::string& _cssRule)
 		std::vector<std::string> tokens = splitStrFunc(prop, ':');
 		if (tokens[0].compare("height") == 0)
 		{
-			m_mainFormat.mHeight = strToNumFunc(tokens[1]);
+			m_format.mHeight = strToNumFunc(tokens[1]);
 		}
 		else if (tokens[0].compare("width") == 0)
 		{
-			m_mainFormat.mWidth = strToNumFunc(tokens[1]);
+			m_format.mWidth = strToNumFunc(tokens[1]);
 		}
 		else if (tokens[0].compare("url") == 0)
 		{
-			m_mainFormat.sUrl = tokens[1];
+			m_format.mBGUrl = tokens[1];
 		}
 		else if (tokens[0].compare("position") == 0)
 		{
 			std::vector<std::string> paddingArr = splitStrFunc(tokens[1], ',');
-			double* pivot = m_mainFormat.mPadding;
+			double* pivot = m_format.mLayoutOutsidePadding;
 			for (auto padding : paddingArr)
 			{
 				*pivot = strToNumFunc(padding);
@@ -67,14 +67,14 @@ bool ModBusTextImage::onInitialize(const std::string& _cssRule)
 	}
 
 	/* Check format is valid or not */
-	if (m_mainFormat.mWidth == 0 || m_mainFormat.mHeight == 0)
+	if (m_format.mWidth == 0 || m_format.mHeight == 0)
 	{
 		MODBUSLOG_WARNING("Width and Height of component is invalid!");
 		return false;
 	}
 
 	/* Set base size for component */
-	setBaseSize(m_mainFormat.mWidth, m_mainFormat.mHeight);
+	setBaseSize(m_format.mWidth, m_format.mHeight);
 
 	if (!(m_pDrawHelper = new ModBusUIDrawBackgroundHelper(this)))
 	{
@@ -82,7 +82,7 @@ bool ModBusTextImage::onInitialize(const std::string& _cssRule)
 		return false;
 	}
 
-	if (!m_pDrawHelper->onInitialize(m_mainFormat.sUrl))
+	if (!m_pDrawHelper->onInitialize(m_format.mBGUrl))
 	{
 		MODBUSLOG_ERROR("Failed to init Draw Helper!");
 		return false;
@@ -101,7 +101,8 @@ void ModBusTextImage::onUpdate()
 	m_pDrawHelper->onUpdate();
 }
 
-stImageFormat ModBusTextImage::getStyle()
+std::string ModBusTextImage::getStyle()
 {
-	return m_mainFormat;
+	// Image does not need to apply style sheet
+	return "";
 }

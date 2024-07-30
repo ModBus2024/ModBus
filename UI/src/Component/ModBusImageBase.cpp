@@ -4,8 +4,7 @@
 
 ModBusImageBase::ModBusImageBase(QWidget* parent, const std::string& _id) :
 	QWidget(parent),
-	m_id(_id),
-	m_pDrawHelper(nullptr)
+	IWidgetBase(_id)
 {
 	
 }

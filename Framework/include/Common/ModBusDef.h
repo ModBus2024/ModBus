@@ -40,32 +40,11 @@ struct stLayout
 	std::list<QWidget*> mChildComponent;
 };
 
-struct stImageFormat
-{
-	double mWidth;
-	double mHeight;
-	double* mPadding; // Padding array: {top, left, down, right}
-	std::string sUrl;
-
-	stImageFormat() :
-		mWidth(0),
-		mHeight(0),
-		sUrl("")
-	{
-		mPadding = (double*)calloc(4, sizeof(double)); // Init all value of padding is zero
-	}
-
-	~stImageFormat()
-	{
-		free(mPadding);
-	}
-};
-
 struct stComponentFormat
 {
 	eLayoutDirection mLayoutDirection;
 	int mLayoutInsidePadding;
-	int* mLayoutOutsidePadding;
+	double* mLayoutOutsidePadding;
 	int mWidth;
 	int mHeight;
 	std::string mAlign_items;
@@ -97,7 +76,7 @@ struct stComponentFormat
 		mWidth(0),
 		mHeight(0)
 	{
-		mLayoutOutsidePadding = (int*)calloc(4, sizeof(int));
+		mLayoutOutsidePadding = (double*)calloc(4, sizeof(double));
 	}
 
 	~stComponentFormat()

@@ -3,9 +3,7 @@
 
 ModBusCard::ModBusCard(QWidget* parent, Qt::WindowFlags f, const std::string& _id) :
 	QFrame(parent, f),
-	m_pFormatHelper(nullptr),
-	m_pLayoutHelper(nullptr),
-	m_id(_id)
+	IWidgetBase(_id)
 {
 
 }
