@@ -3,13 +3,13 @@
 #include <Data_Structure/ModBusLinkedListBase.h>
 
 template <typename T>
-class ModBus_Single_LinkedList : public ModBus_LinkedList_Base<T>
+class ModBus_Singly_LinkedList : public ModBus_LinkedList_Base<T>
 {
 public:
-	ModBus_Single_LinkedList();
-	ModBus_Single_LinkedList(T* _begin, T* _end);
-	ModBus_Single_LinkedList(ModBus_Single_LinkedList<T>& _list);
-	~ModBus_Single_LinkedList();
+	ModBus_Singly_LinkedList();
+	ModBus_Singly_LinkedList(T* _begin, T* _end);
+	ModBus_Singly_LinkedList(ModBus_Singly_LinkedList<T>& _list);
+	~ModBus_Singly_LinkedList();
 
 	void display(ModBus_Node<T>* _startNode, const std::bitset<2>& _showStatus) override;
 	void push_back(const T& _data) override;											// Add node at the end of list
@@ -41,9 +41,9 @@ protected:
 private:
 	ModBus_Node<T>* m_first;
 	int m_size;
-	bool m_isUnique;	// Unique status of ModBus_Single_LinkedList
+	bool m_isUnique;	// Unique status of ModBus_Singly_LinkedList
 };
 
 // explicit instantiations
-template class ModBus_Single_LinkedList<int>;
-template class ModBus_Single_LinkedList<float>;
+template class ModBus_Singly_LinkedList<int>;
+template class ModBus_Singly_LinkedList<float>;

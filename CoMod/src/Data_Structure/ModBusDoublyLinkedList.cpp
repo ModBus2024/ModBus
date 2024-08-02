@@ -17,15 +17,18 @@ ModBus_Doubly_LinkedList<T>::ModBus_Doubly_LinkedList(T* _begin, T* _end)
 	m_size = 0;
 	m_first = new ModBus_Node<T>(*_begin);
 	ModBus_Node<T>* p = m_first;
-	ModBus_Node<T>* q = p->m_prev;
 	m_size++;
 	_begin++;
 
 	while (_begin < _end)
 	{
-		p->m_next = new ModBus_Node<T>(*_begin);
-		p = p->m_next;
-		q = p->m_prev;
+		ModBus_Node<T>* pTemp = new ModBus_Node<T>(*_begin);
+		pTemp->m_next = p->m_next;
+		pTemp->m_prev = p;
+		if (p->m_next != nullptr) {
+			p->m_next->m_prev = pTemp;
+		}
+		p->m_next = pTemp;
 		_begin++;
 		m_size++;
 	}
@@ -42,15 +45,14 @@ ModBus_Doubly_LinkedList<T>::ModBus_Doubly_LinkedList(ModBus_Doubly_LinkedList<T
 	m_isUnique = _list.m_isUnique;
 	m_first = new ModBus_Node<T>(_list.m_first->m_data);
 	ModBus_Node<T>* p = m_first;
-	ModBus_Node<T>* pNext = _list.m_first->m_next;
-	ModBus_Node<T>* pPrev = _list.m_first->m_prev;
+	ModBus_Node<T>* pTemp = _list.m_first->m_next;
 
-	while (pNext != NULL)
+	while (pTemp != NULL)
 	{
-		p->m_next = new ModBus_Node<T>(*pNext);
+		p->m_next = new ModBus_Node<T>(*pTemp);
+		pTemp->m_prev = p;
 		p = p->m_next;
-		pNext = pNext->m_next;
-		pPrev = pNext->m_prev;
+		pTemp = pTemp->m_next;
 	}
 }
 
@@ -113,14 +115,13 @@ template <typename T>
 void ModBus_Doubly_LinkedList<T>::push_back(const T& _data)
 {
 	ModBus_Node<T>* p = m_first;
-	ModBus_Node<T>* q = m_first->m_prev;
 	while (p->m_next != NULL)
 	{
 		p = p->m_next;
-		q = p->m_prev;
 	}
-	p->m_next = new ModBus_Node<T>(_data);
-	q = p->m_next->m_prev;
+	ModBus_Node<T>* pTemp = new ModBus_Node<T>(_data);
+	p->m_next = pTemp;
+	pTemp->m_prev = p;
 	m_size++;
 }
 
@@ -129,7 +130,7 @@ void ModBus_Doubly_LinkedList<T>::push_front(const T& _data)
 {
 	ModBus_Node<T>* newNode = new ModBus_Node<T>(_data);
 	newNode->m_next = m_first;
-	newNode->m_prev = NULL;
+	m_first->m_prev = newNode;
 	m_first = newNode;
 	m_size++;
 }
@@ -138,17 +139,18 @@ template <typename T>
 void ModBus_Doubly_LinkedList<T>::insertAt(const int& _index, const T& _data)
 {
 	ModBus_Node<T>* p = m_first;
-	ModBus_Node<T>* q = m_first->m_prev;
 
 	for (int i = 0; i < _index - 1; i++)
 	{
 		p = p->m_next;
-		q = p->m_prev;
 	}
 
 	ModBus_Node<T>* newNode = new ModBus_Node<T>(_data);
 	newNode->m_next = p->m_next;
-	newNode->prev = q;
+	if (p->m_next != nullptr) {
+		p->m_next->m_prev = newNode;
+	}
+	newNode->m_prev = p;
 	p->m_next = newNode;
 	m_size++;
 }
@@ -157,16 +159,17 @@ template <typename T>
 T ModBus_Doubly_LinkedList<T>::pop_back()
 {
 	ModBus_Node<T>* p = m_first;
-	ModBus_Node<T>* q = NULL;
+	ModBus_Node<T>* pTemp = NULL;
 
 	while (p->m_next != NULL)
 	{
-		q = p;
+		pTemp = p;
 		p = p->m_next;
 	}
 
-	q->m_next = NULL;
+	pTemp->m_next = NULL;
 	T data = p->m_data;
+	p->m_prev = NULL;
 	delete p;
 	m_size--;
 	return data;
@@ -179,7 +182,6 @@ T ModBus_Doubly_LinkedList<T>::pop_front()
 	m_first = m_first->m_next;
 	m_first->m_prev = NULL;
 	p->m_next = NULL;
-	p->m_prev = NULL;
 	T data = p->m_data;
 	delete p;
 	m_size--;
@@ -190,16 +192,15 @@ template <typename T>
 T ModBus_Doubly_LinkedList<T>::removeAt(const int& _index)
 {
 	ModBus_Node<T>* p = m_first;
-	ModBus_Node<T>* q = NULL;
+	ModBus_Node<T>* pTemp = NULL;
 
 	for (int i = 0; i < _index; i++)
 	{
-		q = p;
+		pTemp = p;
 		p = p->m_next;
 	}
 
-	q->m_next = p->m_next;
-	q->m_prev = p->m_prev;
+	pTemp->m_next = p->m_next;
 	p->m_next = NULL;
 	p->m_prev = NULL;
 	T data = p->m_data;
@@ -304,26 +305,26 @@ bool ModBus_Doubly_LinkedList<T>::find(const T& _data, int& _index)
 }
 
 template<typename T>
-ModBus_Doubly_LinkedList<T>& ModBus_Doubly_LinkedList<T>::removeDuplicate()
+ModBus_LinkedList_Base<T>* ModBus_Doubly_LinkedList<T>::removeDuplicate()
 {
 	ModBus_Node<T>* p = m_first;
-	ModBus_Node<T>* q = m_first;
+	ModBus_Node<T>* pTemp = m_first;
 	// Traverse list till the last node
 	while (p != NULL) {
 		// Compare values of both pointers
-		if (p->m_data != q->m_data)
+		if (p->m_data != pTemp->m_data)
 		{
-			q->m_next = p;
-			q = p;
+			pTemp->m_next = p;
+			pTemp = p;
 		}
 		// Set the temp to the next node
 		p = p->m_next;
-		q = p->m_prev;
 	}
 
-	if (q != p)
+	if (pTemp != p)
 	{
-		q->m_next = NULL;
+		pTemp->m_next = NULL;
+		pTemp->m_prev = NULL;
 	}
 	return this;
 }
@@ -337,7 +338,7 @@ T& ModBus_Doubly_LinkedList<T>::operator[](const int& _index)
 }
 
 template <typename T>
-void ModBus_Doubly_LinkedList<T>::mergeByValue(ModBus_Doubly_LinkedList<T>& _list, int l, int m, int r, bool _reverse)
+void ModBus_Doubly_LinkedList<T>::mergeByValue(ModBus_LinkedList_Base<T>& _list, int l, int m, int r, bool _reverse)
 {
 	int leftArrSize = m - l + 1;
 	int rightArrSize = r - m;
@@ -368,8 +369,6 @@ void ModBus_Doubly_LinkedList<T>::mergeByValue(ModBus_Doubly_LinkedList<T>& _lis
 		{
 			break;
 		}
-
-
 
 		if (*(left_arr + leftArrCount) <= *(right_arr + rightArrCount))
 		{
@@ -443,13 +442,13 @@ void ModBus_Doubly_LinkedList<T>::mergeByLink(ModBus_Node<T>** _headNode, ModBus
 			if (!_reverse)
 			{
 				currentNode->m_next = _leftArr;
-				currentNode->m_prev = currentNode;
+				_leftArr->m_prev = currentNode;
 				_leftArr = _leftArr->m_next;
 			}
 			else
 			{
 				currentNode->m_next = _rightArr;
-				currentNode->m_prev = currentNode;
+				_rightArr->m_prev = currentNode;
 				_rightArr = _rightArr->m_next;
 			}
 			currentNode = currentNode->m_next;
@@ -459,13 +458,13 @@ void ModBus_Doubly_LinkedList<T>::mergeByLink(ModBus_Node<T>** _headNode, ModBus
 			if (!_reverse)
 			{
 				currentNode->m_next = _rightArr;
-				currentNode->m_prev = currentNode;
+				_rightArr->m_prev = currentNode;
 				_rightArr = _rightArr->m_next;
 			}
 			else
 			{
 				currentNode->m_next = _leftArr;
-				currentNode->m_prev = currentNode;
+				_leftArr->m_prev = currentNode;
 				_leftArr = _leftArr->m_next;
 			}
 			currentNode = currentNode->m_next;
@@ -473,7 +472,6 @@ void ModBus_Doubly_LinkedList<T>::mergeByLink(ModBus_Node<T>** _headNode, ModBus
 	}
 
 	currentNode->m_next = _leftArr ? _leftArr : _rightArr;
-	currentNode->m_prev = currentNode;
 	*_headNode = dummy->m_next;
 }
 
@@ -488,22 +486,21 @@ void ModBus_Doubly_LinkedList<T>::split(ModBus_Node<T>* _headNode, ModBus_Node<T
 		return;
 	}
 
-	ModBus_Node<T>* q = _headNode;
+	ModBus_Node<T>* pTemp = _headNode;
 	ModBus_Node<T>* p = _headNode->m_next;
 
-	while (p)
+	while (p && p->m_next != NULL)
 	{
 		p = p->m_next;
-		q = p->m_prev;
-		if (p)
+		if (p && p->m_next != NULL)
 		{
-			q = q->m_next;
+			pTemp = pTemp->m_next;
 			p = p->m_next;
 		}
 	}
 	*_leftArr = _headNode;
-	*_rightArr = q->m_next;
-	q->m_next = NULL;
+	*_rightArr = pTemp->m_next;
+	pTemp->m_next = NULL;
 }
 
 template <typename T>
@@ -529,14 +526,12 @@ template <typename T>
 void ModBus_Doubly_LinkedList<T>::revertByValue()
 {
 	ModBus_Node<T>* p = m_first;
-	ModBus_Node<T>* q = m_first->m_prev;
 	T* tmpArr = new T[m_size];
 
 	while (p != NULL)
 	{
 		*tmpArr = p->m_data;
 		p = p->m_next;
-		q = p->m_prev;
 		tmpArr++;
 	}
 
@@ -548,7 +543,6 @@ void ModBus_Doubly_LinkedList<T>::revertByValue()
 		p->m_data = *tmpArr;
 		tmpArr--;
 		p = p->m_next;
-		q = p->m_prev;
 	}
 
 	tmpArr++;
@@ -559,17 +553,15 @@ template <typename T>
 void ModBus_Doubly_LinkedList<T>::revertByLink()
 {
 	ModBus_Node<T>* p = m_first;
-	ModBus_Node<T>* pPrev = m_first->m_prev;
-	ModBus_Node<T>* q, * r;
-	r = q = NULL;
+	ModBus_Node<T>* pTemp1, * pTemp2;
+	pTemp2 = pTemp1 = NULL;
 
 	while (p != NULL)
 	{
-		r = q;
-		q = p;
+		pTemp2 = pTemp1;
+		pTemp1 = p;
 		p = p->m_next;
-		pPrev = p->m_prev;
-		q->m_next = r;
+		pTemp1->m_next = pTemp2;
 	}
-	m_first = q;
+	m_first = pTemp1;
 }

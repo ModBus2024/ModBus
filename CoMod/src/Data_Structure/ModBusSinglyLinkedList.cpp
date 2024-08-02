@@ -1,9 +1,9 @@
 #pragma once
 #include <Core/pch.h>
-#include <Data_Structure/ModBusSingleLinkedList.h>
+#include <Data_Structure/ModBusSinglyLinkedList.h>
 
 template <typename T>
-ModBus_Single_LinkedList<T>::ModBus_Single_LinkedList()
+ModBus_Singly_LinkedList<T>::ModBus_Singly_LinkedList()
 {
 	m_first = NULL;
 	m_size = 0;
@@ -11,7 +11,7 @@ ModBus_Single_LinkedList<T>::ModBus_Single_LinkedList()
 }
 
 template <typename T>
-ModBus_Single_LinkedList<T>::ModBus_Single_LinkedList(T* _begin, T* _end)
+ModBus_Singly_LinkedList<T>::ModBus_Singly_LinkedList(T* _begin, T* _end)
 {
 	m_isUnique = false;
 	m_size = 0;
@@ -30,7 +30,7 @@ ModBus_Single_LinkedList<T>::ModBus_Single_LinkedList(T* _begin, T* _end)
 }
 
 template <typename T>
-ModBus_Single_LinkedList<T>::ModBus_Single_LinkedList(ModBus_Single_LinkedList<T>& _list)
+ModBus_Singly_LinkedList<T>::ModBus_Singly_LinkedList(ModBus_Singly_LinkedList<T>& _list)
 {
 	if (this == &_list)
 	{
@@ -40,18 +40,18 @@ ModBus_Single_LinkedList<T>::ModBus_Single_LinkedList(ModBus_Single_LinkedList<T
 	m_isUnique = _list.m_isUnique;
 	m_first = new ModBus_Node<T>(_list.m_first->m_data);
 	ModBus_Node<T>* p = m_first;
-	ModBus_Node<T>* p1 = _list.m_first->m_next;
+	ModBus_Node<T>* pTemp = _list.m_first->m_next;
 
-	while (p1 != NULL)
+	while (pTemp != NULL)
 	{
-		p->m_next = new ModBus_Node<T>(*p1);
+		p->m_next = new ModBus_Node<T>(*pTemp);
 		p = p->m_next;
-		p1 = p1->m_next;
+		pTemp = pTemp->m_next;
 	}
 }
 
 template <typename T>
-ModBus_Single_LinkedList<T>::~ModBus_Single_LinkedList()
+ModBus_Singly_LinkedList<T>::~ModBus_Singly_LinkedList()
 {
 	std::cout << "\n\nCleanning Single Linked List....\n\n";
 	if (m_first)
@@ -62,13 +62,13 @@ ModBus_Single_LinkedList<T>::~ModBus_Single_LinkedList()
 }
 
 /*
-* This method display nodes in ModBus_Single_LinkedList with bitset:
+* This method display nodes in ModBus_Singly_LinkedList with bitset:
 * 
 *   - first bit: reverse status (0: false, 1: true)
 *   - second bit: fullShow status (0: false, 1: true)
 */
 template <typename T>
-void ModBus_Single_LinkedList<T>::display(ModBus_Node<T>* _startNode, const std::bitset<2>& _showStatus)
+void ModBus_Singly_LinkedList<T>::display(ModBus_Node<T>* _startNode, const std::bitset<2>& _showStatus)
 {
 	switch ((int)_showStatus.to_ulong())
 	{
@@ -106,7 +106,7 @@ void ModBus_Single_LinkedList<T>::display(ModBus_Node<T>* _startNode, const std:
 }
 
 template <typename T>
-void ModBus_Single_LinkedList<T>::push_back(const T& _data)
+void ModBus_Singly_LinkedList<T>::push_back(const T& _data)
 {
 	ModBus_Node<T>* p = m_first;
 	while (p->m_next != NULL)
@@ -118,7 +118,7 @@ void ModBus_Single_LinkedList<T>::push_back(const T& _data)
 }
 
 template <typename T>
-void ModBus_Single_LinkedList<T>::push_front(const T& _data)
+void ModBus_Singly_LinkedList<T>::push_front(const T& _data)
 {
 	ModBus_Node<T>* newNode = new ModBus_Node<T>(_data);
 	newNode->m_next = m_first;
@@ -127,7 +127,7 @@ void ModBus_Single_LinkedList<T>::push_front(const T& _data)
 }
 
 template <typename T>
-void ModBus_Single_LinkedList<T>::insertAt(const int& _index, const T& _data)
+void ModBus_Singly_LinkedList<T>::insertAt(const int& _index, const T& _data)
 {
 	ModBus_Node<T>* p = m_first;
 
@@ -143,18 +143,18 @@ void ModBus_Single_LinkedList<T>::insertAt(const int& _index, const T& _data)
 }
 
 template <typename T>
-T ModBus_Single_LinkedList<T>::pop_back()
+T ModBus_Singly_LinkedList<T>::pop_back()
 {
 	ModBus_Node<T>* p = m_first;
-	ModBus_Node<T>* q = NULL;
+	ModBus_Node<T>* pTemp = NULL;
 
 	while (p->m_next != NULL)
 	{
-		q = p;
+		pTemp = p;
 		p = p->m_next;
 	}
 
-	q->m_next = NULL;
+	pTemp->m_next = NULL;
 	T data = p->m_data;
 	delete p;
 	m_size--;
@@ -162,7 +162,7 @@ T ModBus_Single_LinkedList<T>::pop_back()
 }
 
 template <typename T>
-T ModBus_Single_LinkedList<T>::pop_front()
+T ModBus_Singly_LinkedList<T>::pop_front()
 {
 	ModBus_Node<T>* p = m_first;
 	m_first = m_first->m_next;
@@ -174,18 +174,18 @@ T ModBus_Single_LinkedList<T>::pop_front()
 }
 
 template <typename T>
-T ModBus_Single_LinkedList<T>::removeAt(const int& _index)
+T ModBus_Singly_LinkedList<T>::removeAt(const int& _index)
 {
 	ModBus_Node<T>* p = m_first;
-	ModBus_Node<T>* q = NULL;
+	ModBus_Node<T>* pTemp = NULL;
 
 	for (int i = 0; i < _index; i++)
 	{
-		q = p;
+		pTemp = p;
 		p = p->m_next;
 	}
 
-	q->m_next = p->m_next;
+	pTemp->m_next = p->m_next;
 	p->m_next = NULL;
 	T data = p->m_data;
 	delete p;
@@ -194,19 +194,19 @@ T ModBus_Single_LinkedList<T>::removeAt(const int& _index)
 }
 
 template <typename T>
-int ModBus_Single_LinkedList<T>::getSize()
+int ModBus_Singly_LinkedList<T>::getSize()
 {
 	return m_size;
 }
 
 template <typename T>
-ModBus_Node<T>* ModBus_Single_LinkedList<T>::nodeBegin()
+ModBus_Node<T>* ModBus_Singly_LinkedList<T>::nodeBegin()
 {
 	return this->m_first;
 }
 
 template <typename T>
-ModBus_Node<T>* ModBus_Single_LinkedList<T>::nodeEnd()
+ModBus_Node<T>* ModBus_Singly_LinkedList<T>::nodeEnd()
 {
 	ModBus_Node<T>* p = m_first;
 	while (p->m_next != NULL)
@@ -217,7 +217,7 @@ ModBus_Node<T>* ModBus_Single_LinkedList<T>::nodeEnd()
 }
 
 template <typename T>
-bool ModBus_Single_LinkedList<T>::getNodeAt(const int& _index, ModBus_Node<T>*& _node)
+bool ModBus_Singly_LinkedList<T>::getNodeAt(const int& _index, ModBus_Node<T>*& _node)
 {
 	ModBus_Node<T>* p = m_first;
 	for (int i = 0; i < _index; i++)
@@ -233,7 +233,7 @@ bool ModBus_Single_LinkedList<T>::getNodeAt(const int& _index, ModBus_Node<T>*& 
 }
 
 template<typename T>
-bool ModBus_Single_LinkedList<T>::isEmpty()
+bool ModBus_Singly_LinkedList<T>::isEmpty()
 {
 	if (!m_first)
 	{
@@ -243,7 +243,7 @@ bool ModBus_Single_LinkedList<T>::isEmpty()
 }
 
 template<typename T>
-bool ModBus_Single_LinkedList<T>::isSorted(bool _reverse)
+bool ModBus_Singly_LinkedList<T>::isSorted(bool _reverse)
 {
 	if (m_first == NULL)
 		return true;
@@ -259,7 +259,7 @@ bool ModBus_Single_LinkedList<T>::isSorted(bool _reverse)
 }
 
 template <typename T>
-void ModBus_Single_LinkedList<T>::setDataAt(const int& _index, const T& _data)
+void ModBus_Singly_LinkedList<T>::setDataAt(const int& _index, const T& _data)
 {
 	ModBus_Node<T>* p = m_first;
 	for (int i = 0; i < _index; i++)
@@ -270,7 +270,7 @@ void ModBus_Single_LinkedList<T>::setDataAt(const int& _index, const T& _data)
 }
 
 template <typename T>
-bool ModBus_Single_LinkedList<T>::find(const T& _data, int& _index)
+bool ModBus_Singly_LinkedList<T>::find(const T& _data, int& _index)
 {
 	ModBus_Node<T>* p = m_first;
 	int countIndex = 0;
@@ -289,31 +289,31 @@ bool ModBus_Single_LinkedList<T>::find(const T& _data, int& _index)
 }
 
 template<typename T>
-ModBus_LinkedList_Base<T>* ModBus_Single_LinkedList<T>::removeDuplicate()
+ModBus_LinkedList_Base<T>* ModBus_Singly_LinkedList<T>::removeDuplicate()
 {
 	ModBus_Node<T>* p = m_first;
-	ModBus_Node<T>* q = m_first;
+	ModBus_Node<T>* pTemp = m_first;
 	// Traverse list till the last node
 	while (p != NULL) {
 		// Compare values of both pointers
-		if (p->m_data != q->m_data)
+		if (p->m_data != pTemp->m_data)
 		{
-			q->m_next = p;
-			q = p;
+			pTemp->m_next = p;
+			pTemp = p;
 		}
 		// Set the temp to the next node
 		p = p->m_next;
 	}
 
-	if (q != p)
+	if (pTemp != p)
 	{
-		q->m_next = NULL;
+		pTemp->m_next = NULL;
 	}
 	return this;
 }
 
 template <typename T>
-T& ModBus_Single_LinkedList<T>::operator[](const int& _index)
+T& ModBus_Singly_LinkedList<T>::operator[](const int& _index)
 {
 	ModBus_Node<T>* p;
 	this->getNodeAt(_index, p);
@@ -321,7 +321,7 @@ T& ModBus_Single_LinkedList<T>::operator[](const int& _index)
 }
 
 template <typename T>
-void ModBus_Single_LinkedList<T>::mergeByValue(ModBus_LinkedList_Base<T>& _list, int l, int m, int r, bool _reverse)
+void ModBus_Singly_LinkedList<T>::mergeByValue(ModBus_LinkedList_Base<T>& _list, int l, int m, int r, bool _reverse)
 {
 	int leftArrSize = m - l + 1;
 	int rightArrSize = r - m;
@@ -352,8 +352,6 @@ void ModBus_Single_LinkedList<T>::mergeByValue(ModBus_LinkedList_Base<T>& _list,
 		{
 			break;
 		}
-
-
 
 		if (*(left_arr + leftArrCount) <= *(right_arr + rightArrCount))
 		{
@@ -402,7 +400,7 @@ void ModBus_Single_LinkedList<T>::mergeByValue(ModBus_LinkedList_Base<T>& _list,
 }
 
 template <typename T>
-void ModBus_Single_LinkedList<T>::sortByValue(int l, int r, bool _reverse)
+void ModBus_Singly_LinkedList<T>::sortByValue(int l, int r, bool _reverse)
 {
 	if (l >= r)
 	{
@@ -415,7 +413,7 @@ void ModBus_Single_LinkedList<T>::sortByValue(int l, int r, bool _reverse)
 }
 
 template <typename T>
-void ModBus_Single_LinkedList<T>::mergeByLink(ModBus_Node<T>** _headNode, ModBus_Node<T>* _leftArr, ModBus_Node<T>* _rightArr, bool _reverse)
+void ModBus_Singly_LinkedList<T>::mergeByLink(ModBus_Node<T>** _headNode, ModBus_Node<T>* _leftArr, ModBus_Node<T>* _rightArr, bool _reverse)
 {
 	// Merging process
 	ModBus_Node<T>* dummy = new ModBus_Node<T>();
@@ -457,7 +455,7 @@ void ModBus_Single_LinkedList<T>::mergeByLink(ModBus_Node<T>** _headNode, ModBus
 }
 
 template <typename T>
-void ModBus_Single_LinkedList<T>::split(ModBus_Node<T>* _headNode, ModBus_Node<T>** _leftArr, ModBus_Node<T>** _rightArr)
+void ModBus_Singly_LinkedList<T>::split(ModBus_Node<T>* _headNode, ModBus_Node<T>** _leftArr, ModBus_Node<T>** _rightArr)
 {
 	// In case list is empty or sub-list just have one element
 	if (!_headNode || !_headNode->m_next)
@@ -467,7 +465,7 @@ void ModBus_Single_LinkedList<T>::split(ModBus_Node<T>* _headNode, ModBus_Node<T
 		return;
 	}
 
-	ModBus_Node<T>* q = _headNode;
+	ModBus_Node<T>* pTemp = _headNode;
 	ModBus_Node<T>* p = _headNode->m_next;
 
 	while (p)
@@ -475,17 +473,17 @@ void ModBus_Single_LinkedList<T>::split(ModBus_Node<T>* _headNode, ModBus_Node<T
 		p = p->m_next;
 		if (p)
 		{
-			q = q->m_next;
+			pTemp = pTemp->m_next;
 			p = p->m_next;
 		}
 	}
 	*_leftArr = _headNode;
-	*_rightArr = q->m_next;
-	q->m_next = NULL;
+	*_rightArr = pTemp->m_next;
+	pTemp->m_next = NULL;
 }
 
 template <typename T>
-void ModBus_Single_LinkedList<T>::sortByLink(ModBus_Node<T>** _headNode, bool _reverse)
+void ModBus_Singly_LinkedList<T>::sortByLink(ModBus_Node<T>** _headNode, bool _reverse)
 {
 
 	ModBus_Node<T>* head = *_headNode;
@@ -504,7 +502,7 @@ void ModBus_Single_LinkedList<T>::sortByLink(ModBus_Node<T>** _headNode, bool _r
 }
 
 template <typename T>
-void ModBus_Single_LinkedList<T>::revertByValue()
+void ModBus_Singly_LinkedList<T>::revertByValue()
 {
 	ModBus_Node<T>* p = m_first;
 	T* tmpArr = new T[m_size];
@@ -531,18 +529,18 @@ void ModBus_Single_LinkedList<T>::revertByValue()
 }
 
 template <typename T>
-void ModBus_Single_LinkedList<T>::revertByLink()
+void ModBus_Singly_LinkedList<T>::revertByLink()
 {
 	ModBus_Node<T>* p = m_first;
-	ModBus_Node<T>* q, * r;
-	r = q = NULL;
+	ModBus_Node<T>* pTemp1, * pTemp2;
+	pTemp2 = pTemp1 = NULL;
 
 	while (p != NULL)
 	{
-		r = q;
-		q = p;
+		pTemp2 = pTemp1;
+		pTemp1 = p;
 		p = p->m_next;
-		q->m_next = r;
+		pTemp1->m_next = pTemp2;
 	}
-	m_first = q;
+	m_first = pTemp1;
 }
