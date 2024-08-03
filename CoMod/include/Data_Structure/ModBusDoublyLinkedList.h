@@ -25,8 +25,8 @@ public:
 	bool isSorted(bool _reverse = false) override;									// Check if linked list is sorted
 	bool find(const T& _data, int& _index) override;									// Find specific index of specific data in list
 	ModBus_LinkedList_Base<T>* removeDuplicate() override;							// Remove duplicate elements in linked list
-	ModBus_Node<T>* nodeBegin() override;													// Return the first node in list
-	ModBus_Node<T>* nodeEnd() override;														// Return the last node in list
+	ModBus_Node<T>** nodeBegin() override;													// Return the first node in list
+	ModBus_Node<T>** nodeEnd() override;														// Return the last node in list
 	T pop_back() override;															// Remove last node in linked list
 	T pop_front() override;															// Remove first node in listed list
 	T removeAt(const int& _index) override;											// Remove node at specific index
@@ -34,7 +34,7 @@ public:
 	int getSize() override;
 
 protected:
-	void mergeByValue(ModBus_LinkedList_Base<T>& _list, int l, int m, int r, bool _reverse = false) override;
+	void mergeByValue(ModBus_LinkedList_Base<T>* _list, int l, int m, int r, bool _reverse = false) override;
 	void mergeByLink(ModBus_Node<T>** _headNode, ModBus_Node<T>* _leftArr, ModBus_Node<T>* _rightArr, bool _reverse = false) override;
 	void split(ModBus_Node<T>* _headNode, ModBus_Node<T>** leftArr, ModBus_Node<T>** rightArr) override;								// Seperate input list to 2 halves
 
