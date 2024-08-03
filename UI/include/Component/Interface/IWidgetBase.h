@@ -16,7 +16,8 @@ public:
     virtual void onUpdate() = 0;
 
 public:
-    virtual void getChilds (CSS_MAP&) = 0;
+    virtual bool getChilds (CSS_MAP&) = 0;
+    virtual bool initChilds() = 0;
     virtual bool setStyle() = 0;
     virtual std::string getStyle() = 0;
     virtual bool addLayout() = 0;
@@ -24,14 +25,14 @@ public:
 public:
     MOD_FORCE_INLINE virtual void setType(const ecComponentType& _type) = 0;
     MOD_FORCE_INLINE virtual stComponentFormat getFormat() { return m_format; };
+    ecComponentType m_type{ecComponentType::MAX};
 
 protected:
     std::string m_id;
-    ecComponentType m_type{ecComponentType::MAX};
     CSS_MAP m_cssMap;
     stComponentFormat m_format;
     ModBusUILayoutHelper* m_pLayoutHelper{ nullptr };
     ModBusUIFormatHelper* m_pFormatHelper{ nullptr };
     ModBusUIDrawHelper* m_pDrawHelper{ nullptr };
-    std::unordered_map<std::string, IWidgetBase*> m_childs;
+    std::list<stChildInfo> m_childs;
 };

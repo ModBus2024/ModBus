@@ -10,24 +10,26 @@ class ModBusUIDrawHelper;
 class ModBusMainWindow : public ModBusWindowBase
 {
 public:
-    ModBusMainWindow(QWidget *parent = nullptr);
-    virtual ~ModBusMainWindow();
+    ModBusMainWindow(QWidget *parent = nullptr, const std::string& _id="");
+    virtual ~ModBusMainWindow() = default;
 
     bool onInitialize() override;
     void onUpdate() override;
     void onFinalize() override;
     void onShow() override;
+	virtual bool initChilds() override;
+	virtual bool setStyle() override;
+	virtual std::string getStyle() override;
+	virtual bool addLayout() override;
+	
+public:
+	MOD_FORCE_INLINE virtual void setType(const ecComponentType& _type) override;
 
 protected:
-	virtual bool initChilds() override;
     void centerComponent(QWidget* _src=nullptr, QWidget* _dst=nullptr) override;
     void keyPressEvent(QKeyEvent* event) override;
     void paintEvent(QPaintEvent* event) override;
-    void addLayout();
 
     // Test method
     void onTestButtonClicked();
-
-private:
-    ModBusUIDrawHelper* m_pDrawHelper;
 };

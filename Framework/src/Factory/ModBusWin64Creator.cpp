@@ -75,9 +75,9 @@ void ModBusWin64Creator::destroyModBusMethod(ModBusMethod *_method)
 	}
 }
 
-QWidget *ModBusWin64Creator::createComponent(const ecComponentType &_type, QWidget *_parent)
+IWidgetBase *ModBusWin64Creator::createComponent(const ecComponentType &_type, const std::string &_id, QWidget *_parent)
 {
-	QWidget *component = nullptr;
+	IWidgetBase *component = nullptr;
 	if (!_parent || ecComponentType::None == _type)
 	{
 		MODBUSLOG_ERROR("Parent widget is null or Component type is None!");
@@ -87,7 +87,7 @@ QWidget *ModBusWin64Creator::createComponent(const ecComponentType &_type, QWidg
 	switch (_type)
 	{
 	case ecComponentType::Style_Button:
-		component = new ModBusButton_Style(_parent);
+		component = new ModBusButton_Style(_parent, _id);
 		break;
 	case ecComponentType::Normal_Button:
 		MODBUSLOG_INFO("Normal button component type is not supported yet!");
@@ -112,7 +112,7 @@ QWidget *ModBusWin64Creator::createComponent(const ecComponentType &_type, QWidg
 	return component;
 }
 
-void ModBusWin64Creator::destroyComponent(QWidget *_component)
+void ModBusWin64Creator::destroyComponent(IWidgetBase *_component)
 {
 	MOD_FREE_MEMORY(_component);
 }

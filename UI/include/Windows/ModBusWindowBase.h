@@ -1,6 +1,7 @@
 #pragma once
 #include<Core/pch.h>
 #include<Common/SharedData.h>
+#include<Component/Interface/IWidgetBase.h>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -8,30 +9,33 @@ QT_END_NAMESPACE
 
 class ModBusUIFormatHelper;
 class ModBusUILayoutHelper;
-class ModBusWindowBase : public QMainWindow
+class IWidgetBase;
+class ModBusWindowBase : public QMainWindow, public IWidgetBase
 {
     Q_OBJECT
 
 public:
 	ModBusWindowBase(QWidget* parent = nullptr, const std::string& _id="");
 	virtual ~ModBusWindowBase() = default;
+	virtual bool onInitialize(const std::string&) override { return true; };
 	virtual bool onInitialize() = 0;
 	virtual void onUpdate() = 0;
 	virtual void onFinalize() = 0;
 	virtual void onShow() = 0;
 
-protected:
-	virtual bool getChilds(CSS_MAP&);
+public:
+	virtual bool getChilds(CSS_MAP&) override;
 	virtual bool initChilds() = 0;
+    virtual bool setStyle() = 0;
+    virtual std::string getStyle() = 0;
+    virtual bool addLayout() = 0;
+
+public:
+    MOD_FORCE_INLINE virtual void setType(const ecComponentType& _type) = 0;
+
+protected:
 	virtual void centerComponent(QWidget* _src=nullptr, QWidget* _dst=nullptr) = 0;
 
 protected:
-	std::string m_id;
     Ui::MainWindow *ui;
-	ModBusUIFormatHelper* m_pFormatHelper;
-	ModBusUILayoutHelper* m_pLayoutHelper;
-
-	ecComponentType m_type{ ecComponentType::Window };
-    std::unordered_map<std::string, QWidget*> m_childs;
-
 };

@@ -40,6 +40,21 @@ struct stLayout
 	std::list<QWidget*> mChildComponent;
 };
 
+class IWidgetBase;
+struct stChildInfo
+{
+	std::string mId;
+	IWidgetBase* mChild;
+	std::string mStyle;
+	stChildInfo(const std::string& _id, IWidgetBase* _child, const std::string& _style) :
+		mId(_id),
+		mChild(_child),
+		mStyle(_style)
+	{
+
+	}
+};
+
 struct stComponentFormat
 {
 	eLayoutDirection mLayoutDirection;

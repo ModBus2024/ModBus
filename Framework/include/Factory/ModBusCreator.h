@@ -7,6 +7,11 @@ class ModBusDevice;
 class ModBusMethod;
 class ModBusWindow;
 class ModBusScreen;
+<<<<<<< HEAD
+== == == =
+			 class IModBusExternalLogger;
+class IWidgetBase;
+>>>>>>> bd07051 ([UI/API] Updated code for create + init child component in window)
 enum class ecComponentType;
 
 class MOD_API IModBusCreator
@@ -30,8 +35,8 @@ public:
 	// virtual ModBusDevice* createModBusDevice() = 0;
 	// virtual void destroyModBusDevice() = 0;
 
-	virtual QWidget *createComponent(const ecComponentType &, QWidget *) = 0;
-	virtual void destroyComponent(QWidget *) = 0;
+	virtual IWidgetBase *createComponent(const ecComponentType &, const std::string &, QWidget *) = 0;
+	virtual void destroyComponent(IWidgetBase *) = 0;
 
 protected:
 	ModBusApplication *m_ModBusApp;

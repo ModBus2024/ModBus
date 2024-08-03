@@ -101,9 +101,14 @@ std::string ModBusButton_Style::getStyle()
 	return m_pFormatHelper->getStyleSheet();
 }
 
-void ModBusButton_Style::getChilds(CSS_MAP& _cssMap)
+bool ModBusButton_Style::getChilds(CSS_MAP& _cssMap)
 {
+	return true;
+}
 
+bool ModBusButton_Style::initChilds()
+{
+	return true;
 }
 
 void ModBusButton_Style::paintEvent(QPaintEvent* event)

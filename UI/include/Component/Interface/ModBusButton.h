@@ -14,7 +14,8 @@ public:
     virtual void onUpdate() = 0;
 
 public:
-    virtual void getChilds(CSS_MAP&) = 0;
+    virtual bool getChilds(CSS_MAP&) = 0;
+    virtual bool initChilds() = 0;
     virtual bool setStyle() = 0;
     virtual std::string getStyle() = 0;
     virtual bool addLayout() = 0;

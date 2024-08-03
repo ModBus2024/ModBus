@@ -9,9 +9,8 @@
 #include<Component/ModBusCard_TCP.h>
 #include<Component/ModBusButton_Style.h>
 
-ModBusMainWindow::ModBusMainWindow(QWidget* parent) :
-	ModBusWindowBase(parent),
-	m_pDrawHelper(nullptr)
+ModBusMainWindow::ModBusMainWindow(QWidget* parent, const std::string& _id) :
+	ModBusWindowBase(parent, _id)
 {
 
 }
@@ -95,7 +94,6 @@ bool ModBusMainWindow::onInitialize()
 	return true;
 }
 
-
 void ModBusMainWindow::onUpdate()
 {
 	m_pDrawHelper->onUpdate();
@@ -104,11 +102,12 @@ void ModBusMainWindow::onUpdate()
 void ModBusMainWindow::onFinalize()
 {
 	MOD_FREE_MEMORY(m_pDrawHelper)
+	MOD_FREE_MEMORY(ui)
 }
 
-void ModBusMainWindow::addLayout()
+bool ModBusMainWindow::addLayout()
 {
-
+	return true;
 }
 
 void ModBusMainWindow::centerComponent(QWidget* _src, QWidget* _dst)
@@ -145,15 +144,6 @@ void ModBusMainWindow::onShow()
 	this->show();
 }
 
-ModBusMainWindow::~ModBusMainWindow()
-{
-    if (ui)
-    {
-        delete ui;
-        ui = nullptr;
-    }
-}
-
 void ModBusMainWindow::paintEvent(QPaintEvent* event)
 {
 	m_pDrawHelper->onDraw();
@@ -167,10 +157,60 @@ void ModBusMainWindow::onTestButtonClicked()
 bool ModBusMainWindow::initChilds()
 {
 	/* Init all components */
+	bool bRet = true;
 	for (auto& child : m_childs)
 	{
-		// Need to implement method to convert type here!	
+		if (child.mChild->m_type == ecComponentType::None || child.mChild->m_type == ecComponentType::MAX)
+		{
+			MODBUSLOG_WARNING("Invalid component type: %s", child.mId.c_str());
+			bRet = false;
+			continue;
+		}
+
+		if (child.mChild->m_type == ecComponentType::TextImage || child.mChild->m_type == ecComponentType::Icon)
+		{
+			if (!child.mChild->onInitialize(child.mStyle))
+			{
+				MODBUSLOG_WARNING("Failed to init component: %s", child.mId.c_str());
+				bRet = false;
+			}
+		}
+		else
+		{
+			/* Need to implement Button, Card initialization */
+			std::string cssPath = ModBusResource::getInstance()->getStylePath(child.mId, child.mChild->m_type);
+			if (cssPath.compare("") == 0)
+			{
+				MODBUSLOG_WARNING("Failed to get child's cssPath! CSS path is empty!");
+				bRet = false;
+			}
+			if (!child.mChild->onInitialize(cssPath))
+			{
+				MODBUSLOG_WARNING("Failed to init component: %s", child.mId.c_str());
+				bRet = false;
+			}
+		}
 	}
 
+	if (!bRet)
+	{
+		MODBUSLOG_ERROR("Failed to init childs!");
+	}
+
+	return bRet;
+}
+
+bool ModBusMainWindow::setStyle()
+{
 	return true;
+}
+
+std::string ModBusMainWindow::getStyle()
+{
+	return m_pFormatHelper->getStyleSheet();
+}
+
+void ModBusMainWindow::setType(const ecComponentType& _type)
+{
+	m_type = _type;
 }

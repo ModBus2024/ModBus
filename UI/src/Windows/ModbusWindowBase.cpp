@@ -18,10 +18,8 @@ extern IModBusCreator* g_ModBusCreator;
 
 ModBusWindowBase::ModBusWindowBase(QWidget* parent, const std::string& _id) :
 	QMainWindow(parent),
-	ui(new Ui::MainWindow),
-	m_pFormatHelper(nullptr),
-	m_pLayoutHelper(nullptr),
-	m_id(_id)
+	IWidgetBase(_id),
+	ui(new Ui::MainWindow)
 {
 	ui->setupUi(this);
 
@@ -52,7 +50,7 @@ bool ModBusWindowBase::getChilds(CSS_MAP& _cssMap)
 		/* Create specified component base on type known */
 		std::vector<std::string> tokens = splitStringFunc(sTypeRule, ':');
 		ecComponentType componentType = ModBusEnumDeclare::getInstance()->convertToComponentType(tokens[1]);
-		QWidget* child = g_ModBusCreator->createComponent(componentType, this);
+		IWidgetBase* child = g_ModBusCreator->createComponent(componentType, pair.first.substr(1), this);
 
 		if (!child)
 		{
@@ -60,7 +58,7 @@ bool ModBusWindowBase::getChilds(CSS_MAP& _cssMap)
 			return false;
 		}
 
-		m_childs.emplace(pair.first.substr(1), child);
+		m_childs.emplace_back(stChildInfo(pair.first.substr(1), child, pair.second));
 	}
 
 	return true;
