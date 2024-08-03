@@ -4,24 +4,41 @@
 
 int main(int argc, char *argv[])
 {
-	//// Test singly linked list
-	//int a[6] = { 1, 4, 5, 3, -5, 2 };
-	//ModBus_Singly_LinkedList<int> singlyLikedList(a, a + 6);
+	// Test singly linked list
+	int a[6] = { 1, 4, 5, 3, -5, 2 };
+	ModBus_Singly_LinkedList<int> singlyLikedList(a, a + 6);
 
-	//std::cout << "\n\nDisplay origin list\n\n";
-	//singlyLikedList.display(singlyLikedList.nodeBegin(), std::bitset<2>("01"));
-	//ModBus_Node<int>* fistNode = singlyLikedList.nodeBegin();
+	std::cout << "\n\nDisplay origin list\n\n";
+	singlyLikedList.display(*singlyLikedList.nodeBegin(), std::bitset<2>("01"));
+	ModBus_Node<int>** fistNode = singlyLikedList.nodeBegin();
 
-	//singlyLikedList.sortByLink(&fistNode);
-	////singlyLikedList.sortByValue(0, singlyLikedList.getSize() - 1);
+	singlyLikedList.sortByLink(fistNode);
+	singlyLikedList.display(*singlyLikedList.nodeBegin(), std::bitset<2>("01"));
+	std::cout << "\n\n";
 
-	//singlyLikedList.removeDuplicate();
-	//singlyLikedList.removeAt(2);
-	//singlyLikedList.push_front(0);
-	//singlyLikedList.insertAt(3, 3);
+	singlyLikedList.sortByValue(0, singlyLikedList.getSize() - 1);
+	singlyLikedList.display(*singlyLikedList.nodeBegin(), std::bitset<2>("01"));
+	std::cout << "\n\n";
 
-	//std::cout << "\n\nDisplay sorted list\n\n";
-	//singlyLikedList.display(singlyLikedList.nodeBegin(), std::bitset<2>("01"));
+	singlyLikedList.removeDuplicate();
+	singlyLikedList.display(*singlyLikedList.nodeBegin(), std::bitset<2>("01"));
+	std::cout << "\n\n";
+
+	singlyLikedList.removeAt(2);
+	singlyLikedList.display(*singlyLikedList.nodeBegin(), std::bitset<2>("01"));
+	std::cout << "\n\n";
+
+	singlyLikedList.push_front(0);
+	singlyLikedList.display(*singlyLikedList.nodeBegin(), std::bitset<2>("01"));
+	std::cout << "\n\n";
+
+	singlyLikedList.insertAt(3, 3);
+	singlyLikedList.display(*singlyLikedList.nodeBegin(), std::bitset<2>("01"));
+	std::cout << "\n\n";
+
+	std::cout << "\n\nDisplay sorted list\n\n";
+	singlyLikedList.display(*singlyLikedList.nodeBegin(), std::bitset<2>("01"));
+	std::cout << "\n\n";
 
 	//// Test doubly linked list
 	//int a[6] = { 1, 4, 5, 3, -5, 2 };

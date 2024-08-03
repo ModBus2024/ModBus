@@ -22,8 +22,8 @@ public:
 	virtual bool isSorted(bool _reverse = false) = 0;									// Check if linked list is sorted
 	virtual bool find(const T& _data, int& _index) = 0;									// Find specific index of specific data in list
 	virtual ModBus_LinkedList_Base<T>* removeDuplicate() = 0;										// Remove duplicate elements in linked list
-	virtual ModBus_Node<T>* nodeBegin() = 0;													// Return the first node in list
-	virtual ModBus_Node<T>* nodeEnd() = 0;														// Return the last node in list
+	virtual ModBus_Node<T>** nodeBegin() = 0;													// Return the first node in list
+	virtual ModBus_Node<T>** nodeEnd() = 0;														// Return the last node in list
 	virtual T pop_back() = 0;															// Remove last node in linked list
 	virtual T pop_front() = 0;															// Remove first node in listed list
 	virtual T removeAt(const int& _index) = 0;											// Remove node at specific index
@@ -31,7 +31,7 @@ public:
 	virtual int getSize() = 0;
 
 protected:
-	virtual void mergeByValue(ModBus_LinkedList_Base<T>& _list, int l, int m, int r, bool _reverse = false) = 0;
+	virtual void mergeByValue(ModBus_LinkedList_Base<T>* _list, int l, int m, int r, bool _reverse = false) = 0;
 	virtual void mergeByLink(ModBus_Node<T>** _headNode, ModBus_Node<T>* _leftArr, ModBus_Node<T>* _rightArr, bool _reverse = false) = 0;
 	virtual void split(ModBus_Node<T>* _headNode, ModBus_Node<T>** leftArr, ModBus_Node<T>** rightArr) = 0;								// Seperate input list to 2 halves
 };

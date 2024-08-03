@@ -216,20 +216,20 @@ int ModBus_Doubly_LinkedList<T>::getSize()
 }
 
 template <typename T>
-ModBus_Node<T>* ModBus_Doubly_LinkedList<T>::nodeBegin()
+ModBus_Node<T>** ModBus_Doubly_LinkedList<T>::nodeBegin()
 {
-	return this->m_first;
+	return &this->m_first;
 }
 
 template <typename T>
-ModBus_Node<T>* ModBus_Doubly_LinkedList<T>::nodeEnd()
+ModBus_Node<T>** ModBus_Doubly_LinkedList<T>::nodeEnd()
 {
 	ModBus_Node<T>* p = m_first;
 	while (p->m_next != NULL)
 	{
 		p = p->m_next;
 	}
-	return p;
+	return &p;
 }
 
 template <typename T>
@@ -338,7 +338,7 @@ T& ModBus_Doubly_LinkedList<T>::operator[](const int& _index)
 }
 
 template <typename T>
-void ModBus_Doubly_LinkedList<T>::mergeByValue(ModBus_LinkedList_Base<T>& _list, int l, int m, int r, bool _reverse)
+void ModBus_Doubly_LinkedList<T>::mergeByValue(ModBus_LinkedList_Base<T>* _list, int l, int m, int r, bool _reverse)
 {
 	int leftArrSize = m - l + 1;
 	int rightArrSize = r - m;
@@ -348,7 +348,7 @@ void ModBus_Doubly_LinkedList<T>::mergeByValue(ModBus_LinkedList_Base<T>& _list,
 	int leftArrCount = 0;
 	for (int i = l; i <= m; i++)
 	{
-		*(left_arr + leftArrCount) = _list[i];
+		*(left_arr + leftArrCount) = (*_list)[i];
 		leftArrCount++;
 	}
 
@@ -357,7 +357,7 @@ void ModBus_Doubly_LinkedList<T>::mergeByValue(ModBus_LinkedList_Base<T>& _list,
 	int rightArrCount = 0;
 	for (int i = m + 1; i <= r; i++)
 	{
-		*(right_arr + rightArrCount) = _list[i];
+		*(right_arr + rightArrCount) = (*_list)[i];
 		rightArrCount++;
 	}
 
@@ -374,12 +374,12 @@ void ModBus_Doubly_LinkedList<T>::mergeByValue(ModBus_LinkedList_Base<T>& _list,
 		{
 			if (!_reverse)
 			{
-				_list[l] = *(left_arr + leftArrCount);
+				(*_list)[l] = *(left_arr + leftArrCount);
 				leftArrCount++;
 			}
 			else
 			{
-				_list[l] = *(right_arr + rightArrCount);
+				(*_list)[l] = *(right_arr + rightArrCount);
 				rightArrCount++;
 			}
 			l++;
@@ -388,12 +388,12 @@ void ModBus_Doubly_LinkedList<T>::mergeByValue(ModBus_LinkedList_Base<T>& _list,
 		{
 			if (!_reverse)
 			{
-				_list[l] = *(right_arr + rightArrCount);
+				(*_list)[l] = *(right_arr + rightArrCount);
 				rightArrCount++;
 			}
 			else
 			{
-				_list[l] = *(left_arr + leftArrCount);
+				(*_list)[l] = *(left_arr + leftArrCount);
 				leftArrCount++;
 			}
 			l++;
@@ -401,13 +401,13 @@ void ModBus_Doubly_LinkedList<T>::mergeByValue(ModBus_LinkedList_Base<T>& _list,
 	}
 	while (leftArrCount < leftArrSize)
 	{
-		_list[l] = *(left_arr + leftArrCount);
+		(*_list)[l] = *(left_arr + leftArrCount);
 		leftArrCount++;
 		l++;
 	}
 	while (rightArrCount < rightArrSize)
 	{
-		_list[l] = *(right_arr + rightArrCount);
+		(*_list)[l] = *(right_arr + rightArrCount);
 		rightArrCount++;
 		l++;
 	}
@@ -426,7 +426,7 @@ void ModBus_Doubly_LinkedList<T>::sortByValue(int l, int r, bool _reverse)
 	int m = (l + r) / 2;
 	sortByValue(l, m, _reverse);
 	sortByValue(m + 1, r, _reverse);
-	mergeByValue(*this, l, m, r, _reverse);
+	mergeByValue(this, l, m, r, _reverse);
 }
 
 template <typename T>
