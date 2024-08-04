@@ -23,12 +23,9 @@ ModBus_Doubly_LinkedList<T>::ModBus_Doubly_LinkedList(T* _begin, T* _end)
 	while (_begin < _end)
 	{
 		ModBus_Node<T>* pTemp = new ModBus_Node<T>(*_begin);
-		pTemp->m_next = p->m_next;
-		pTemp->m_prev = p;
-		if (p->m_next != nullptr) {
-			p->m_next->m_prev = pTemp;
-		}
 		p->m_next = pTemp;
+		pTemp->m_prev = p;
+		p = p->m_next;
 		_begin++;
 		m_size++;
 	}

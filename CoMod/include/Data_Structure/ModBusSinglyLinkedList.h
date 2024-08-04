@@ -45,5 +45,15 @@ private:
 };
 
 // explicit instantiations
+template class ModBus_Singly_LinkedList<char>;
+template class ModBus_Singly_LinkedList<unsigned char>;
+template class ModBus_Singly_LinkedList<signed char>;
 template class ModBus_Singly_LinkedList<int>;
+template class ModBus_Singly_LinkedList<unsigned int>;
+template class ModBus_Singly_LinkedList<short>;
+template class ModBus_Singly_LinkedList<unsigned short>;
+template class ModBus_Singly_LinkedList<long>;
+template class ModBus_Singly_LinkedList<unsigned long>;
 template class ModBus_Singly_LinkedList<float>;
+template class ModBus_Singly_LinkedList<double>;
+template class ModBus_Singly_LinkedList<long double>;
