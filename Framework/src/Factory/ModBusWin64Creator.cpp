@@ -1,15 +1,20 @@
 #pragma once
 #include <Factory/ModBusWin64Creator.h>
 
+// Core include
 #include <Core/ModBusWin64Application.h>
 #include <Core/ModBusWin64Screen.h>
 #include <Core/ModBusMethod.h>
 
+// Common include
 #include <Common/ModBusDef.h>
 #include <Common/ModBusLoggerDef.h>
 
+// Component include
 #include <Component/ModBusButton_Style.h>
 #include <Component/ModBusCard_TCP.h>
+#include <Component/ModBusIcon.h>
+#include <Component/ModBusTextImage.h>
 
 IModBusCreator *g_ModBusCreator = nullptr;
 ModBusScreen *g_pScreen = nullptr;
@@ -103,6 +108,12 @@ IWidgetBase *ModBusWin64Creator::createComponent(const ecComponentType &_type, c
 		break;
 	case ecComponentType::Window:
 		MODBUSLOG_INFO("Window component type is not supported yet!");
+		break;
+	case ecComponentType::TextImage:
+		component = new ModBusTextImage(_parent, _id);
+		break;
+	case ecComponentType::Icon:
+		component = new ModBusIcon(_parent, _id);
 		break;
 	default:
 		MODBUSLOG_ERROR("Invalid component type!");

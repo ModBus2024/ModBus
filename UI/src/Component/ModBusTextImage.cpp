@@ -4,6 +4,7 @@
 #include<Common/ModBusDef.h>
 #include<Common/ModBusLoggerDef.h>
 #include<Common/SharedData.h>
+#include<Common/ModBusResource.h>
 
 // Helper headers
 #include<Helper/ModBusUIDrawBackgroundHelper.h>
@@ -48,7 +49,7 @@ bool ModBusTextImage::onInitialize(const std::string& _cssRule)
 		}
 		else if (tokens[0].compare("url") == 0)
 		{
-			m_format.mBGUrl = tokens[1];
+			m_format.mBGUrl = ModBusResource::getInstance()->getImagePath(tokens[1]);
 		}
 		else if (tokens[0].compare("position") == 0)
 		{

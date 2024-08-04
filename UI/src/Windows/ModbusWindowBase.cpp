@@ -37,28 +37,49 @@ bool ModBusWindowBase::getChilds(CSS_MAP& _cssMap)
 	/* Parse css's rule for each element found in css format file */
 	for (auto pair : _cssMap)
 	{
-		/* Get type's property in origin rule */
-		std::vector<std::string> properties = splitStringFunc(pair.second, ';');
-		auto typeIdxIter = std::find(properties.begin(), properties.end(), "type: ");
-		std::string sTypeRule = (typeIdxIter != properties.end()) ? *typeIdxIter : "";
-		if (sTypeRule.compare("") == 0)
+		/* Base case: main rule is not a child */
+		if (pair.first.compare(".main") == 0 || (pair.first.find("layout-") != std::string::npos && pair.first.find(" ") == std::string::npos))
 		{
-			MODBUSLOG_ERROR("Component type is empty or invalid!");
-			return false;
+			MODBUSLOG_INFO("Rule: %s, is not for child -- Skipping...", pair.first.c_str());
+			continue;
 		}
-
-		/* Create specified component base on type known */
-		std::vector<std::string> tokens = splitStringFunc(sTypeRule, ':');
-		ecComponentType componentType = ModBusEnumDeclare::getInstance()->convertToComponentType(tokens[1]);
-		IWidgetBase* child = g_ModBusCreator->createComponent(componentType, pair.first.substr(1), this);
-
-		if (!child)
+		else
 		{
-			MODBUSLOG_WARNING("Failed to create child: %s!", ModBusEnumDeclare::getInstance()->convertToComponentTypeString(componentType));
-			return false;
-		}
+			// Get child'sId
+			std::string sChildId = (pair.first.find(" ") != std::string::npos) ? splitStringFunc(pair.first, ' ').at(1).substr(1) : pair.first.substr(1);
+			MODBUSLOG_INFO("Get child's Id: %s", sChildId.c_str());
 
-		m_childs.emplace_back(stChildInfo(pair.first.substr(1), child, pair.second));
+			/* Get type's property in origin rule */
+			std::vector<std::string> properties = splitStringFunc(pair.second, ';');
+
+			// Access to property that contain type of component
+			std::string key = "type: ";
+			auto iterIndex = std::find_if(properties.begin(), properties.end(), [&key](const std::string& _prop)
+				{
+					return _prop.find(key) != std::string::npos;
+				}
+			);
+			std::string sTypeRule = (iterIndex != properties.end()) ? *iterIndex : "";
+		
+			if (sTypeRule.compare("") == 0)
+			{
+				MODBUSLOG_ERROR("Child: %s -- Component type is empty or invalid!", sChildId.c_str());
+				return false;
+			}
+
+			/* Create specified component base on known type */
+			std::vector<std::string> tokens = splitStringFunc(sTypeRule, ':');
+			ecComponentType componentType = ModBusEnumDeclare::getInstance()->convertToComponentType(tokens[1]);
+			IWidgetBase* child = g_ModBusCreator->createComponent(componentType, sChildId, this);
+
+			if (!child)
+			{
+				MODBUSLOG_WARNING("Failed to create child: %s!", ModBusEnumDeclare::getInstance()->convertToComponentTypeString(componentType));
+				return false;
+			}
+
+			m_childs.emplace_back(stChildInfo(sChildId, child, pair.second));
+		}
 	}
 
 	return true;

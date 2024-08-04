@@ -7,11 +7,7 @@ class ModBusDevice;
 class ModBusMethod;
 class ModBusWindow;
 class ModBusScreen;
-<<<<<<< HEAD
-== == == =
-			 class IModBusExternalLogger;
 class IWidgetBase;
->>>>>>> bd07051 ([UI/API] Updated code for create + init child component in window)
 enum class ecComponentType;
 
 class MOD_API IModBusCreator
