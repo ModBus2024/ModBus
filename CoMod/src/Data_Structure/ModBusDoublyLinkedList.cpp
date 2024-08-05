@@ -57,11 +57,7 @@ template <typename T>
 ModBus_Doubly_LinkedList<T>::~ModBus_Doubly_LinkedList()
 {
 	std::cout << "\n\nCleanning Single Linked List....\n\n";
-	if (m_first)
-	{
-		delete m_first;
-		m_first = NULL;
-	}
+	MOD_FREE_MEMORY(m_first);
 }
 
 /*

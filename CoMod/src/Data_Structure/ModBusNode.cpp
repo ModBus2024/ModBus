@@ -1,5 +1,6 @@
 #pragma once
 #include <Data_Structure/ModBusNode.h>
+#include <Core/pch.h>
 
 template <typename T>
 ModBus_Node<T>::ModBus_Node()
@@ -21,14 +22,6 @@ template <typename T>
 ModBus_Node<T>::~ModBus_Node()
 {
 	std::cout << "Delete node: " << this << " - " << this->m_data << std::endl;
-	if (m_next)
-	{
-		delete m_next;
-		m_next = NULL;
-	}
-	if (m_prev)
-	{
-		delete m_prev;
-		m_prev = NULL;
-	}
+	MOD_FREE_MEMORY(m_next);
+	MOD_FREE_MEMORY(m_prev);
 }
