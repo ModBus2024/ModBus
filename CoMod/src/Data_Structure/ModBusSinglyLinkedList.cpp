@@ -54,7 +54,7 @@ template <typename T>
 ModBus_Singly_LinkedList<T>::~ModBus_Singly_LinkedList()
 {
 	std::cout << "\n\nCleanning Single Linked List....\n\n";
-	MOD_FREE_MEMORY(m_first);
+	MOD_FREE_MEMORY(m_first)
 }
 
 /*
