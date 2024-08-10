@@ -1,5 +1,7 @@
 #include<Common/ModBusLoggerDef.h>
 #include<Factory/ModBusCreator.h>
+#include<spdlog/spdlog.h>
+#include<spdlog/common.h>
 
 /*Get current time*/
 std::string getCurrentTime()
@@ -118,7 +120,15 @@ void printModBusLog(ecModBusLevelType _level, const char* /*file*/, const char* 
     std::string currentTime = getCurrentTime();
     std::stringstream ss;
     ss << std::this_thread::get_id();
-    sprintf(LogHeaderA, "[%s][%s: %u][Thread id: %s]", currentTime.c_str(), _function, _line, ss.str().c_str());
+	if (_level >= ecModBusLevelType::LOG_LEVEL_WARNING)
+	{
+		spdlog::set_pattern("%^[%H:%M:%S] [%n!:%#] [Thread id: %t] %v%$");
+	}
+	else
+	{
+		sprintf(LogHeaderA, "[%s][%s: %u][Thread id: %s]", currentTime.c_str(), _function, _line, ss.str().c_str());
+	}
+    
 
 	HeaderLen = (long)strlen(LogHeaderA);
 
@@ -140,6 +150,13 @@ void printModBusLog(ecModBusLevelType _level, const char* /*file*/, const char* 
 	}
 
 }
+
+std::shared_ptr<spdlog::logger> ModBusLogger::getExternalLogger()
+{
+	return m_pspdExternalLogger;
+}
+
+std::shared_ptr<spdlog::logger> ModBusLogger::m_pspdExternalLogger = NULL;
 
 ModBusLogger& ModBusLogger::getInstance()
 {
@@ -164,11 +181,13 @@ ModBusLogger:: ~ModBusLogger()
 
 void ModBusLogger::initialize()
 {
+	spdlog::set_pattern("%^[%H:%M:%S] [%n!:%#] [Thread id: %t] %v%$");
 	m_pExternalLogger = g_ModBusCreator->createModBusExternalLogger();
 	if (nullptr != m_pExternalLogger)
 	{
 		m_pExternalLogger->initialize();
 	}
+	m_pspdExternalLogger = spdlog::stdout_color_mt("ModBusLogger");
 }
 
 void ModBusLogger::printLog(ecModBusLevelType _level, const wchar_t* _message)
@@ -183,11 +202,14 @@ void ModBusLogger::printLog(ecModBusLevelType _level, const wchar_t* _message)
 	}
 }
 
-void ModBusLogger::printLog(ecModBusLevelType _level, const char* _message)
+void ModBusLogger::printLog(ecModBusLevelType _level, const char* _message,...)
 {
-	if (nullptr != m_pExternalLogger)
+	if (nullptr != m_pspdExternalLogger)
 	{
-		m_pExternalLogger->printLog(_level, _message);
+		va_list args;
+		va_start(args, _message);
+		m_pspdExternalLogger->log(spdlog::source_loc{ __FILE__, __LINE__, SPDLOG_FUNCTION }, static_cast<spdlog::level::level_enum>(_level), _message, args);
+		va_end(args);
 	}
 	else
 	{

@@ -100,7 +100,7 @@ void ModBusWin64Application::onUpdate()
 void ModBusWin64Application::onRendering()
 {
 	// Rendering UI.
-	MODBUSLOG_INFO ("Updating UI...");
+	MODBUSLOG_WARNING("Updating UI...");
 	m_mainWindow->onUpdate();
 }
 

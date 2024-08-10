@@ -18,6 +18,8 @@ find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 add_library(${PROJECT_NAME} STATIC ${FRAMEWORK_SOURCES})
 target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
 target_compile_definitions(${PROJECT_NAME} PUBLIC ${DEFINITION_FLAG})
+target_link_directories(${PROJECT_NAME} PUBLIC ${CMAKE_SOURCE_DIR}/Vendors/bin)
+target_link_libraries(${PROJECT_NAME} PUBLIC spdlogd)
 
 set_target_properties(${PROJECT_NAME} PROPERTIES
     MACOSX_BUNDLE_GUI_IDENTIFIER my.example.com

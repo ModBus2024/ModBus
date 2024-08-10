@@ -1,7 +1,9 @@
 #pragma once
 #include<Core/pch.h>
+#include<spdlog/fmt/ostr.h>
+#include<spdlog/sinks/stdout_color_sinks.h>
 
-enum class ecModBusLevelType {
+enum ecModBusLevelType {
     LOG_LEVEL_TRACE,
     LOG_LEVEL_DEBUG,
     LOG_LEVEL_INFO,
@@ -37,11 +39,12 @@ public:
     static ModBusLogger& getInstance();
     virtual ~ModBusLogger();
     void initialize();
+    static std::shared_ptr<spdlog::logger> getExternalLogger();
     int getLoggerCreatedTime()
     {
         return m_loggerCreatedTime;
     }
-    void printLog(ecModBusLevelType _level, const char* message);
+    void printLog(ecModBusLevelType _level, const char* message,...);
     void printLog(ecModBusLevelType _level, const wchar_t* message);
 
     /* Use for detail debugging*/
@@ -60,6 +63,7 @@ public:
 private:
     ModBusLogger();
     IModBusExternalLogger* m_pExternalLogger;
+    static std::shared_ptr<spdlog::logger> m_pspdExternalLogger;
     int m_loggerCreatedTime;
     bool m_useDetailDebugLogging;
 };

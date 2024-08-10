@@ -13,6 +13,7 @@ include_directories(
     ${CMAKE_SOURCE_DIR}/UI
     ${CMAKE_SOURCE_DIR}/Service/include
     ${CMAKE_SOURCE_DIR}/Service/
+    ${CMAKE_SOURCE_DIR}/Vendors/include
 )
 
 file(GLOB_RECURSE UI_SOURCES 
