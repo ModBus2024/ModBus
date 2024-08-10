@@ -171,7 +171,7 @@ ModBusLogger::ModBusLogger() : m_pExternalLogger(nullptr), m_useDetailDebugLoggi
 	m_loggerCreatedTime = static_cast<uint32_t>(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::time_point_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now()).time_since_epoch()).count());
 }
 
-ModBusLogger:: ~ModBusLogger()
+ModBusLogger::~ModBusLogger()
 {
 	if (nullptr != m_pExternalLogger)
 	{
@@ -179,7 +179,7 @@ ModBusLogger:: ~ModBusLogger()
 	}
 }
 
-void ModBusLogger::initialize()
+bool ModBusLogger::initialize()
 {
 	spdlog::set_pattern("%^[%H:%M:%S] [%n!:%#] [Thread id: %t] %v%$");
 	m_pExternalLogger = g_ModBusCreator->createModBusExternalLogger();
@@ -187,7 +187,14 @@ void ModBusLogger::initialize()
 	{
 		m_pExternalLogger->initialize();
 	}
+
 	m_pspdExternalLogger = spdlog::stdout_color_mt("ModBusLogger");
+	if (!m_pspdExternalLogger)
+	{
+		return false;
+	}
+
+	return true;
 }
 
 void ModBusLogger::printLog(ecModBusLevelType _level, const wchar_t* _message)
@@ -204,16 +211,19 @@ void ModBusLogger::printLog(ecModBusLevelType _level, const wchar_t* _message)
 
 void ModBusLogger::printLog(ecModBusLevelType _level, const char* _message,...)
 {
-	if (nullptr != m_pspdExternalLogger)
+	if (_level >= ecModBusLevelType::LOG_LEVEL_WARNING)
 	{
-		va_list args;
-		va_start(args, _message);
-		m_pspdExternalLogger->log(spdlog::source_loc{ __FILE__, __LINE__, SPDLOG_FUNCTION }, static_cast<spdlog::level::level_enum>(_level), _message, args);
-		va_end(args);
+		if (nullptr != m_pspdExternalLogger)
+		{
+			va_list args;
+			va_start(args, _message);
+			m_pspdExternalLogger->log(spdlog::source_loc{ __FILE__, __LINE__, SPDLOG_FUNCTION }, static_cast<spdlog::level::level_enum>(_level), _message, args);
+			va_end(args);
+		}
 	}
 	else
 	{
-		OutputDebugStringA(_message);
+		qDebug() << _message;
 	}
 }
 

@@ -2,6 +2,7 @@
 #include<Core/pch.h>
 #include<spdlog/fmt/ostr.h>
 #include<spdlog/sinks/stdout_color_sinks.h>
+#include<spdlog/sinks/msvc_sink.h>
 
 enum ecModBusLevelType {
     LOG_LEVEL_TRACE,
@@ -38,7 +39,7 @@ class MOD_API ModBusLogger
 public:
     static ModBusLogger& getInstance();
     virtual ~ModBusLogger();
-    void initialize();
+    bool initialize();
     static std::shared_ptr<spdlog::logger> getExternalLogger();
     int getLoggerCreatedTime()
     {
