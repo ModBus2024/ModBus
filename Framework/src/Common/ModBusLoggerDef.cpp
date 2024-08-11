@@ -101,7 +101,14 @@ void printModBusLog(ecModBusLevelType _level, const char* /*file*/, const char* 
     std::string currentTime = getCurrentTime();
     std::stringstream ss;
     ss << std::this_thread::get_id();
-    sprintf(LogHeaderA, "[%s][%s: %u][Thread id: %s]", currentTime.c_str(), _function, _line, ss.str().c_str());
+	if (_level >= ecModBusLevelType::LOG_LEVEL_WARNING)
+	{
+		spdlog::set_pattern("%^[%H:%M:%S] [%!:%#] [Thread id: %t] %v%$");
+	}
+	else
+	{
+		sprintf(LogHeaderA, "[%s][%s: %u][Thread id: %s]", currentTime.c_str(), _function, _line, ss.str().c_str());
+	}
 
 	va_start(varg, _format);
 	_vsnwprintf(LogMessageW, 2046, _format, varg);
@@ -109,7 +116,7 @@ void printModBusLog(ecModBusLevelType _level, const char* /*file*/, const char* 
 	ModBusLogger::getInstance().printLog(_level, LogMessageW);
 }
 
-void printModBusLog(ecModBusLevelType _level, const char* /*file*/, const char* _function, uint32_t _line, const char* _format, ...)
+void printModBusLog(ecModBusLevelType _level, const char* _file, const char* _function, uint32_t _line, const char* _format, ...)
 {
 	va_list varg;
 	char   LogHeaderA[2048] = { static_cast<char>(0), };
@@ -122,7 +129,7 @@ void printModBusLog(ecModBusLevelType _level, const char* /*file*/, const char* 
     ss << std::this_thread::get_id();
 	if (_level >= ecModBusLevelType::LOG_LEVEL_WARNING)
 	{
-		spdlog::set_pattern("%^[%H:%M:%S] [%n!:%#] [Thread id: %t] %v%$");
+		spdlog::set_pattern("%^[%H:%M:%S] [%!:%#] [Thread id: %t] %v%$");
 	}
 	else
 	{
@@ -145,7 +152,7 @@ void printModBusLog(ecModBusLevelType _level, const char* /*file*/, const char* 
 	bool flag = ParseSingleLine(pMulti, LogHeaderA + HeaderLen, 2046 - HeaderLen);
 	while (true == flag)
 	{
-		ModBusLogger::getInstance().printLog(_level, LogHeaderA);
+		ModBusLogger::getInstance().printLog(_level, _file, _function, _line, LogHeaderA);
 		flag = ParseSingleLine(pMulti, LogHeaderA + HeaderLen, 2046 - HeaderLen);
 	}
 
@@ -181,7 +188,7 @@ ModBusLogger::~ModBusLogger()
 
 bool ModBusLogger::initialize()
 {
-	spdlog::set_pattern("%^[%H:%M:%S] [%n!:%#] [Thread id: %t] %v%$");
+	spdlog::set_pattern("%^[%H:%M:%S] [%!:%#] [Thread id: %t] %v%$");
 	m_pExternalLogger = g_ModBusCreator->createModBusExternalLogger();
 	if (nullptr != m_pExternalLogger)
 	{
@@ -209,7 +216,7 @@ void ModBusLogger::printLog(ecModBusLevelType _level, const wchar_t* _message)
 	}
 }
 
-void ModBusLogger::printLog(ecModBusLevelType _level, const char* _message,...)
+void ModBusLogger::printLog(ecModBusLevelType _level, const char* _file, const char* _function, uint32_t _line, const char* _message, ...)
 {
 	if (_level >= ecModBusLevelType::LOG_LEVEL_WARNING)
 	{
@@ -217,13 +224,13 @@ void ModBusLogger::printLog(ecModBusLevelType _level, const char* _message,...)
 		{
 			va_list args;
 			va_start(args, _message);
-			m_pspdExternalLogger->log(spdlog::source_loc{ __FILE__, __LINE__, SPDLOG_FUNCTION }, static_cast<spdlog::level::level_enum>(_level), _message, args);
 			va_end(args);
+			m_pspdExternalLogger->log(spdlog::source_loc{ _file, static_cast<int>(_line), _function },static_cast<spdlog::level::level_enum>(_level), _message, args);
 		}
 	}
 	else
 	{
-		qDebug() << _message;
+		OutputDebugStringA(_message);
 	}
 }
 

@@ -13,12 +13,12 @@ enum ecModBusLevelType {
     LOG_LEVEL_FATAL,
 };
 
-#define MODBUSLOG_TRACE(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_TRACE,__FILE__,Q_FUNC_INFO,__LINE__,_message,##__VA_ARGS__)
-#define MODBUSLOG_DEBUG(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_DEBUG,__FILE__,Q_FUNC_INFO,__LINE__,_message, ##__VA_ARGS__)
-#define MODBUSLOG_INFO(_message,...)     printModBusLog(ecModBusLevelType::LOG_LEVEL_INFO,__FILE__,Q_FUNC_INFO,__LINE__,_message,##__VA_ARGS__)
-#define MODBUSLOG_WARNING(_message,...)  printModBusLog(ecModBusLevelType::LOG_LEVEL_WARNING, __FILE__,Q_FUNC_INFO,__LINE__,_message,##__VA_ARGS__)
-#define MODBUSLOG_ERROR(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_ERROR,__FILE__,Q_FUNC_INFO,__LINE__,_message,##__VA_ARGS__)
-#define MODBUSLOG_FATAL(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_FATAL, __FILE__, Q_FUNC_INFO,__LINE__,_message,##__VA_ARGS__)
+#define MODBUSLOG_TRACE(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_TRACE,__FILE__,SPDLOG_FUNCTION,__LINE__,_message,##__VA_ARGS__)
+#define MODBUSLOG_DEBUG(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_DEBUG,__FILE__,SPDLOG_FUNCTION,__LINE__,_message, ##__VA_ARGS__)
+#define MODBUSLOG_INFO(_message,...)     printModBusLog(ecModBusLevelType::LOG_LEVEL_INFO,__FILE__,SPDLOG_FUNCTION,__LINE__,_message,##__VA_ARGS__)
+#define MODBUSLOG_WARNING(_message,...)  printModBusLog(ecModBusLevelType::LOG_LEVEL_WARNING, __FILE__,SPDLOG_FUNCTION,__LINE__,_message,##__VA_ARGS__)
+#define MODBUSLOG_ERROR(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_ERROR,__FILE__,SPDLOG_FUNCTION,__LINE__,_message,##__VA_ARGS__)
+#define MODBUSLOG_FATAL(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_FATAL, __FILE__,SPDLOG_FUNCTION,__LINE__,_message,##__VA_ARGS__)
 //#define MODBUSLOG_ENTRY()ModBusFunctionEntryChecker entryChecker(__FILE__, Q_FUNC_INFO); entryChecker.writeLog();
 
 void printModBusLog(ecModBusLevelType _level, const char* /*file*/, const char* _function, uint32_t _line, const wchar_t* _format, ...);
@@ -45,7 +45,7 @@ public:
     {
         return m_loggerCreatedTime;
     }
-    void printLog(ecModBusLevelType _level, const char* message,...);
+    void printLog(ecModBusLevelType _level, const char* _file, const char* _function, uint32_t _line, const char* message, ...);
     void printLog(ecModBusLevelType _level, const wchar_t* message);
 
     /* Use for detail debugging*/

@@ -25,7 +25,7 @@ bool ModBusWin64Application::onInitialize()
 	}
 
 	MODBUSLOG_INFO ("Running main application initialize");
-	MODBUSLOG_WARNING ("Running main application initialize");
+	MODBUSLOG_ERROR("Running main application initialize");
 
 	if (!ModBusEnumDeclare::getInstance()->onInitialize())
 	{
@@ -106,7 +106,8 @@ void ModBusWin64Application::onUpdate()
 void ModBusWin64Application::onRendering()
 {
 	// Rendering UI.
-	MODBUSLOG_WARNING("Updating UI...");
+	MODBUSLOG_INFO("Updating UI...");
+	MODBUSLOG_ERROR("Running main application initialize");
 	m_mainWindow->onUpdate();
 }
 
