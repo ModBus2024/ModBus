@@ -498,7 +498,7 @@ void ModBus_Singly_LinkedList<T>::sortByLink(ModBus_Node<T>** _headNode, bool _r
 }
 
 template <typename T>
-void ModBus_Singly_LinkedList<T>::revertByValue()
+void ModBus_Singly_LinkedList<T>::reverseByValue()
 {
 	ModBus_Node<T>* p = m_first;
 	T* tmpArr = new T[m_size];
@@ -525,7 +525,7 @@ void ModBus_Singly_LinkedList<T>::revertByValue()
 }
 
 template <typename T>
-void ModBus_Singly_LinkedList<T>::revertByLink()
+void ModBus_Singly_LinkedList<T>::reverseByLink()
 {
 	ModBus_Node<T>* p = m_first;
 	ModBus_Node<T>* pTemp1, * pTemp2;

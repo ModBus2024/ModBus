@@ -516,7 +516,7 @@ void ModBus_Doubly_LinkedList<T>::sortByLink(ModBus_Node<T>** _headNode, bool _r
 }
 
 template <typename T>
-void ModBus_Doubly_LinkedList<T>::revertByValue()
+void ModBus_Doubly_LinkedList<T>::reverseByValue()
 {
 	ModBus_Node<T>* p = m_first;
 	T* tmpArr = new T[m_size];
@@ -543,7 +543,7 @@ void ModBus_Doubly_LinkedList<T>::revertByValue()
 }
 
 template <typename T>
-void ModBus_Doubly_LinkedList<T>::revertByLink()
+void ModBus_Doubly_LinkedList<T>::reverseByLink()
 {
 	ModBus_Node<T>* p = m_first;
 	ModBus_Node<T>* pTemp1, * pTemp2;
