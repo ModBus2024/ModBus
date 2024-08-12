@@ -18,8 +18,8 @@ public:
 	void sortByValue(int l, int r, bool _reverse = false) override;					// Sort linked list only by node's value (Merge sort)
 	void sortByLink(ModBus_Node<T>** _headNode, bool _reverse = false) override;			// Sort linked list by actual node (Merge sort)
 	void setDataAt(const int& _index, const T& _data) override;						// Set data of node at specific index
-	void revertByValue() override;													// Revert linked list by each node's value
-	void revertByLink() override;													// Revert linked list by each node's link
+	void reverseByValue() override;													// Reverse linked list by each node's value
+	void reverseByLink() override;													// Reverse linked list by each node's link
 	bool getNodeAt(const int& _index, ModBus_Node<T>*& _node) override;						// Get node at specific index
 	bool isEmpty() override;															// Check if linked list is empty
 	bool isSorted(bool _reverse = false) override;									// Check if linked list is sorted
