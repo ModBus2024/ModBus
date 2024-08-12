@@ -23,6 +23,7 @@ protected:
 
 protected:
 	CSS_MAP m_cssMap;
+	stComponentFormat m_format;
 	std::string m_mainStyle;
 	QFile* m_pCSSFile;
 	QTextStream* m_pTextStream;

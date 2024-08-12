@@ -18,7 +18,7 @@ extern IModBusCreator* g_ModBusCreator;
 
 ModBusWindowBase::ModBusWindowBase(QWidget* parent, const std::string& _id) :
 	QMainWindow(parent),
-	IWidgetBase(_id),
+	WidgetBase(_id),
 	ui(new Ui::MainWindow)
 {
 	ui->setupUi(this);
@@ -31,7 +31,7 @@ ModBusWindowBase::ModBusWindowBase(QWidget* parent, const std::string& _id) :
 	this->setAttribute(Qt::WA_TranslucentBackground);
 }
 
-bool ModBusWindowBase::getChilds(CSS_MAP& _cssMap)
+bool ModBusWindowBase::makeChildList(CSS_MAP& _cssMap)
 {
 	COMOD_ALGORITHM_COMMON_SPLITSTRING splitStringFunc = ModBusSharedData::getInstance()->getSplitStringPtr();
 	/* Parse css's rule for each element found in css format file */
@@ -70,7 +70,7 @@ bool ModBusWindowBase::getChilds(CSS_MAP& _cssMap)
 			/* Create specified component base on known type */
 			std::vector<std::string> tokens = splitStringFunc(sTypeRule, ':');
 			ecComponentType componentType = ModBusEnumDeclare::getInstance()->convertToComponentType(tokens[1]);
-			IWidgetBase* child = g_ModBusCreator->createComponent(componentType, sChildId, this);
+			WidgetBase* child = g_ModBusCreator->createComponent(componentType, sChildId, this);
 
 			if (!child)
 			{

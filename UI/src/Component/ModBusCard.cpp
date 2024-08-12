@@ -3,7 +3,7 @@
 
 ModBusCard::ModBusCard(QWidget* parent, Qt::WindowFlags f, const std::string& _id) :
 	QFrame(parent, f),
-	IWidgetBase(_id)
+	WidgetBase(_id)
 {
 
 }

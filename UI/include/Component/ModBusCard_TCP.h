@@ -13,7 +13,7 @@ public:
     virtual void onUpdate() override;
 
 public:
-    bool getChilds(CSS_MAP&) override;
+    bool makeChildList(CSS_MAP&) override;
     bool initChilds() override;
     bool setStyle() override;
     std::string getStyle() override;

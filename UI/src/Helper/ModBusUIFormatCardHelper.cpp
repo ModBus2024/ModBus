@@ -24,14 +24,14 @@ bool ModBusUIFormatCardHelper::onInitialize(const std::string& _path)
 		return false;
 	}
 
-	// Init struct stCardFormat m_cardFormat from m_mainStyle
+	// Init struct stCardFormat m_format from m_mainStyle
 	if (!convertStyleToCardFormat(m_mainStyle))
 	{
 		MODBUSLOG_ERROR("Failed to convert CSS_Style to Card format");
 		return false;
 	}
 
-	// Convert value of atrribute in m_cardFormat to match with Qt-Language
+	// Convert value of atrribute in m_format to match with Qt-Language
 	convertCSSToQtFormat();
 
 	return true;
@@ -60,7 +60,7 @@ void ModBusUIFormatCardHelper::onUpdate()
 
 stComponentFormat ModBusUIFormatCardHelper::getMainFormat() const
 {
-	return m_cardFormat;
+	return m_format;
 }
 
 void ModBusUIFormatCardHelper::getMainComponentList()
@@ -85,76 +85,83 @@ void ModBusUIFormatCardHelper::setCardFormat(std::vector<std::string> _property)
 {
 	if ("align-items" == _property.at(0))
 	{
-		m_cardFormat.mAlign_items = _property.at(1);
+		m_format.mAlign_items = _property.at(1);
 	}
 	else if ("background" == _property.at(0))
 	{
-		m_cardFormat.mBackground = _property.at(1);
+		m_format.mBackground = _property.at(1);
 	}
 	else if ("background-color" == _property.at(0))
 	{
-		m_cardFormat.mBackgroundColor = _property.at(1);
+		m_format.mBackgroundColor = _property.at(1);
 	}
 	else if ("border-radius" == _property.at(0))
 	{
-		m_cardFormat.mBorderRadius = _property.at(1);
+		m_format.mBorderRadius = _property.at(1);
 	}
 	else if ("border-color" == _property.at(0))
 	{
-		m_cardFormat.mBorderColor = _property.at(1);
+		m_format.mBorderColor = _property.at(1);
 	}
 	else if ("border" == _property.at(0))
 	{
-		m_cardFormat.mBorderColorGradient = _property.at(1);
+		m_format.mBorderColorGradient = _property.at(1);
 	}
 	else if ("flex-direction" == _property.at(0))
 	{
 		if ("column" == _property.at(1))
 		{
-			m_cardFormat.mLayoutDirection = Vertical;
+			m_format.mLayoutDirection = Vertical;
 		}
 		else if ("row" == _property.at(1))
 		{
-			m_cardFormat.mLayoutDirection = Horizontal;
+			m_format.mLayoutDirection = Horizontal;
 		}
 		else
 		{
-			m_cardFormat.mLayoutDirection = Horizontal;
+			m_format.mLayoutDirection = Horizontal;
 			MODBUSLOG_WARNING("Unknown layout direction!");
 		}
 	}
 	else if ("gap" == _property.at(0))
 	{
-		m_cardFormat.mLayoutInsidePadding = std::stoi(_property.at(1).substr(0, _property.at(1).find_first_not_of("0123456789")));
+		m_format.mGap = std::stod(_property.at(1).substr(0, _property.at(1).find_first_not_of("0123456789")));
 	}
 	else if ("padding" == _property.at(0))
 	{
-		std::vector<std::string> outSidePaddingToken = splitStringFunc(_property.at(1), ' ');
-
-		double verticalPadding = std::stod(outSidePaddingToken.at(0).substr(0, outSidePaddingToken.at(0).find_first_not_of("0123456789.")));
-		double horizontalPadding = std::stod(outSidePaddingToken.at(1).substr(0, outSidePaddingToken.at(1).find_first_not_of("0123456789.")));
-
-		// Set value padding into OutSidePadding array
-		m_cardFormat.mLayoutOutsidePadding[Top] = verticalPadding;
-		m_cardFormat.mLayoutOutsidePadding[Bottom] = verticalPadding;
-		m_cardFormat.mLayoutOutsidePadding[Left] = horizontalPadding;
-		m_cardFormat.mLayoutOutsidePadding[Right] = horizontalPadding;
+		std::vector<std::string> paddingArr = splitStringFunc(_property.at(1), ',');
+		double* pivot = m_format.mContentMargin;
+		for (auto padding : paddingArr)
+		{
+			*pivot = stringToNumberFunc(padding);
+			pivot++;
+		}
+	}
+	else if ("margin" == _property.at(0))
+	{
+		std::vector<std::string> paddingArr = splitStringFunc(_property.at(1), ',');
+		double* pivot = m_format.mMargin;
+		for (auto padding : paddingArr)
+		{
+			*pivot = stringToNumberFunc(padding);
+			pivot++;
+		}
 	}
 }
 
 void ModBusUIFormatCardHelper::convertCSSToQtFormat()
 {
 	// Convert background property
-	if (m_cardFormat.mBackground.find("linear-gradient") != std::string::npos)
+	if (m_format.mBackground.find("linear-gradient") != std::string::npos)
 	{
-		std::vector<std::string> propertiesTok = splitStringFunc(m_cardFormat.mBackground, '\n');
+		std::vector<std::string> propertiesTok = splitStringFunc(m_format.mBackground, '\n');
 
 		// Set new properties string
 		std::string sGradientProperties = "";
 		std::string sGradientAngle = "";
 		std::string sGradientColor = "";
 
-		sGradientColor.append(convertGradientColorToQStyle(m_cardFormat.mBackgroundColor));
+		sGradientColor.append(convertGradientColorToQStyle(m_format.mBackgroundColor));
 		sGradientColor.append(",\n");
 
 		for (std::string& prop : propertiesTok)
@@ -179,7 +186,7 @@ void ModBusUIFormatCardHelper::convertCSSToQtFormat()
 
 		sGradientProperties = sGradientAngle + sGradientColor;
 
-		m_cardFormat.mBackground = "qlineargradient(" + sGradientProperties + ")";
+		m_format.mBackground = "qlineargradient(" + sGradientProperties + ")";
 	}
 }
 
@@ -216,9 +223,9 @@ std::string ModBusUIFormatCardHelper::convertGradientColorToQStyle(const std::st
 
 std::string ModBusUIFormatCardHelper::createQtStyleSheet()
 {
-	std::string backgroundStr = "background: " + m_cardFormat.mBackground;
-	std::string borderRadiusStr = "border-radius: " + m_cardFormat.mBorderRadius;
-	std::string borderColorStr = "border: " + m_cardFormat.mBorderColorGradient + " " + m_cardFormat.mBorderColor;
+	std::string backgroundStr = "background: " + m_format.mBackground;
+	std::string borderRadiusStr = "border-radius: " + m_format.mBorderRadius;
+	std::string borderColorStr = "border: " + m_format.mBorderColorGradient + " " + m_format.mBorderColor;
 
 	return backgroundStr + ";\n " + borderRadiusStr + ";\n" + borderColorStr + ";";
 }

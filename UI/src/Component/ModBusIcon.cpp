@@ -51,10 +51,20 @@ bool ModBusIcon::onInitialize(const std::string& _cssRule)
 		{
 			m_format.mBGUrl = ModBusResource::getInstance()->getImagePath(tokens[1]);
 		}
-		else if (tokens[0].compare("position") == 0)
+		else if (tokens[0].compare("padding") == 0)
 		{
 			std::vector<std::string> paddingArr = splitStrFunc(tokens[1], ',');
-			double* pivot = m_format.mLayoutOutsidePadding;
+			double* pivot = m_format.mContentMargin;
+			for (auto padding : paddingArr)
+			{
+				*pivot = strToNumFunc(padding);
+				pivot++;
+			}
+		}
+		else if (tokens[0].compare("margin") == 0)
+		{
+			std::vector<std::string> paddingArr = splitStrFunc(tokens[1], ',');
+			double* pivot = m_format.mMargin;
 			for (auto padding : paddingArr)
 			{
 				*pivot = strToNumFunc(padding);

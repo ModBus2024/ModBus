@@ -17,6 +17,7 @@
 #define CSS_REGEX_RULE R"(([^{}]+)\{([^{}]+)\})" 
 #define CSS_MAP std::unordered_map<std::string, std::string>
 
+class WidgetBase;
 enum eLayoutDirection
 {
 	None = 0,
@@ -28,25 +29,17 @@ enum eLayoutDirection
 enum eOutSidePaddingIndex
 {
 	Top = 0,
-	Bottom,
 	Left,
+	Bottom,
 	Right
 };
 
-struct stLayout
-{
-	std::string mName{ "" };
-	eLayoutDirection mDirection{ Horizontal };
-	std::list<QWidget*> mChildComponent;
-};
-
-class IWidgetBase;
 struct stChildInfo
 {
 	std::string mId;
-	IWidgetBase* mChild;
+	WidgetBase* mChild;
 	std::string mStyle;
-	stChildInfo(const std::string& _id, IWidgetBase* _child, const std::string& _style) :
+	stChildInfo(const std::string& _id, WidgetBase* _child, const std::string& _style) :
 		mId(_id),
 		mChild(_child),
 		mStyle(_style)
@@ -58,8 +51,9 @@ struct stChildInfo
 struct stComponentFormat
 {
 	eLayoutDirection mLayoutDirection;
-	int mLayoutInsidePadding;
-	double* mLayoutOutsidePadding;
+	double mGap;						// Space between widget inside a layout
+	double* mContentMargin;				// Space between warpper of all widget/layout (contents) with parent layout/widget (Inner Margin)
+	double* mMargin;					// Space between each widget/layout  (Outner Margin)
 	int mWidth;
 	int mHeight;
 	std::string mAlign_items;
@@ -86,17 +80,19 @@ struct stComponentFormat
 		mStroke(""),
 		mStrokeWidth(""),
 		mLayoutDirection(Horizontal),
-		mLayoutInsidePadding(0),
+		mGap(0),
 		mBGUrl(""),
 		mWidth(0),
 		mHeight(0)
 	{
-		mLayoutOutsidePadding = (double*)calloc(4, sizeof(double));
+		mContentMargin = (double*)calloc(4, sizeof(double));
+		mMargin = (double*)calloc(4, sizeof(double));
 	}
 
 	~stComponentFormat()
 	{
-		free(mLayoutOutsidePadding);
+		free(mContentMargin);
+		free(mMargin);
 	}
 };
 
@@ -159,6 +155,12 @@ enum class ecServiceType
 	None = -1,
 	System,
 	MAX
+};
+
+enum error_t
+{
+	E_ERROR = -1,
+	E_OK	= 0
 };
 /*---------------------------------------------------------*/
 

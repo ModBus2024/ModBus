@@ -24,14 +24,14 @@ bool ModBusUIFormatButtonHelper::onInitialize(const std::string& _path)
 		return false;
 	}
 
-	// Init struct stComponentFormat m_buttonFormat from m_mainStyle
+	// Init struct stComponentFormat m_format from m_mainStyle
 	if (!convertStyleToButtonFormat(m_mainStyle))
 	{
 		MODBUSLOG_ERROR("Failed to convert CSS_Style to button format");
 		return false;
 	}
 
-	// Convert value of atrribute in m_buttonFormat to match with Qt-Language
+	// Convert value of atrribute in m_format to match with Qt-Language
 	convertCSSToQtFormat();
 
 	return true;
@@ -60,7 +60,7 @@ void ModBusUIFormatButtonHelper::onUpdate()
 
 stComponentFormat ModBusUIFormatButtonHelper::getMainFormat() const
 {
-	return m_buttonFormat;
+	return m_format;
 }
 
 void ModBusUIFormatButtonHelper::getMainComponentList()
@@ -85,89 +85,100 @@ void ModBusUIFormatButtonHelper::setButtonFormat(std::vector<std::string> _prope
 {
 	if ("align-items" == _property.at(0))
 	{
-		m_buttonFormat.mAlign_items = _property.at(1);
+		m_format.mAlign_items = _property.at(1);
 	}
 	else if ("background" == _property.at(0))
 	{
-		m_buttonFormat.mBackground = _property.at(1);
+		m_format.mBackground = _property.at(1);
 	}
 	else if ("background-color" == _property.at(0))
 	{
-		m_buttonFormat.mBackgroundColor = _property.at(1);
+		m_format.mBackgroundColor = _property.at(1);
 	}
 	else if ("border-radius" == _property.at(0))
 	{
-		m_buttonFormat.mBorderRadius = _property.at(1);
+		m_format.mBorderRadius = _property.at(1);
 	}
 	else if ("border-color" == _property.at(0))
 	{
-		m_buttonFormat.mBorderColor = _property.at(1);
+		m_format.mBorderColor = _property.at(1);
 	}
 	else if ("border" == _property.at(0))
 	{
-		m_buttonFormat.mBorderColorGradient = _property.at(1);
+		m_format.mBorderColorGradient = _property.at(1);
 	}
 	else if ("flex-direction" == _property.at(0))
 	{
 		if ("column" == _property.at(1))
 		{
-			m_buttonFormat.mLayoutDirection = Vertical;
+			m_format.mLayoutDirection = Vertical;
 		}
 		else if ("row" == _property.at(1))
 		{
-			m_buttonFormat.mLayoutDirection = Horizontal;
+			m_format.mLayoutDirection = Horizontal;
 		}
 		else
 		{
-			m_buttonFormat.mLayoutDirection = Horizontal;
+			m_format.mLayoutDirection = Horizontal;
 			MODBUSLOG_WARNING("Unknown layout direction!");
 		}
 	}
 	else if ("gap" == _property.at(0))
 	{
-		m_buttonFormat.mLayoutInsidePadding = std::stoi(_property.at(1).substr(0, _property.at(1).find_first_not_of("0123456789")));
+		m_format.mGap = std::stod(_property.at(1).substr(0, _property.at(1).find_first_not_of("0123456789")));
 	}
 	else if ("padding" == _property.at(0))
 	{
-		std::vector<std::string> outSidePaddingToken = splitStringFunc(_property.at(1), ' ');
-
-		double verticalPadding = std::stod(outSidePaddingToken.at(0).substr(0, outSidePaddingToken.at(0).find_first_not_of("0123456789.")));
-		double horizontalPadding = std::stod(outSidePaddingToken.at(1).substr(0, outSidePaddingToken.at(1).find_first_not_of("0123456789.")));
-
-		// Set value padding into OutSidePadding array
-		m_buttonFormat.mLayoutOutsidePadding[Top] = verticalPadding;
-		m_buttonFormat.mLayoutOutsidePadding[Bottom] = verticalPadding;
-		m_buttonFormat.mLayoutOutsidePadding[Left] = horizontalPadding;
-		m_buttonFormat.mLayoutOutsidePadding[Right] = horizontalPadding;
+		std::vector<std::string> paddingArr = splitStringFunc(_property.at(1), ',');
+		double* pivot = m_format.mContentMargin;
+		for (auto padding : paddingArr)
+		{
+			*pivot = stringToNumberFunc(padding);
+			pivot++;
+		}
+	}
+	else if ("margin" == _property.at(0))
+	{
+		std::vector<std::string> paddingArr = splitStringFunc(_property.at(1), ',');
+		double* pivot = m_format.mMargin;
+		for (auto padding : paddingArr)
+		{
+			*pivot = stringToNumberFunc(padding);
+			pivot++;
+		}
 	}
 	else if ("url" == _property.at(0))
 	{
-		m_buttonFormat.mBGUrl = _property.at(1);
+		m_format.mBGUrl = _property.at(1);
 	}
 	else if ("stroke" == _property.at(0))
 	{
-		m_buttonFormat.mStroke = _property.at(1);
+		m_format.mStroke = _property.at(1);
 	}
 	else if ("stroke-width" == _property.at(0))
 	{
-		m_buttonFormat.mStrokeWidth = _property.at(1);
+		m_format.mStrokeWidth = _property.at(1);
 	}
 	else if ("width" == _property.at(0))
 	{
-		m_buttonFormat.mWidth = stringToNumberFunc(_property.at(1));
+		m_format.mWidth = stringToNumberFunc(_property.at(1));
 	}
 	else if ("height" == _property.at(0))
 	{
-		m_buttonFormat.mHeight = stringToNumberFunc(_property.at(1));
+		m_format.mHeight = stringToNumberFunc(_property.at(1));
+	}
+	else
+	{
+		MODBUSLOG_WARNING("Type: %s -- does not supported yet!", _property.at(1).c_str());
 	}
 }
 
 void ModBusUIFormatButtonHelper::convertCSSToQtFormat()
 {
 	// Convert background property
-	if (m_buttonFormat.mBackground.find("linear-gradient") != std::string::npos)
+	if (m_format.mBackground.find("linear-gradient") != std::string::npos)
 	{
-		std::vector<std::string> propertiesTok = splitStringFunc(m_buttonFormat.mBackground, '\n');
+		std::vector<std::string> propertiesTok = splitStringFunc(m_format.mBackground, '\n');
 
 		// Set new properties string
 		std::string sGradientProperties = "";
@@ -175,9 +186,9 @@ void ModBusUIFormatButtonHelper::convertCSSToQtFormat()
 		std::string sGradientColor = "";
 		std::string sBackgroundColor = "";
 
-		if (m_buttonFormat.mBackgroundColor.find("rgba") != std::string::npos)
+		if (m_format.mBackgroundColor.find("rgba") != std::string::npos)
 		{
-			sBackgroundColor = convertGradientColorToQStyle(m_buttonFormat.mBackgroundColor);
+			sBackgroundColor = convertGradientColorToQStyle(m_format.mBackgroundColor);
 			sGradientColor.append(sBackgroundColor);
 			sGradientColor.append(",\n");
 		}
@@ -204,11 +215,11 @@ void ModBusUIFormatButtonHelper::convertCSSToQtFormat()
 
 		sGradientProperties = sGradientAngle + sGradientColor;
 
-		m_buttonFormat.mBackground = "qlineargradient(" + sGradientProperties + ")";
+		m_format.mBackground = "qlineargradient(" + sGradientProperties + ")";
 		if (sBackgroundColor.compare("") == 0)
 		{
-			m_buttonFormat.mBackground.append(";\n");
-			m_buttonFormat.mBackground.append("background-color: " + m_buttonFormat.mBackgroundColor);
+			m_format.mBackground.append(";\n");
+			m_format.mBackground.append("background-color: " + m_format.mBackgroundColor);
 		}
 	}
 }
@@ -246,10 +257,10 @@ std::string ModBusUIFormatButtonHelper::convertGradientColorToQStyle(const std::
 
 std::string ModBusUIFormatButtonHelper::createQtStyleSheet()
 {
-	std::string backgroundStr = "background: " + m_buttonFormat.mBackground;
-	std::string borderRadiusStr = "border-radius: " + m_buttonFormat.mBorderRadius;
-	std::string borderColorStr = "border: " + m_buttonFormat.mBorderColorGradient + " " + m_buttonFormat.mBorderColor;
-	std::string strokeStr = "stroke: " + m_buttonFormat.mStroke + ";\n" + "stroke-width: " + m_buttonFormat.mStrokeWidth;
+	std::string backgroundStr = "background: " + m_format.mBackground;
+	std::string borderRadiusStr = "border-radius: " + m_format.mBorderRadius;
+	std::string borderColorStr = "border: " + m_format.mBorderColorGradient + " " + m_format.mBorderColor;
+	std::string strokeStr = "stroke: " + m_format.mStroke + ";\n" + "stroke-width: " + m_format.mStrokeWidth;
 
 	return backgroundStr + ";\n " + borderRadiusStr + ";\n" + borderColorStr + ";\n" + strokeStr + ";";
 }

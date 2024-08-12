@@ -1,7 +1,7 @@
 #pragma once
 #include<Core/pch.h>
 #include<Common/SharedData.h>
-#include<Component/Interface/IWidgetBase.h>
+#include<Component/Interface/WidgetBase.h>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -9,8 +9,8 @@ QT_END_NAMESPACE
 
 class ModBusUIFormatHelper;
 class ModBusUILayoutHelper;
-class IWidgetBase;
-class ModBusWindowBase : public QMainWindow, public IWidgetBase
+class WidgetBase;
+class ModBusWindowBase : public QMainWindow, public WidgetBase
 {
     Q_OBJECT
 
@@ -24,7 +24,7 @@ public:
 	virtual void onShow() = 0;
 
 public:
-	virtual bool getChilds(CSS_MAP&) override;
+	virtual bool makeChildList(CSS_MAP&) override;
 	virtual bool initChilds() = 0;
     virtual bool setStyle() = 0;
     virtual std::string getStyle() = 0;

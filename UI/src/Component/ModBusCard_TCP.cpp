@@ -78,7 +78,7 @@ bool ModBusCard_TCP::addLayout()
 
 	m_pLayoutHelper->createLayout(direction);
 
-	if (!m_pLayoutHelper->applyLayout(direction, format.mLayoutInsidePadding, format.mLayoutOutsidePadding))
+	if (!m_pLayoutHelper->applyLayout(direction, format.mGap, format.mContentMargin))
 	{
 		MODBUSLOG_WARNING("Failed to apply layout!");
 		return false;
@@ -90,7 +90,7 @@ std::string ModBusCard_TCP::getStyle()
 	return m_pFormatHelper->getStyleSheet();
 }
 
-bool ModBusCard_TCP::getChilds(CSS_MAP& _cssMap)
+bool ModBusCard_TCP::makeChildList(CSS_MAP& _cssMap)
 {
 	return true;
 }

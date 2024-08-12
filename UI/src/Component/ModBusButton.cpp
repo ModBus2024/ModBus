@@ -3,7 +3,7 @@
 
 ModBusButton::ModBusButton(QWidget* parent, const std::string& _id) :
 	QPushButton(parent),
-	IWidgetBase(_id)
+	WidgetBase(_id)
 {
 
 }

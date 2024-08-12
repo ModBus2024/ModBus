@@ -89,7 +89,7 @@ bool ModBusButton_Style::addLayout()
 
 	m_pLayoutHelper->createLayout(direction);
 
-	if (!m_pLayoutHelper->applyLayout(direction, format.mLayoutInsidePadding, format.mLayoutOutsidePadding))
+	if (!m_pLayoutHelper->applyLayout(direction, format.mGap, format.mContentMargin))
 	{
 		MODBUSLOG_WARNING("Failed to apply layout!");
 		return false;
@@ -101,7 +101,7 @@ std::string ModBusButton_Style::getStyle()
 	return m_pFormatHelper->getStyleSheet();
 }
 
-bool ModBusButton_Style::getChilds(CSS_MAP& _cssMap)
+bool ModBusButton_Style::makeChildList(CSS_MAP& _cssMap)
 {
 	return true;
 }

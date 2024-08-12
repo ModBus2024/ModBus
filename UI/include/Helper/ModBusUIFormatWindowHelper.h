@@ -26,7 +26,4 @@ private:
 
 	// Methods to create new Qt-Style format through stComponentFormat m_windowFormat
 	std::string createQtStyleSheet();
-
-private:
-	stComponentFormat m_windowFormat;
 };

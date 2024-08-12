@@ -1,7 +1,7 @@
 #pragma once
-#include<Component/Interface/IWidgetBase.h>
+#include<Component/Interface/WidgetBase.h>
 
-class MOD_API ModBusButton : public QPushButton, public IWidgetBase
+class MOD_API ModBusButton : public QPushButton, public WidgetBase
 {
     Q_OBJECT
 
@@ -14,7 +14,7 @@ public:
     virtual void onUpdate() = 0;
 
 public:
-    virtual bool getChilds(CSS_MAP&) = 0;
+    virtual bool makeChildList(CSS_MAP&) = 0;
     virtual bool initChilds() = 0;
     virtual bool setStyle() = 0;
     virtual std::string getStyle() = 0;

@@ -8,7 +8,8 @@ ModBusUIFormatHelper::ModBusUIFormatHelper(QWidget* _target) :
 	ModBusUIHelper(_target),
 	m_pCSSFile(nullptr),
 	m_pTextStream(nullptr),
-	m_mainStyle("")
+	m_mainStyle(""),
+	m_format(stComponentFormat())
 {
 
 }

@@ -30,7 +30,4 @@ private:
 
 	// Methods to create new Qt-Style format through stCardFormat m_cardFormat
 	std::string createQtStyleSheet();
-
-private:
-	stComponentFormat m_buttonFormat;
 };

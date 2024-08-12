@@ -13,7 +13,7 @@
   display: inline-flex;
   flex-direction: column;
   gap: 48px;
-  padding: 48px 100px;
+  padding: 48, 100, 48, 100;
   position: relative;
 }
 
@@ -52,7 +52,7 @@
   flex: 0 0 auto;
   gap: 12px;
   justify-content: center;
-  padding: 10px 20px;
+  padding: 10, 20, 10, 20;
   position: relative;
   width: 100%;
 }
@@ -69,7 +69,7 @@
   flex: 0 0 auto;
   gap: 12px;
   justify-content: center;
-  padding: 10px 20px;
+  padding: 10, 20, 10, 20;
   position: relative;
   width: 100%;
 }

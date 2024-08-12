@@ -76,7 +76,7 @@ bool ModBusMainWindow::onInitialize()
 	}
 
 	/* Collect all component that is child of main window */
-	if (!ModBusWindowBase::getChilds(cssMap))
+	if (!ModBusWindowBase::makeChildList(cssMap))
 	{
 		MODBUSLOG_ERROR("Failed to get child list!");
 		return false;

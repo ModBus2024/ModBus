@@ -19,7 +19,7 @@
 .main-window-text-image-main-title {
 	type: TextImage;
   height: 25px;	
-  position: 68, 415, 672, 414;
+  margin: 68, 415, 672, 414;
   width: 248px;
   url: \Image\TextImage\Main_Window_Main_Title.png;
 }
@@ -27,9 +27,10 @@
 .layout-button-next-prev {
   align-items: flex-start;
   display: inline-flex;
+  flex-direction: row;
   gap: 28px;
   left: 466px;
-  position: absolute;
+  margin: 592, 466, 116, 466;
   top: 592px;
 }
 
@@ -44,16 +45,16 @@
 .main-window-logo-modbus-icon {
 	type: Icon;
 	height: 32;
-	width: 32
-	position: 28, 40, 704, 1008;
+	width: 32;
+	margin: 28, 40, 704, 1008;
 	url: \Image\Icon\Main_Window_Logo_ModBus_Icon.png;
 }
 
 .main-window-logo-modbus-label {
 	type: TextImage;
 	height: 40;
-	width: 114	
-	position: 28, 80, 700, 886;
+	width: 114;
+	margin: 28, 80, 700, 886;
 	url: \Image\TextImage\Main_Window_Logo_ModBus_Label.png;
 }
 

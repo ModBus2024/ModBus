@@ -7,7 +7,7 @@ class ModBusDevice;
 class ModBusMethod;
 class ModBusWindow;
 class ModBusScreen;
-class IWidgetBase;
+class WidgetBase;
 enum class ecComponentType;
 
 class MOD_API IModBusCreator
@@ -31,8 +31,8 @@ public:
 	// virtual ModBusDevice* createModBusDevice() = 0;
 	// virtual void destroyModBusDevice() = 0;
 
-	virtual IWidgetBase *createComponent(const ecComponentType &, const std::string &, QWidget *) = 0;
-	virtual void destroyComponent(IWidgetBase *) = 0;
+	virtual WidgetBase *createComponent(const ecComponentType &, const std::string &, QWidget *) = 0;
+	virtual void destroyComponent(WidgetBase *) = 0;
 
 protected:
 	ModBusApplication *m_ModBusApp;
