@@ -2,7 +2,6 @@
 #include<Core/pch.h>
 #include<spdlog/fmt/ostr.h>
 #include<spdlog/sinks/stdout_color_sinks.h>
-#include<spdlog/sinks/msvc_sink.h>
 
 enum ecModBusLevelType {
     LOG_LEVEL_TRACE,
@@ -45,8 +44,8 @@ public:
     {
         return m_loggerCreatedTime;
     }
-    void printLog(ecModBusLevelType _level, const char* _file, const char* _function, uint32_t _line, const char* message, ...);
-    void printLog(ecModBusLevelType _level, const wchar_t* message);
+    void printLog(ecModBusLevelType _level, const char* _file, const char* _function, uint32_t _line, const char* _message, ...);
+    void printLog(ecModBusLevelType _level, const char* _file, const char* _function, uint32_t _line, const wchar_t* _message,...);
 
     /* Use for detail debugging*/
     /*bool useDetailDebugLogging()
@@ -63,7 +62,6 @@ public:
     }*/
 private:
     ModBusLogger();
-    IModBusExternalLogger* m_pExternalLogger;
     static std::shared_ptr<spdlog::logger> m_pspdExternalLogger;
     int m_loggerCreatedTime;
     bool m_useDetailDebugLogging;
