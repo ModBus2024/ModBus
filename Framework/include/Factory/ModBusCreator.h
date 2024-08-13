@@ -7,7 +7,6 @@ class ModBusDevice;
 class ModBusMethod;
 class ModBusWindow;
 class ModBusScreen;
-class IModBusExternalLogger;
 
 class MOD_API IModBusCreator
 {

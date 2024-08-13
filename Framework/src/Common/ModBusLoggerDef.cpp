@@ -211,7 +211,7 @@ void ModBusLogger::printLog(ecModBusLevelType _level, const char* _file, const c
 	}
 	else
 	{
-		OutputDebugString(_message);
+		qDebug() << _message;
 	}
 }
 
@@ -229,7 +229,7 @@ void ModBusLogger::printLog(ecModBusLevelType _level, const char* _file, const c
 	}
 	else
 	{
-		OutputDebugStringA(_message);
+		qDebug() << _message;
 	}
 }
 
