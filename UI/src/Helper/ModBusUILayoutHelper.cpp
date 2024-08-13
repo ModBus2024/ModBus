@@ -156,7 +156,7 @@ bool ModBusUILayoutHelper::parseCSSRuleToLayout(CSS_MAP _cssMap)
 				std::string key = pair.first.substr(1);
 				auto iter = std::find_if(m_layouts.begin(), m_layouts.end(), [&key](ModBusLayout* _layout)
 				{
-					_layout->mId.compare(key) == 0;
+					return _layout->mId.compare(key) == 0;
 				});
 				
 				// If layout's Id is not exist in layout list
@@ -172,7 +172,7 @@ bool ModBusUILayoutHelper::parseCSSRuleToLayout(CSS_MAP _cssMap)
 			}
 			else
 			{
-
+				return true;
 			}
 		}
 	}
