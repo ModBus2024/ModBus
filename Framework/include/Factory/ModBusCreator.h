@@ -7,7 +7,6 @@ class ModBusDevice;
 class ModBusMethod;
 class ModBusWindow;
 class ModBusScreen;
-class IModBusExternalLogger;
 
 class MOD_API IModBusCreator
 {
@@ -30,8 +29,6 @@ public:
 	//virtual ModBusDevice* createModBusDevice() = 0;
 	//virtual void destroyModBusDevice() = 0;
 
-	virtual IModBusExternalLogger* createModBusExternalLogger() = 0;
-	virtual void destroyModBusExternalLogger(IModBusExternalLogger* _externalLogger) = 0;
 
 protected:
 	ModBusApplication* m_ModBusApp;

@@ -19,6 +19,11 @@ ModBusWin64Application::ModBusWin64Application(int _argc, char** _argv) :
 bool ModBusWin64Application::onInitialize()
 {
 	// Init everythings here ...
+	if (!ModBusLogger::getInstance().initialize())
+	{
+		return false;
+	}
+
 	MODBUSLOG_INFO ("Running main application initialize");
 
 	if (!ModBusEnumDeclare::getInstance()->onInitialize())
@@ -100,7 +105,7 @@ void ModBusWin64Application::onUpdate()
 void ModBusWin64Application::onRendering()
 {
 	// Rendering UI.
-	MODBUSLOG_INFO ("Updating UI...");
+	MODBUSLOG_INFO("Updating UI...");
 	m_mainWindow->onUpdate();
 }
 

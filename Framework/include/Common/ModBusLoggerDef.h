@@ -1,7 +1,9 @@
 #pragma once
 #include<Core/pch.h>
+#include<spdlog/fmt/ostr.h>
+#include<spdlog/sinks/stdout_color_sinks.h>
 
-enum class ecModBusLevelType {
+enum ecModBusLevelType {
     LOG_LEVEL_TRACE,
     LOG_LEVEL_DEBUG,
     LOG_LEVEL_INFO,
@@ -10,12 +12,12 @@ enum class ecModBusLevelType {
     LOG_LEVEL_FATAL,
 };
 
-#define MODBUSLOG_TRACE(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_TRACE,__FILE__,Q_FUNC_INFO,__LINE__,_message,##__VA_ARGS__)
-#define MODBUSLOG_DEBUG(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_DEBUG,__FILE__,Q_FUNC_INFO,__LINE__,_message, ##__VA_ARGS__)
-#define MODBUSLOG_INFO(_message,...)     printModBusLog(ecModBusLevelType::LOG_LEVEL_INFO,__FILE__,Q_FUNC_INFO,__LINE__,_message,##__VA_ARGS__)
-#define MODBUSLOG_WARNING(_message,...)  printModBusLog(ecModBusLevelType::LOG_LEVEL_WARNING, __FILE__,Q_FUNC_INFO,__LINE__,_message,##__VA_ARGS__)
-#define MODBUSLOG_ERROR(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_ERROR,__FILE__,Q_FUNC_INFO,__LINE__,_message,##__VA_ARGS__)
-#define MODBUSLOG_FATAL(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_FATAL, __FILE__, Q_FUNC_INFO,__LINE__,_message,##__VA_ARGS__)
+#define MODBUSLOG_TRACE(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_TRACE,__FILE__,SPDLOG_FUNCTION,__LINE__,_message,##__VA_ARGS__)
+#define MODBUSLOG_DEBUG(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_DEBUG,__FILE__,SPDLOG_FUNCTION,__LINE__,_message, ##__VA_ARGS__)
+#define MODBUSLOG_INFO(_message,...)     printModBusLog(ecModBusLevelType::LOG_LEVEL_INFO,__FILE__,SPDLOG_FUNCTION,__LINE__,_message,##__VA_ARGS__)
+#define MODBUSLOG_WARNING(_message,...)  printModBusLog(ecModBusLevelType::LOG_LEVEL_WARNING, __FILE__,SPDLOG_FUNCTION,__LINE__,_message,##__VA_ARGS__)
+#define MODBUSLOG_ERROR(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_ERROR,__FILE__,SPDLOG_FUNCTION,__LINE__,_message,##__VA_ARGS__)
+#define MODBUSLOG_FATAL(_message,...)    printModBusLog(ecModBusLevelType::LOG_LEVEL_FATAL, __FILE__,SPDLOG_FUNCTION,__LINE__,_message,##__VA_ARGS__)
 //#define MODBUSLOG_ENTRY()ModBusFunctionEntryChecker entryChecker(__FILE__, Q_FUNC_INFO); entryChecker.writeLog();
 
 void printModBusLog(ecModBusLevelType _level, const char* /*file*/, const char* _function, uint32_t _line, const wchar_t* _format, ...);
@@ -36,13 +38,14 @@ class MOD_API ModBusLogger
 public:
     static ModBusLogger& getInstance();
     virtual ~ModBusLogger();
-    void initialize();
+    bool initialize();
+    static std::shared_ptr<spdlog::logger> getExternalLogger();
     int getLoggerCreatedTime()
     {
         return m_loggerCreatedTime;
     }
-    void printLog(ecModBusLevelType _level, const char* message);
-    void printLog(ecModBusLevelType _level, const wchar_t* message);
+    void printLog(ecModBusLevelType _level, const char* _file, const char* _function, uint32_t _line, const char* _message, ...);
+    void printLog(ecModBusLevelType _level, const char* _file, const char* _function, uint32_t _line, const wchar_t* _message,...);
 
     /* Use for detail debugging*/
     /*bool useDetailDebugLogging()
@@ -59,7 +62,7 @@ public:
     }*/
 private:
     ModBusLogger();
-    IModBusExternalLogger* m_pExternalLogger;
+    static std::shared_ptr<spdlog::logger> m_pspdExternalLogger;
     int m_loggerCreatedTime;
     bool m_useDetailDebugLogging;
 };
