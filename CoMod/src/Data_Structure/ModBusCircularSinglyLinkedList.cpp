@@ -56,6 +56,10 @@ template <typename T>
 ModBus_Circular_Singly_LinkedList<T>::~ModBus_Circular_Singly_LinkedList()
 {
 	std::cout << "\n\nCleanning Single Linked List....\n\n";
+
+	// Break the circle before free all nodes in circular linkedList
+	ModBus_Node<T>* pLastNode = *(this->nodeEnd());
+	pLastNode->m_next = nullptr;
 	MOD_FREE_MEMORY(m_first)
 }
 
@@ -455,7 +459,15 @@ void ModBus_Circular_Singly_LinkedList<T>::mergeByLink(ModBus_Node<T>** _headNod
 	// Merging process
 	ModBus_Node<T>* dummy = new ModBus_Node<T>();
 	ModBus_Node<T>* currentNode = dummy;
-	while (_leftArr && _rightArr)
+	bool bLeftRemaining = false;
+
+	// Mark head node of left part and right part
+	ModBus_Node<T>* pLeftPivot = _leftArr;
+	ModBus_Node<T>* pRightPivot = _rightArr;
+	bool bLeftMove = false;
+	bool bRightMove = false;
+
+	while (true)
 	{
 		if (_leftArr->m_data <= _rightArr->m_data)
 		{
@@ -463,11 +475,13 @@ void ModBus_Circular_Singly_LinkedList<T>::mergeByLink(ModBus_Node<T>** _headNod
 			{
 				currentNode->m_next = _leftArr;
 				_leftArr = _leftArr->m_next;
+				bLeftMove = true;
 			}
 			else
 			{
 				currentNode->m_next = _rightArr;
 				_rightArr = _rightArr->m_next;
+				bRightMove = true;
 			}
 			currentNode = currentNode->m_next;
 		}
@@ -477,18 +491,49 @@ void ModBus_Circular_Singly_LinkedList<T>::mergeByLink(ModBus_Node<T>** _headNod
 			{
 				currentNode->m_next = _rightArr;
 				_rightArr = _rightArr->m_next;
+				bRightMove = true;
 			}
 			else
 			{
 				currentNode->m_next = _leftArr;
 				_leftArr = _leftArr->m_next;
+				bLeftMove = true;
 			}
 			currentNode = currentNode->m_next;
 		}
+
+		// Check if one of 2 array finished compare last node
+		if (_rightArr == pRightPivot)
+		{
+			if (bRightMove)
+			{
+				bLeftRemaining = true;
+				break;
+			}
+		}
+
+		if (_leftArr == pLeftPivot)
+		{
+			if (bLeftMove)
+			{
+				bLeftRemaining = false;
+				break;
+			}
+		}
 	}
 
-	currentNode->m_next = _leftArr ? _leftArr : _rightArr;
+	// Update head node.
 	*_headNode = dummy->m_next;
+
+	// For each list merged, point last node to head node.
+	ModBus_Node<T>* pivot = bLeftRemaining ? pLeftPivot : pRightPivot;
+	currentNode->m_next = bLeftRemaining ? _leftArr : _rightArr;
+	currentNode = currentNode->m_next;
+	while (currentNode->m_next != pivot)
+	{
+		currentNode = currentNode->m_next;
+	}
+	currentNode->m_next = *_headNode;
 }
 
 template <typename T>
@@ -516,7 +561,15 @@ void ModBus_Circular_Singly_LinkedList<T>::split(ModBus_Node<T>* _headNode, ModB
 	}
 	*_leftArr = _headNode;
 	*_rightArr = pTemp->m_next;
-	pTemp->m_next = NULL;
+
+	// Kepp 2  sub-lists still 'circular' after splited from parent list
+	ModBus_Node<T>* iter = *_rightArr;
+	while (iter->m_next != _headNode)
+	{
+		iter = iter->m_next;
+	}
+	iter->m_next = *_rightArr;
+	pTemp->m_next = _headNode;
 }
 
 template <typename T>
@@ -526,7 +579,7 @@ void ModBus_Circular_Singly_LinkedList<T>::sortByLink(ModBus_Node<T>** _headNode
 	ModBus_Node<T>* head = *_headNode;
 	ModBus_Node<T>* left, * right;
 
-	if (!head || !head->m_next)
+	if (head->m_next == head)
 	{
 		return;
 	}
