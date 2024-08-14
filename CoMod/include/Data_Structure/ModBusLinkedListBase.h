@@ -8,7 +8,7 @@ class ModBus_LinkedList_Base
 public:
 	virtual ~ModBus_LinkedList_Base() = default;
 
-	virtual void display(ModBus_Node<T>* _startNode, const std::bitset<2>& _showStatus) = 0;
+	virtual void display(ModBus_Node<T>* _startNode, const std::bitset<2>& _showStatus, int check) = 0;
 	virtual void push_back(const T& _data) = 0;											// Add node at the end of list
 	virtual void push_front(const T& _data) = 0;										// Add node at the begin of list
 	virtual void insertAt(const int& _index, const T& _data) = 0;						// Add node at specific index
