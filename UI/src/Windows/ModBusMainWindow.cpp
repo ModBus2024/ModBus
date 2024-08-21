@@ -51,23 +51,6 @@ bool ModBusMainWindow::onInitialize()
 	/* Format Helper Setup Finished */
 	#pragma endregion
 
-	#pragma region Setup Layout Helper
-	/* Layout Helper Setup Start */
-	m_pLayoutHelper = new ModBusUILayoutHelper(this);
-	if (!m_pLayoutHelper)
-	{
-		MODBUSLOG_ERROR("Failed to create layout helper!");
-		return false;
-	}
-
-	if (!m_pLayoutHelper->onInitialize())
-	{
-		MODBUSLOG_ERROR("Failed to init Layout Helper!");
-		return false;
-	}
-	/* Layout Helper Setup Finished */
-	#pragma endregion
-
 	CSS_MAP cssMap = m_pFormatHelper->getCSSMap();
 	if (cssMap.size() == 0)
 	{
@@ -88,6 +71,22 @@ bool ModBusMainWindow::onInitialize()
 		return false;
 	}
 
+	#pragma region Setup Layout Helper
+	/* Layout Helper Setup Start */
+	m_pLayoutHelper = new ModBusUILayoutHelper(this, dynamic_cast<WidgetBase*>(this));
+	if (!m_pLayoutHelper)
+	{
+		MODBUSLOG_ERROR("Failed to create layout helper!");
+		return false;
+	}
+
+	if (!m_pLayoutHelper->onInitialize())
+	{
+		MODBUSLOG_ERROR("Failed to init Layout Helper!");
+		return false;
+	}
+	/* Layout Helper Setup Finished */
+	#pragma endregion
 	// Move main window to center of screen after booting process
 	centerComponent(this);
 	

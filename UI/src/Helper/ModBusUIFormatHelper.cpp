@@ -4,8 +4,8 @@
 #include<Common/SharedData.h>
 #include<Common/ModBusDef.h>
 
-ModBusUIFormatHelper::ModBusUIFormatHelper(QWidget* _target) :
-	ModBusUIHelper(_target),
+ModBusUIFormatHelper::ModBusUIFormatHelper(QWidget* _target, WidgetBase* _ref) :
+	ModBusUIHelper(_target, _ref),
 	m_pCSSFile(nullptr),
 	m_pTextStream(nullptr),
 	m_mainStyle(""),

@@ -4,7 +4,7 @@
 class ModBusUIDrawHelper : public ModBusUIHelper
 {
 public:
-	ModBusUIDrawHelper(QWidget* _target = nullptr);
+	ModBusUIDrawHelper(QWidget* _target = nullptr, WidgetBase* _ref = nullptr);
 	virtual ~ModBusUIDrawHelper() = default;
 
 	virtual bool onInitialize(const std::string& _path = "") = 0;

@@ -2,11 +2,13 @@
 #include<Core/pch.h>
 #include<Common/ModBusDef.h>
 
+class WidgetBase;
 class ModBusUIHelper
 {
 public:
-	explicit ModBusUIHelper(QWidget* _target=nullptr) : 
-		m_target(_target)
+	explicit ModBusUIHelper(QWidget* _target=nullptr, WidgetBase* _ref=nullptr) : 
+		m_target(_target),
+		m_ref(_ref)
 	{
 
 	}
@@ -18,4 +20,5 @@ public:
 
 protected:
 	QWidget* m_target;
+	WidgetBase* m_ref;
 };

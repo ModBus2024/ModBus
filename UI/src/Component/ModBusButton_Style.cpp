@@ -32,7 +32,7 @@ bool ModBusButton_Style::onInitialize(const std::string& _cssPath)
 		return false;
 	}
 
-	m_pLayoutHelper = new ModBusUILayoutHelper(this);
+	m_pLayoutHelper = new ModBusUILayoutHelper(this, dynamic_cast<WidgetBase*>(this));
 	if (!m_pLayoutHelper)
 	{
 		MODBUSLOG_ERROR("Failed to create Layout Helper!");
@@ -84,16 +84,8 @@ bool ModBusButton_Style::setStyle()
 
 bool ModBusButton_Style::addLayout()
 {
-	stComponentFormat format = m_pFormatHelper->getMainFormat();
-	eLayoutDirection direction = format.mLayoutDirection;
-
-	m_pLayoutHelper->createLayout(direction);
-
-	if (!m_pLayoutHelper->applyLayout(direction, format.mGap, format.mContentMargin))
-	{
-		MODBUSLOG_WARNING("Failed to apply layout!");
-		return false;
-	}
+	m_pLayoutHelper->createLayout();
+	return true;
 }
 
 std::string ModBusButton_Style::getStyle()

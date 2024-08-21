@@ -6,7 +6,7 @@
 ModBusLayout::ModBusLayout(const std::string& _id, const eLayoutDirection& _direction) :
 	mId(_id),
 	mDirection(_direction),
-	mChildComponent(std::list<WidgetBase*>())
+	mChildIds(std::list<std::string>())
 {
 	mMargin = (double*)calloc(4, sizeof(double));
 	mContentMargin = (double*)calloc(4, sizeof(double));
@@ -92,8 +92,8 @@ void ModBusLayout::finalize()
 	free(mContentMargin);
 }
 
-ModBusUILayoutHelper::ModBusUILayoutHelper(QWidget* _target) :
-	ModBusUIHelper(_target),
+ModBusUILayoutHelper::ModBusUILayoutHelper(QWidget* _target, WidgetBase* _ref) :
+	ModBusUIHelper(_target, _ref),
 	m_pVerticalLayout(nullptr),
 	m_pHorizontalLayout(nullptr),
 	m_pGridLayout(nullptr)
@@ -103,7 +103,22 @@ ModBusUILayoutHelper::ModBusUILayoutHelper(QWidget* _target) :
 
 bool ModBusUILayoutHelper::onInitialize(const std::string& _path)
 {
-	// ModBusUILayoutHelper doesn't need to init anything at this momment
+	return true;
+}
+
+bool ModBusUILayoutHelper::onInitialize(const CSS_MAP& _cssMap)
+{
+	if (!parseCSSRuleToLayout(_cssMap))
+	{
+		MODBUSLOG_ERROR("Failed to get layout from CSS rule!");
+		return false;
+	}
+
+	if (!createLayout())
+	{
+		MODBUSLOG_ERROR("Failed to create layout -- %s !", m_ref->getId().c_str());
+		return false;
+	}
 	return true;
 }
 
@@ -113,7 +128,7 @@ void ModBusUILayoutHelper::onFinalize()
 	MOD_FREE_MEMORY(m_pHorizontalLayout)
 	MOD_FREE_MEMORY(m_pGridLayout)
 
-	for (auto layout : m_layouts)
+	for (auto layout : m_layoutInfos)
 	{
 		if (layout)
 		{
@@ -129,7 +144,7 @@ void ModBusUILayoutHelper::onUpdate()
 	// Nothing to do at this momment
 }
 
-bool ModBusUILayoutHelper::parseCSSRuleToLayout(CSS_MAP _cssMap)
+bool ModBusUILayoutHelper::parseCSSRuleToLayout(const CSS_MAP& _cssMap)
 {
 	COMOD_ALGORITHM_COMMON_SPLITSTRING splitStringFunc = ModBusSharedData::getInstance()->getSplitStringPtr();
 	if (!splitStringFunc)
@@ -151,16 +166,17 @@ bool ModBusUILayoutHelper::parseCSSRuleToLayout(CSS_MAP _cssMap)
 		// Collect child layouts
 		if (pair.first.find("layout-") != std::string::npos)
 		{
+			// If CSS rule is for single layout (not contain any childs in it)
 			if (pair.first.find(" ") == std::string::npos)
 			{
 				std::string key = pair.first.substr(1);
-				auto iter = std::find_if(m_layouts.begin(), m_layouts.end(), [&key](ModBusLayout* _layout)
+				auto iter = std::find_if(m_layoutInfos.begin(), m_layoutInfos.end(), [&key](ModBusLayout* _layout)
 				{
 					return _layout->mId.compare(key) == 0;
 				});
 				
 				// If layout's Id is not exist in layout list
-				if (iter == m_layouts.end())
+				if (iter == m_layoutInfos.end())
 				{
 					ModBusLayout* layout = new ModBusLayout(key);
 					if (!layout->onInit(pair.second))
@@ -168,11 +184,42 @@ bool ModBusUILayoutHelper::parseCSSRuleToLayout(CSS_MAP _cssMap)
 						MODBUSLOG_ERROR("Failed to init layout: %s", key.c_str());
 						return false;
 					}
+					m_layoutInfos.emplace_back(layout);
 				}
 			}
+			// If CSS rule is for layout that contained childs in it
 			else
 			{
-				return true;
+				// Get Layout's Id
+				std::vector<std::string> token = splitStringFunc(pair.first, ' ');
+				std::string sLayoutId = token.at(0).substr(1);
+
+				// Find if parent layout is existed in layout list or not
+				auto iter = std::find_if(m_layoutInfos.begin(), m_layoutInfos.end(), [&sLayoutId](ModBusLayout* _layout)
+				{
+					return _layout->mId.compare(sLayoutId) == 0;
+				});
+				
+				// If layout's Id is not exist in layout list
+				if (iter == m_layoutInfos.end())
+				{
+					// Create new layout and initialize
+					ModBusLayout* layout = new ModBusLayout(sLayoutId);
+					if (!layout->onInit(pair.second))
+					{
+						MODBUSLOG_ERROR("Failed to init layout: %s", sLayoutId.c_str());
+						return false;
+					}
+
+					// Add child's id into layout
+					layout->mChildIds.emplace_back(token.at(1));
+					m_layoutInfos.emplace_back(layout);
+				}
+				// If layout already existed in layout list -> Add Child's id into layout
+				else
+				{
+					(*iter)->mChildIds.emplace_back(token.at(1));
+				}
 			}
 		}
 	}
@@ -180,58 +227,14 @@ bool ModBusUILayoutHelper::parseCSSRuleToLayout(CSS_MAP _cssMap)
 	return true;
 }
 
-bool ModBusUILayoutHelper::createLayout(const eLayoutDirection& _layoutDirection)
+bool ModBusUILayoutHelper::createLayout()
 {
-	bool bRtn = true;
-	switch (_layoutDirection)
-	{
-	case Horizontal:
-		m_pHorizontalLayout = new QHBoxLayout(m_target);
-		if (!m_pHorizontalLayout)
-		{
-			MODBUSLOG_ERROR("Failed to create Horizontal Layout!");
-			bRtn = false;
-		}
-		break;
-	case Vertical:
-		m_pVerticalLayout = new QVBoxLayout(m_target);
-		if (!m_pVerticalLayout)
-		{
-			MODBUSLOG_ERROR("Failed to create Vertical Layout!");
-			bRtn = false;
-		}
-		break;
-	case Grid:
-		m_pGridLayout = new QGridLayout(m_target);
-		if (!m_pGridLayout)
-		{
-			MODBUSLOG_ERROR("Failed to create Grid Layout!");
-			bRtn = false;
-		}
-		break;
-	default:
-		MODBUSLOG_WARNING("Layout Direction is not supported!");
-		bRtn = false;
-		break;
-	}
-
-	return bRtn;
+	return true;
 }
 
-QLayout* ModBusUILayoutHelper::getLayout(const eLayoutDirection& _layoutDirection)
+QLayout* ModBusUILayoutHelper::getLayout(const std::string& _id)
 {
-	switch (_layoutDirection)
-	{
-	case Horizontal:
-		return m_pHorizontalLayout;
-	case Vertical:
-		return m_pVerticalLayout;
-	case Grid:
-		return m_pGridLayout;
-	default:
-		MODBUSLOG_WARNING("Layout Direction is not supported!");
-		break;
-	}
+	return nullptr;
 }
 
 bool ModBusUILayoutHelper::applyLayout(const eLayoutDirection& _layoutDirection, const double& _gap, double* _outsidePadding)

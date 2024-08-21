@@ -16,27 +16,27 @@ public:
 
 	std::string mId;
 	eLayoutDirection mDirection;
-	std::list<WidgetBase*> mChildComponent;
+	std::list<std::string> mChildIds;
 	double* mMargin;
 	double* mContentMargin;
 	double mGap;
 };
 
-struct stLayout;
 class MOD_API ModBusUILayoutHelper : public ModBusUIHelper
 {
 public:
-	ModBusUILayoutHelper(QWidget* _target=nullptr);
+	ModBusUILayoutHelper(QWidget* _target=nullptr, WidgetBase* _ref = nullptr);
 	virtual ~ModBusUILayoutHelper() = default;
 
 	virtual bool onInitialize(const std::string& _path="") override;
+	virtual bool onInitialize(const CSS_MAP&);
 	virtual void onFinalize() override;
 	virtual void onUpdate() override;
 
 public:
-	bool parseCSSRuleToLayout(CSS_MAP);
-	bool createLayout(const eLayoutDirection&);
-	QLayout* getLayout(const eLayoutDirection&);
+	bool parseCSSRuleToLayout(const CSS_MAP&);
+	bool createLayout();
+	QLayout* getLayout(const std::string&);
 	bool applyLayout(const eLayoutDirection&, const double&, double*);
 	void addComponentToLayout(const eLayoutDirection&, QWidget*&);
 
@@ -44,5 +44,6 @@ protected:
 	QLayout* m_pVerticalLayout;
 	QLayout* m_pHorizontalLayout;
 	QLayout* m_pGridLayout;
-	std::list<ModBusLayout*> m_layouts;
+	std::list<QLayout*> m_layouts;
+	std::list<ModBusLayout*> m_layoutInfos;
 };

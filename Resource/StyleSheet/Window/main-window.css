@@ -1,52 +1,25 @@
-.main {
-  background-color: transparent;
-  background-position: 50% 50%;
-  background-size: cover;
-  background-image: \\Image\\Background\\MainWindow\\main-window.png;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  overflow: hidden;
-  width: 1080px;
-  height: 768px;
+.main-window {
+ flex-direction: grid;
+ width: 100%;
 }
 
-.main-window-card-TCP {
+.main-window-top-header {
 	type: Card;
 }
 
-.main-window-text-image-main-title {
-	type: TextImage;
-  height: 25px;	
-  margin: 68, 415, 672, 414;
-  width: 248px;
-  url: \Image\TextImage\Main_Window_Main_Title.png;
+.main-window-draw-bar {
+	type: Card;
 }
 
-.layout-button-next-prev {
-  align-items: flex-start;
-  display: inline-flex;
-  flex-direction: row;
-  gap: 28px;
-  left: 466px;
-  margin: 592, 466, 116, 466;
-  top: 592px;
-}
-
-.layout-button-next-prev .main-window-button-next {
-	type: Style_Button;
-}
-
-.layout-button-next-prev .main-window-button-prev {
-	type: Style_Button;
+.main-window-main-menu {
+	type: Card;
 }
 
 .main-window-logo-modbus-icon {
 	type: Icon;
 	height: 32;
 	width: 32;
-	margin: 28, 40, 704, 1008;
+	margin: 20, 28, 676, 168;
 	url: \Image\Icon\Main_Window_Logo_ModBus_Icon.png;
 }
 
@@ -64,4 +37,17 @@
 
 .main-window-button-close {
 	type: Style_Button;
+}
+
+.main-window-tab-connect-method {
+	type: Style_Button;	
+}
+.main-window-tab-history {
+	type: Style_Button;	
+}
+.main-window-tab-settings {
+	type: Style_Button;	
+}
+.main-window-tab-help {
+	type: Style_Button;	
 }

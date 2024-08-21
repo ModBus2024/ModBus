@@ -3,8 +3,8 @@
 #include<Common/ModBusResource.h>
 #include<Common/ModBusDef.h>
 
-ModBusUIDrawHelper::ModBusUIDrawHelper(QWidget* _target) :
-	ModBusUIHelper(_target),
+ModBusUIDrawHelper::ModBusUIDrawHelper(QWidget* _target, WidgetBase* _ref) :
+	ModBusUIHelper(_target, _ref),
 	m_pPen(nullptr),
 	m_pTarget(nullptr)
 {

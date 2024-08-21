@@ -2,8 +2,8 @@
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusDef.h>
 
-ModBusUIDrawIconHelper::ModBusUIDrawIconHelper(QWidget* _target) :
-	ModBusUIDrawHelper(_target),
+ModBusUIDrawIconHelper::ModBusUIDrawIconHelper(QWidget* _target, WidgetBase* _ref) :
+	ModBusUIDrawHelper(_target, _ref),
 	m_pIcon(nullptr)
 {
 

@@ -4,7 +4,7 @@
 class ModBusUIDrawBackgroundHelper : public ModBusUIDrawHelper
 {
 public:
-	ModBusUIDrawBackgroundHelper(QWidget* _target = nullptr);
+	ModBusUIDrawBackgroundHelper(QWidget* _target = nullptr, WidgetBase* _ref = nullptr);
 	virtual ~ModBusUIDrawBackgroundHelper() = default;
 
 	virtual bool onInitialize(const std::string& _path = "") override;

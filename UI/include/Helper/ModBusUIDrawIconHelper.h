@@ -5,7 +5,7 @@
 class MOD_API ModBusUIDrawIconHelper : public ModBusUIDrawHelper
 {
 public:
-	ModBusUIDrawIconHelper(QWidget* _target = nullptr);
+	ModBusUIDrawIconHelper(QWidget* _target = nullptr, WidgetBase* _ref = nullptr);
 	virtual ~ModBusUIDrawIconHelper() = default;
 
 	virtual bool onInitialize(const std::string& _path = "") override;

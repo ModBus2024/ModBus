@@ -5,7 +5,7 @@ struct stComponentFormat;
 class MOD_API ModBusUIFormatHelper : public ModBusUIHelper
 {
 public:
-	ModBusUIFormatHelper(QWidget* _target = nullptr);
+	ModBusUIFormatHelper(QWidget* _target = nullptr, WidgetBase* _ref = nullptr);
 	virtual ~ModBusUIFormatHelper() = default;
 
 	virtual bool onInitialize(const std::string& _path = "") override;
