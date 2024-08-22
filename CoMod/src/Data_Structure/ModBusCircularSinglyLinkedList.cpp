@@ -70,8 +70,9 @@ ModBus_Circular_Singly_LinkedList<T>::~ModBus_Circular_Singly_LinkedList()
 *   - second bit: fullShow status (0: false, 1: true)
 */
 template <typename T>
-void ModBus_Circular_Singly_LinkedList<T>::display(ModBus_Node<T>* _startNode, const std::bitset<2>& _showStatus, int check)
+void ModBus_Circular_Singly_LinkedList<T>::display(ModBus_Node<T>* _startNode, const std::bitset<2>& _showStatus)
 {
+	static int check = 0;
 	switch ((int)_showStatus.to_ulong())
 	{
 	case 0:
@@ -79,12 +80,12 @@ void ModBus_Circular_Singly_LinkedList<T>::display(ModBus_Node<T>* _startNode, c
 		{
 			check = 1;
 			std::cout << _startNode->m_data << std::endl;
-			display(_startNode->m_next, _showStatus, check);
+			display(_startNode->m_next, _showStatus);
 		}
 		if (_startNode != m_first)
 		{
 			std::cout << _startNode->m_data << std::endl;
-			display(_startNode->m_next, _showStatus, check);
+			display(_startNode->m_next, _showStatus);
 		}
 		break;
 	case 1:
@@ -92,24 +93,24 @@ void ModBus_Circular_Singly_LinkedList<T>::display(ModBus_Node<T>* _startNode, c
 		{
 			check = 1;
 			std::cout << "Node address: " << _startNode << " - Node data: " << _startNode->m_data << std::endl;
-			display(_startNode->m_next, _showStatus, check);
+			display(_startNode->m_next, _showStatus);
 		}
 		if (_startNode != m_first)
 		{
 			std::cout << "Node address: " << _startNode << " - Node data: " << _startNode->m_data << std::endl;
-			display(_startNode->m_next, _showStatus, check);
+			display(_startNode->m_next, _showStatus);
 		}
 		break;
 	case 2:
 		if (_startNode == m_first && check == 0)
 		{
 			check = 1;
-			display(_startNode->m_next, _showStatus, check);
+			display(_startNode->m_next, _showStatus);
 			std::cout << _startNode->m_data << std::endl;
 		}
 		if (_startNode != m_first)
 		{
-			display(_startNode->m_next, _showStatus, check);
+			display(_startNode->m_next, _showStatus);
 			std::cout << _startNode->m_data << std::endl;
 		}
 		break;
@@ -117,18 +118,21 @@ void ModBus_Circular_Singly_LinkedList<T>::display(ModBus_Node<T>* _startNode, c
 		if (_startNode != m_first && check == 0)
 		{
 			check = 1;
-			display(_startNode->m_next, _showStatus, check);
+			display(_startNode->m_next, _showStatus);
 			std::cout << "Node address: " << _startNode << " - Node data: " << _startNode->m_data << std::endl;
 		}
 		if (_startNode != m_first)
 		{
-			display(_startNode->m_next, _showStatus, check);
+			display(_startNode->m_next, _showStatus);
 			std::cout << "Node address: " << _startNode << " - Node data: " << _startNode->m_data << std::endl;
 		}
 		break;
 	default:
 		break;
 	}
+
+	// Reset check flag
+	check = 0;
 }
 
 template <typename T>

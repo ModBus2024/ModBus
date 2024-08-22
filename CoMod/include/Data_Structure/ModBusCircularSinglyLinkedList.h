@@ -11,7 +11,7 @@ public:
 	ModBus_Circular_Singly_LinkedList(ModBus_Circular_Singly_LinkedList<T>& _list);
 	~ModBus_Circular_Singly_LinkedList();
 
-	void display(ModBus_Node<T>* _startNode, const std::bitset<2>& _showStatus, int check) override;
+	void display(ModBus_Node<T>* _startNode, const std::bitset<2>& _showStatus) override;
 	void push_back(const T& _data) override;											// Add node at the end of list
 	void push_front(const T& _data) override;										// Add node at the begin of list
 	void insertAt(const int& _index, const T& _data) override;						// Add node at specific index
