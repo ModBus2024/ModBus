@@ -15,8 +15,8 @@ public:
 	virtual void sortByValue(int l, int r, bool _reverse = false) = 0;					// Sort linked list only by node's value (Merge sort)
 	virtual void sortByLink(ModBus_Node<T>** _headNode, bool _reverse = false) = 0;			// Sort linked list by actual node (Merge sort)
 	virtual void setDataAt(const int& _index, const T& _data) = 0;						// Set data of node at specific index
-	virtual void revertByValue() = 0;													// Revert linked list by each node's value
-	virtual void revertByLink() = 0;													// Revert linked list by each node's link
+	virtual void reverseByValue() = 0;													// Reverse linked list by each node's value
+	virtual void reverseByLink() = 0;													// Reverse linked list by each node's link
 	virtual bool getNodeAt(const int& _index, ModBus_Node<T>*& _node) = 0;						// Get node at specific index
 	virtual bool isEmpty() = 0;															// Check if linked list is empty
 	virtual bool isSorted(bool _reverse = false) = 0;									// Check if linked list is sorted
