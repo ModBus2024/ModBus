@@ -1,0 +1,17 @@
+.main {
+	width: 1080px;
+	height: 36px;
+	qssUrl: Frame/QSS/frame-top-header.qss;
+}
+
+.button-minimize-window
+{
+	type: Button;
+	cssUrl: Button/CSS/button-minimize-window.css;
+}
+
+.button-shut-down
+{
+	type: Button;
+	cssUrl: Button/CSS/button-shut-down.css;
+}

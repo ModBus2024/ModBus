@@ -1,53 +1,25 @@
-.main-window {
- flex-direction: grid;
- width: 100%;
+.main {
+	width: 1080px;
+	height: 768px;
 }
 
-.main-window-top-header {
-	type: Card;
+.frame-top-header
+{
+	type: Frame;
+	cssUrl: Frame/CSS/frame-top-header.css;
 }
 
-.main-window-draw-bar {
-	type: Card;
+.frame-option
+{
+	type: Frame;
+	cssUrl: Frame/CSS/frame-option.css;
 }
 
-.main-window-main-menu {
-	type: Card;
-}
-
-.main-window-logo-modbus-icon {
-	type: Icon;
-	height: 32;
-	width: 32;
-	margin: 20, 28, 676, 168;
-	url: \Image\Icon\Main_Window_Logo_ModBus_Icon.png;
-}
-
-.main-window-logo-modbus-label {
-	type: TextImage;
-	height: 40;
-	width: 114;
-	margin: 28, 80, 700, 886;
-	url: \Image\TextImage\Main_Window_Logo_ModBus_Label.png;
-}
-
-.main-window-button-subtract {
-	type: Style_Button;
-}
-
-.main-window-button-close {
-	type: Style_Button;
-}
-
-.main-window-tab-connect-method {
-	type: Style_Button;	
-}
-.main-window-tab-history {
-	type: Style_Button;	
-}
-.main-window-tab-settings {
-	type: Style_Button;	
-}
-.main-window-tab-help {
-	type: Style_Button;	
+.frame-main-content
+{
+	type: Frame;
+	width: 848px;
+	height: 732px;
+	cssUrl: Frame/CSS/frame-main-content.css;
+	qssUrl: Frame/QSS/frame-main-content.qss;
 }
