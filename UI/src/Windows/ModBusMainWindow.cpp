@@ -34,59 +34,98 @@ bool ModBusMainWindow::onInitialize()
 	/* Drawing Helper Setup Finished */
 	#pragma endregion
 
-	#pragma region Setup Format Helper
-	/* Format Helper Setup Start */
-	m_pFormatHelper = new ModBusUIFormatCardHelper(this);
-	if (!m_pFormatHelper)
-	{
-		MODBUSLOG_ERROR("Failed to create format helper!");
-		return false;
-	}
 
-	if (!m_pFormatHelper->onInitialize(ModBusResource::getInstance()->getCSSMainWindowPath()))
-	{
-		MODBUSLOG_ERROR("Failed to init format helper!");
-		return false;
-	}
-	/* Format Helper Setup Finished */
-	#pragma endregion
+	QWidget* container = new QWidget(this);
+	container->setGeometry(0, 0, this->width(), this->height());
+	QVBoxLayout* layout = new QVBoxLayout(container);
 
-	CSS_MAP cssMap = m_pFormatHelper->getCSSMap();
-	if (cssMap.size() == 0)
-	{
-		MODBUSLOG_ERROR("CSS Map is empty or failed to get!");
-		return false;
-	}
+	QString styleSheet = QString("QPushButton {\n\
+	border-image: url(D:/ModBus_Project/ModBus/Resource/Image/Background/button-method-tcp.png)  0 0 0 0 stretch stretch;\n\
+	border: none;\n\
+	}\
+	QPushButton:hover {\n\
+	border-image: url(D:/ModBus_Project/ModBus/Resource/Image/Background/button-method-tcp-hovered-1.png)  0 0 0 0 stretch stretch;\n\
+	border: none;\n\
+	}");
 
-	/* Collect all component that is child of main window */
-	if (!ModBusWindowBase::makeChildList(cssMap))
-	{
-		MODBUSLOG_ERROR("Failed to get child list!");
-		return false;
-	}
+	QString styleSheet1 = QString("QPushButton {\n\
+	border-image: url(D:/ModBus_Project/ModBus/Resource/Image/Background/button-method-serial.png)  0 0 0 0 stretch stretch;\n\
+	border: none;\n\
+	}\
+	QPushButton:hover {\n\
+	border-image: url(D:/ModBus_Project/ModBus/Resource/Image/Background/button-method-serial-hovered.png)  0 0 0 0 stretch stretch;\n\
+	border: none;\n\
+}");
 
-	if (!initChilds())
-	{
-		MODBUSLOG_ERROR("Failed to init childs!");
-		return false;
-	}
+	layout->setContentsMargins(QMargins(40, 0, 492, 584));
 
-	#pragma region Setup Layout Helper
-	/* Layout Helper Setup Start */
-	m_pLayoutHelper = new ModBusUILayoutHelper(this, dynamic_cast<WidgetBase*>(this));
-	if (!m_pLayoutHelper)
-	{
-		MODBUSLOG_ERROR("Failed to create layout helper!");
-		return false;
-	}
+	QPushButton* button = new QPushButton(this);
+	button->setStyleSheet(styleSheet);
+	button->setMinimumSize(768, 252);
+	button->setMaximumSize(768, 252);
+	button->move(40, 88);
 
-	if (!m_pLayoutHelper->onInitialize())
-	{
-		MODBUSLOG_ERROR("Failed to init Layout Helper!");
-		return false;
-	}
-	/* Layout Helper Setup Finished */
-	#pragma endregion
+	QPushButton* button1 = new QPushButton(this);
+	button1->setStyleSheet(styleSheet1);
+	button1->setMinimumSize(768, 252);
+	button1->setMaximumSize(768, 252);
+	button1->move(40, 372);
+
+	//button1->move(0, button1->height() + 32);
+
+	//#pragma region Setup Format Helper
+	///* Format Helper Setup Start */
+	//m_pFormatHelper = new ModBusUIFormatCardHelper(this);
+	//if (!m_pFormatHelper)
+	//{
+	//	MODBUSLOG_ERROR("Failed to create format helper!");
+	//	return false;
+	//}
+
+	//if (!m_pFormatHelper->onInitialize(ModBusResource::getInstance()->getCSSMainWindowPath()))
+	//{
+	//	MODBUSLOG_ERROR("Failed to init format helper!");
+	//	return false;
+	//}
+	///* Format Helper Setup Finished */
+	//#pragma endregion
+
+	//CSS_MAP cssMap = m_pFormatHelper->getCSSMap();
+	//if (cssMap.size() == 0)
+	//{
+	//	MODBUSLOG_ERROR("CSS Map is empty or failed to get!");
+	//	return false;
+	//}
+
+	///* Collect all component that is child of main window */
+	//if (!ModBusWindowBase::makeChildList(cssMap))
+	//{
+	//	MODBUSLOG_ERROR("Failed to get child list!");
+	//	return false;
+	//}
+
+	//if (!initChilds())
+	//{
+	//	MODBUSLOG_ERROR("Failed to init childs!");
+	//	return false;
+	//}
+
+	//#pragma region Setup Layout Helper
+	///* Layout Helper Setup Start */
+	//m_pLayoutHelper = new ModBusUILayoutHelper(this, dynamic_cast<WidgetBase*>(this));
+	//if (!m_pLayoutHelper)
+	//{
+	//	MODBUSLOG_ERROR("Failed to create layout helper!");
+	//	return false;
+	//}
+
+	//if (!m_pLayoutHelper->onInitialize())
+	//{
+	//	MODBUSLOG_ERROR("Failed to init Layout Helper!");
+	//	return false;
+	//}
+	///* Layout Helper Setup Finished */
+	//#pragma endregion
 	// Move main window to center of screen after booting process
 	centerComponent(this);
 	

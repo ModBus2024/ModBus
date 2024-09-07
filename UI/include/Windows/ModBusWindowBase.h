@@ -10,7 +10,7 @@ QT_END_NAMESPACE
 class ModBusUIFormatHelper;
 class ModBusUILayoutHelper;
 class WidgetBase;
-class ModBusWindowBase : public QMainWindow, public WidgetBase
+class MOD_API ModBusWindowBase : public QMainWindow, public WidgetBase
 {
     Q_OBJECT
 

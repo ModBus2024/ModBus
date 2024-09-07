@@ -1,0 +1,8 @@
+QFrame {
+	border-image: url(DEFAULT) 0 0 0 0 stretch stretch;
+	border: none;
+	min-width: 36px;
+	max-width: 36px;
+	min-height: 36px;
+	max-height: 36px;
+}

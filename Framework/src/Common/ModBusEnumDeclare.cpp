@@ -140,9 +140,9 @@ bool ModBusEnumDeclare::initializeComponentType()
 			m_mapComponentTypeString.emplace(type, "TextField");
 			m_mapComponentType.emplace("TextField", type);
 			break;
-		case ecComponentType::Card:
-			m_mapComponentTypeString.emplace(type, "Card");
-			m_mapComponentType.emplace("Card", type);
+		case ecComponentType::Frame:
+			m_mapComponentTypeString.emplace(type, "Frame");
+			m_mapComponentType.emplace("Frame", type);
 			break;
 		case ecComponentType::Window:
 			m_mapComponentTypeString.emplace(type, "Window");

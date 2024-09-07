@@ -6,3 +6,7 @@ QPushButton {
 	min-height: 252px;
 	max-height: 252px;
 }
+
+QPushButton:hover {
+	border-image: url(####) 0 0 0 0 stretch stretch;
+}

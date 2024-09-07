@@ -2,7 +2,7 @@
 #include<Core/pch.h>
 
 /* Image path */
-const std::string g_sPathToMainBG = "\\Image\\Background\\MainWindow\\main-window.png";
+const std::string g_sPathToMainBG = "\\Image\\Background\\frame-main-context1.png";
 
 /* CSS format path */
 const std::string g_sPathToTCPCardFormat = "\\StyleSheet\\Card\\card-TCP.css";

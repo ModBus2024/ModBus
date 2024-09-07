@@ -1,0 +1,29 @@
+QPushButton
+{
+	border-image: url(DEFAULT) 0 0 0 0 stretch stretch;
+	border: none;
+	min-width: 48px;
+	max-width: 48px;
+	min-height: 36px;
+	max-height: 36px;
+}
+
+QPushButton:hover
+{
+	border-image: url(HOVER) 0 0 0 0 stretch stretch;
+	border: none;
+	min-width: 48px;
+	max-width: 48px;
+	min-height: 36px;
+	max-height: 36px;
+}
+
+QPushButton:pressed
+{
+	border-image: url(PRESSED) 0 0 0 0 stretch stretch;
+	border: none;
+	min-width: 48px;
+	max-width: 48px;
+	min-height: 36px;
+	max-height: 36px;
+}

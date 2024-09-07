@@ -7,7 +7,7 @@
 ModBusCard_TCP::ModBusCard_TCP(QWidget* parent, Qt::WindowFlags f, const std::string& _id) :
 	ModBusCard(parent, f, _id)
 {
-	m_type = ecComponentType::Card;
+	m_type = ecComponentType::Frame;
 }
 
 bool ModBusCard_TCP::onInitialize(const std::string& _cssPath)

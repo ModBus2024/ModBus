@@ -3,23 +3,114 @@
 	height: 768px;
 }
 
-.frame-top-header
-{
+.frame-top-header {
 	type: Frame;
-	cssUrl: Frame/CSS/frame-top-header.css;
+	.main 
+	{
+		width: 1080px;
+		height: 36px;
+		move: 0 0;
+		qssUrl: Frame/frame-top-header.qss;
+	}
+	.button-minimize-window
+	{
+		type: Button;
+		.main
+		{
+			width: 48px;
+			height: 36px;
+			move: 984 0;
+			qssUrl: Button/button-minimize-window.qss;
+		}
+	}
+	.button-shut-down
+	{
+		type: Button;
+		.main
+		{
+			width: 48px;
+			height: 36px;
+			move: 1032 0;
+			qssUrl: Button/button-shut-down.qss;
+		}
+	}
 }
 
 .frame-option
 {
 	type: Frame;
-	cssUrl: Frame/CSS/frame-option.css;
+	.main 
+	{
+		width: 232px;
+		height: 732px;
+		move: 0 36;
+		qssUrl: Frame/frame-option.qss;
+	}
+	.icon-logo-modbus
+	{
+		type: Image;
+		.main
+		{
+			width: 36px;
+			height: 36px;
+			move: 28 20;
+			qssUrl: Image/icon-logo-modbus.qss;
+		}
+	}
+	.icon-text-modbus
+	{
+		type: Image;
+		.main
+		{
+			width: 98px;
+			height: 36px;
+			move: 68 20;
+			qssUrl: Image/icon-text-modbus.qss;
+		}
+	}
 }
 
 .frame-main-content
 {
 	type: Frame;
-	width: 848px;
-	height: 732px;
-	cssUrl: Frame/CSS/frame-main-content.css;
-	qssUrl: Frame/QSS/frame-main-content.qss;
+	.main
+	{
+		width: 848px;
+		height: 732px;
+		move: 232 36;
+		qssUrl: Frame/frame-main-content.qss;
+	}
+	.button-connect-Serial
+	{
+		type: Button;
+		.main
+		{
+			width: 768px;
+			height: 252px;
+			move: 40 88;
+			qssUrl: Button/button-connect-TCP.qss;
+		}
+	}
+	.button-connect-TCP
+	{
+		type: Button;
+		.main
+		{
+			width: 768px;
+			height: 252px;
+			move: 40 372;
+			qssUrl: Button/button-connect-Serial.qss;
+		}
+	}
+	.label-choose-connecting-method
+	{
+		type: Label;
+		.main
+		{
+			width: 332px;
+			height: 28px;
+			move: 40 28;
+			qssUrl: Image/label-choose-connecting-method.qss;
+		}
+	}
 }

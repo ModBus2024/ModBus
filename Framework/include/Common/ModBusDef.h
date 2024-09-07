@@ -103,7 +103,7 @@ enum class ecComponentType
 	Normal_Button,
 	Label,
 	TextField,
-	Card,
+	Frame,
 	Window,
 	TextImage,
 	Icon,

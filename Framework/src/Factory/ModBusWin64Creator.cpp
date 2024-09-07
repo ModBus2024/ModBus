@@ -98,7 +98,7 @@ WidgetBase *ModBusWin64Creator::createComponent(const ecComponentType &_type, co
 	case ecComponentType::TextField:
 		MODBUSLOG_INFO("Normal button component type is not supported yet!");
 		break;
-	case ecComponentType::Card:
+	case ecComponentType::Frame:
 		component = new ModBusCard_TCP(_parent);
 		break;
 	case ecComponentType::Window:

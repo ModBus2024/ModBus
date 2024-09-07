@@ -7,7 +7,7 @@ namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
 
 class ModBusUIDrawHelper;
-class ModBusMainWindow : public ModBusWindowBase
+class MOD_API ModBusMainWindow : public ModBusWindowBase
 {
 public:
     ModBusMainWindow(QWidget *parent = nullptr, const std::string& _id="");

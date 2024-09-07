@@ -102,7 +102,7 @@ std::string ModBusResource::getStylePath(const std::string& _componentName, cons
 	std::string styleSheetPath = "";
 	switch (_componentType)
 	{
-	case ecComponentType::Card:
+	case ecComponentType::Frame:
 		styleSheetPath = m_Card_StyleSheet_Path + _componentName;
 		break;
 	case ecComponentType::Style_Button:
