@@ -13,24 +13,34 @@ ModBus_Circular_Doubly_LinkedList<T>::ModBus_Circular_Doubly_LinkedList()
 template <typename T>
 ModBus_Circular_Doubly_LinkedList<T>::ModBus_Circular_Doubly_LinkedList(T* _begin, T* _end)
 {
+	if (_begin == _end) {
+		return; 
+	}
+
 	m_isUnique = false;
 	m_size = 0;
 	m_first = new ModBus_Node<T>(*_begin);
-	ModBus_Node<T>* p = m_first;
+	m_first->m_next = m_first;
+	m_first->m_prev = m_first;
+	ModBus_Node<T>* m_temp = m_first;
 	m_size++;
 	_begin++;
 
 	while (_begin < _end)
 	{
-		ModBus_Node<T>* pTemp = new ModBus_Node<T>(*_begin);
-		p->m_next = pTemp;
-		pTemp->m_prev = p;
-		p = p->m_next;
+		ModBus_Node<T>* m_newNode = new ModBus_Node<T>(*_begin);
+		m_newNode->m_next = m_first;
+		m_newNode->m_prev = m_temp;
+		m_temp->m_next  = m_newNode;
+		m_first->m_prev = m_newNode;
+		m_temp = m_newNode;
 		_begin++;
 		m_size++;
 	}
-	p->m_next = m_first;
-	m_first->m_prev = p;
+	/*m_temp->m_next = m_first;
+	m_first->m_prev = m_temp;*/
+	/*p->m_next = m_first;
+	m_first->m_prev = p;*/
 }
 
 template <typename T>
@@ -247,13 +257,23 @@ T ModBus_Circular_Doubly_LinkedList<T>::removeAt(const int& _index)
 		pTemp = p;
 		p = p->m_next;
 	}
-
-	pTemp->m_next = p->m_next;
-	p->m_next = NULL;
-	p->m_prev = NULL;
+	
+	//  Update the linklist to remove node `p`
+	if (p == m_first)
+	{
+		m_first = p->m_next;
+	}
+	pTemp->m_next = p->m_next; //The node before `p` points to the next node of `p`
+	p->m_next->m_prev = pTemp; //// The next node of `p` points to the previous node `p`
+	/*p->m_next = NULL;
+	p->m_prev = NULL;*/
 	T data = p->m_data;
 	delete p;
-	m_size--;
+	if (m_size > 0)
+	{
+		m_size--;
+	}
+	
 	return data;
 }
 
@@ -557,12 +577,19 @@ void ModBus_Circular_Doubly_LinkedList<T>::mergeByLink(ModBus_Node<T>** _headNod
 	// For each list merged, point last node to head node.
 	ModBus_Node<T>* pivot = bLeftRemaining ? pLeftPivot : pRightPivot;
 	currentNode->m_next = bLeftRemaining ? _leftArr : _rightArr;
-	currentNode = currentNode->m_next;
-	while (currentNode->m_next != pivot)
+	if (currentNode->m_next)
 	{
 		currentNode = currentNode->m_next;
+		while (currentNode->m_next != pivot)
+		{
+			currentNode = currentNode->m_next;
+		}
+		currentNode->m_next = *_headNode;
+		(*_headNode)->m_prev = currentNode;
 	}
-	currentNode->m_next = *_headNode;
+
+	MOD_FREE_MEMORY(dummy);
+	
 }
 
 template <typename T>
@@ -599,6 +626,8 @@ void ModBus_Circular_Doubly_LinkedList<T>::split(ModBus_Node<T>* _headNode, ModB
 	}
 	iter->m_next = *_rightArr;
 	pTemp->m_next = _headNode;
+	_headNode->m_prev = iter;
+	(*_rightArr)->m_prev = pTemp;
 }
 
 template <typename T>
