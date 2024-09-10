@@ -22,18 +22,18 @@ ModBus_Circular_Doubly_LinkedList<T>::ModBus_Circular_Doubly_LinkedList(T* _begi
 	m_first = new ModBus_Node<T>(*_begin);
 	m_first->m_next = m_first;
 	m_first->m_prev = m_first;
-	ModBus_Node<T>* m_temp = m_first;
+	ModBus_Node<T>* pTemp = m_first;
 	m_size++;
 	_begin++;
 
 	while (_begin < _end)
 	{
-		ModBus_Node<T>* m_newNode = new ModBus_Node<T>(*_begin);
-		m_newNode->m_next = m_first;
-		m_newNode->m_prev = m_temp;
-		m_temp->m_next  = m_newNode;
-		m_first->m_prev = m_newNode;
-		m_temp = m_newNode;
+		ModBus_Node<T>* pNewNode = new ModBus_Node<T>(*_begin);
+		pNewNode->m_next = m_first;
+		pNewNode->m_prev = pTemp;
+		pTemp->m_next  = pNewNode;
+		m_first->m_prev = pNewNode;
+		pTemp = pNewNode;
 		_begin++;
 		m_size++;
 	}
@@ -252,10 +252,31 @@ T ModBus_Circular_Doubly_LinkedList<T>::removeAt(const int& _index)
 	ModBus_Node<T>* p = m_first;
 	ModBus_Node<T>* pTemp = NULL;
 
-	for (int i = 0; i < _index; i++)
+	if (_index == 0) {
+		// delete first node
+		if (m_size == 1) {
+			// If the list has only one node
+			T data = m_first->m_data;
+			delete m_first;
+			m_first = nullptr;
+			m_size--;
+			return data;
+		}
+		else {
+			// If the list has many nodes
+			pTemp = m_first->m_prev;    // Save the last node
+			m_first = m_first->m_next;  // Update the first node
+			pTemp->m_next = m_first;    // The last node points to the new first node
+			m_first->m_prev = pTemp;    // The first node points to the last node
+		}
+	}
+	else
 	{
-		pTemp = p;
-		p = p->m_next;
+		for (int i = 0; i < _index; i++)
+		{
+			pTemp = p;
+			p = p->m_next;
+		}
 	}
 	
 	//  Update the linklist to remove node `p`
@@ -263,12 +284,16 @@ T ModBus_Circular_Doubly_LinkedList<T>::removeAt(const int& _index)
 	{
 		m_first = p->m_next;
 	}
+
 	pTemp->m_next = p->m_next; //The node before `p` points to the next node of `p`
 	p->m_next->m_prev = pTemp; //// The next node of `p` points to the previous node `p`
+
 	/*p->m_next = NULL;
 	p->m_prev = NULL;*/
+
 	T data = p->m_data;
-	delete p;
+	operator delete(p);
+
 	if (m_size > 0)
 	{
 		m_size--;
@@ -588,6 +613,7 @@ void ModBus_Circular_Doubly_LinkedList<T>::mergeByLink(ModBus_Node<T>** _headNod
 		(*_headNode)->m_prev = currentNode;
 	}
 
+	dummy->m_next = NULL;
 	MOD_FREE_MEMORY(dummy);
 	
 }
