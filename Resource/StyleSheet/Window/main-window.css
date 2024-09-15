@@ -4,9 +4,9 @@
 }
 
 .frame-top-header {
-	type: Frame;
 	.main 
 	{
+		type: Frame;
 		width: 1080px;
 		height: 36px;
 		move: 0 0;
@@ -14,9 +14,9 @@
 	}
 	.button-minimize-window
 	{
-		type: Button;
 		.main
 		{
+			type: Button;
 			width: 48px;
 			height: 36px;
 			move: 984 0;
@@ -25,9 +25,9 @@
 	}
 	.button-shut-down
 	{
-		type: Button;
 		.main
 		{
+			type: Button;
 			width: 48px;
 			height: 36px;
 			move: 1032 0;
@@ -38,9 +38,9 @@
 
 .frame-option
 {
-	type: Frame;
 	.main 
 	{
+		type: Frame;
 		width: 232px;
 		height: 732px;
 		move: 0 36;
@@ -48,9 +48,9 @@
 	}
 	.icon-logo-modbus
 	{
-		type: Image;
 		.main
 		{
+			type: Image;
 			width: 36px;
 			height: 36px;
 			move: 28 20;
@@ -59,9 +59,9 @@
 	}
 	.icon-text-modbus
 	{
-		type: Image;
 		.main
 		{
+			type: Image;
 			width: 98px;
 			height: 36px;
 			move: 68 20;
@@ -72,9 +72,9 @@
 
 .frame-main-content
 {
-	type: Frame;
 	.main
 	{
+		type: Frame;
 		width: 848px;
 		height: 732px;
 		move: 232 36;
@@ -82,9 +82,9 @@
 	}
 	.button-connect-Serial
 	{
-		type: Button;
 		.main
 		{
+			type: Button;
 			width: 768px;
 			height: 252px;
 			move: 40 88;
@@ -93,9 +93,9 @@
 	}
 	.button-connect-TCP
 	{
-		type: Button;
 		.main
 		{
+			type: Button;
 			width: 768px;
 			height: 252px;
 			move: 40 372;
@@ -104,9 +104,9 @@
 	}
 	.label-choose-connecting-method
 	{
-		type: Label;
 		.main
 		{
+			type: Label;
 			width: 332px;
 			height: 28px;
 			move: 40 28;

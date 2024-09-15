@@ -1,17 +1,12 @@
 #include<Common/ModBusResource.h>
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusDef.h>
+#include<Common/ModBusEnumDeclare.h>
 
 ModBusResource* ModBusResource::m_pInstance = nullptr;
 
 ModBusResource::ModBusResource() :
-	m_Resource_Path(""),
-	m_BG_Main_Path(""),
-	m_CSS_Card_TCP_Path(""),
-	m_Card_StyleSheet_Path(""),
-	m_Style_Button_StyleSheet_Path(""),
-	m_Normal_Button_StyleSheet_Path(""),
-	m_Window_StyleSheet_Path("")
+	m_Resource_Path("")
 {
 
 }
@@ -36,91 +31,83 @@ bool ModBusResource::onInitialize(const std::string& _rootPath)
 
 	m_Resource_Path = _rootPath + "Resource";
 
-	/* Set images path */
-	setMainBGPath(m_Resource_Path + g_sPathToMainBG);
-
-	/* Set CSS format path */
-	setCSSCardTCPPath(m_Resource_Path + g_sPathToTCPCardFormat);
-	setCSSMainWindowPath(m_Resource_Path + g_sPathToMainWindowFormat);
-	setCSSMainWindowNextButtonPath(m_Resource_Path + g_sPathToMainWindowButtonNext);
-
-	m_Card_StyleSheet_Path = m_Resource_Path + "\\StyleSheet\\Card\\";
-	m_Style_Button_StyleSheet_Path = m_Resource_Path + "\\StyleSheet\\Button\\Style_Button\\";
-	m_Normal_Button_StyleSheet_Path = m_Resource_Path + "\\StyleSheet\\Button\\Normal_Button\\";
-	m_Window_StyleSheet_Path = m_Resource_Path + "\\StyleSheet\\Window\\";
-
 	return true;
 }
 
-std::string ModBusResource::getMainBGPath() const
+MOD_ERROR ModBusResource::getImagePath(const std::string& _componentName, const ecComponentType& _componentType, std::string* _stateArr)
 {
-	return m_BG_Main_Path;
-}
+	MOD_ERROR error = E_OK;
+	std::string sCommonPath = "";
 
-void ModBusResource::setMainBGPath(const std::string& _filePath)
-{
-	m_BG_Main_Path = _filePath;
-}
-
-std::string ModBusResource::getCSSCardTCPPath() const
-{
-	return m_CSS_Card_TCP_Path;
-}
-
-void ModBusResource::setCSSCardTCPPath(const std::string& _filepath)
-{
-	m_CSS_Card_TCP_Path = _filepath;
-}
-
-std::string ModBusResource::getCSSMainWindowPath() const
-{
-	return m_CSS_Window_Main_path;
-}
-
-void ModBusResource::setCSSMainWindowPath(const std::string& _filepath)
-{
-	m_CSS_Window_Main_path = _filepath;
-}
-
-std::string ModBusResource::getCSSMainWindowNextButtonPath() const
-{
-	return m_CSS_Window_Main_Next_Button_Path;
-}
-
-void ModBusResource::setCSSMainWindowNextButtonPath(const std::string& _filePath)
-{
-	m_CSS_Window_Main_Next_Button_Path = _filePath;
-}
-
-std::string ModBusResource::getImagePath(const std::string& _sUrl)
-{
-	return m_Resource_Path + _sUrl;
-}
-
-std::string ModBusResource::getStylePath(const std::string& _componentName, const ecComponentType& _componentType)
-{
-	std::string styleSheetPath = "";
-	switch (_componentType)
+	if (ecComponentType::None != _componentType || ecComponentType::MAX != _componentType)
 	{
-	case ecComponentType::Frame:
-		styleSheetPath = m_Card_StyleSheet_Path + _componentName;
-		break;
-	case ecComponentType::Style_Button:
-		styleSheetPath = m_Style_Button_StyleSheet_Path + _componentName;
-		break;
-	case ecComponentType::Normal_Button:
-		MODBUSLOG_INFO("Normal Button style sheet is not supported yet!");
-		break;
-	case ecComponentType::Label:
-		MODBUSLOG_INFO("Label style sheet is not supported yet!");
-		break;
-	case ecComponentType::TextField:
-		MODBUSLOG_INFO("TextField style sheet is not supported yet!");
-		break;
-	default:
-		MODBUSLOG_WARNING("Component type is None or invalid!");
-		break;
+		// Get path to StyleSheet folder
+		std::string sImagePath = m_Resource_Path.append("\\") \
+												.append("Image\\");
+
+		// Get Widget type as string
+		std::string sWidgetType = ModBusEnumDeclare::getInstance()->convertToComponentTypeString(_componentType);
+		if (sWidgetType.compare("") != 0)
+		{
+			// If Widget is a lable then its path is the same as Image Widget
+			sWidgetType = (sWidgetType.compare("Label") == 0) ? "Image" : sWidgetType;
+
+			sCommonPath.append(sImagePath.c_str()).append(sWidgetType.c_str())\
+					   .append("\\").append(_componentName.c_str())\
+					   .append("\\");
+
+			_stateArr[eState::DEFAULT] = sCommonPath.append(_componentName.c_str()).append("-default").append(PNG_EXTEND.c_str());
+
+			// If Widget is a Button, need to add full state
+			if (ecComponentType::Button == _componentType)
+			{
+				_stateArr[eState::HOVER] = sCommonPath.append(_componentName.c_str()).append("-hover").append(PNG_EXTEND.c_str());
+				_stateArr[eState::PRESSED] = sCommonPath.append(_componentName.c_str()).append("-pressed").append(PNG_EXTEND.c_str());
+				_stateArr[eState::LOADING] = sCommonPath.append(_componentName.c_str()).append("-loading").append(PNG_EXTEND.c_str());
+				_stateArr[eState::DISABLE] = sCommonPath.append(_componentName.c_str()).append("-disable").append(PNG_EXTEND.c_str());
+			}
+		}
+		else
+		{
+			MODBUSLOG_WARNING("WidgetType string is empty, invalid widget type!");
+			error = E_ERROR;
+		}
+	}
+	else
+	{
+		MODBUSLOG_WARNING("Widget's type is invalid!");
+		error = E_ERROR;
 	}
 
-	return (styleSheetPath.compare("") == 0) ? styleSheetPath : styleSheetPath + ".css";
+	return error;
+}
+
+MOD_ERROR ModBusResource::getStylePath(const std::string& _componentName, const ecComponentType& _componentType, std::string& _path)
+{
+	// Reset cssPath
+	_path = "";
+
+	// Get Widget type as string
+	std::string sWidgetType = ModBusEnumDeclare::getInstance()->convertToComponentTypeString(_componentType);
+	if (sWidgetType.compare("") == 0)
+	{
+		MODBUSLOG_WARNING("WidgetType string is empty, invalid widget type!");
+		return E_ERROR;
+	}
+
+	// If Widget is a lable then its path is the same as Image Widget
+	sWidgetType = (sWidgetType.compare("Label") == 0) ? "Image" : sWidgetType;
+
+	// Get path to StyleSheet folder
+	std::string sStyleSheetPath = m_Resource_Path.append("\\") \
+												 .append("StyleSheet\\");
+
+	// Make full path to CSS file
+	_path.append(sStyleSheetPath.c_str()) \
+		.append(sWidgetType.c_str()) \
+		.append("\\") \
+		.append(_componentName.c_str()) \
+		.append(".css");
+
+	return E_OK;
 }

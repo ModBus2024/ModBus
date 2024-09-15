@@ -124,13 +124,9 @@ bool ModBusEnumDeclare::initializeComponentType()
 			m_mapComponentTypeString.emplace(type, "None");
 			m_mapComponentType.emplace("None", type);
 			break;
-		case ecComponentType::Style_Button:
-			m_mapComponentTypeString.emplace(type, "Style_Button");
-			m_mapComponentType.emplace("Style_Button", type);
-			break;
-		case ecComponentType::Normal_Button:
-			m_mapComponentTypeString.emplace(type, "Normal_Button");
-			m_mapComponentType.emplace("Normal_Button", type);
+		case ecComponentType::Button:
+			m_mapComponentTypeString.emplace(type, "Button");
+			m_mapComponentType.emplace("Button", type);
 			break;
 		case ecComponentType::Label:
 			m_mapComponentTypeString.emplace(type, "Label");
@@ -148,13 +144,9 @@ bool ModBusEnumDeclare::initializeComponentType()
 			m_mapComponentTypeString.emplace(type, "Window");
 			m_mapComponentType.emplace("Window", type);
 			break;
-		case ecComponentType::TextImage:
-			m_mapComponentTypeString.emplace(type, "TextImage");
-			m_mapComponentType.emplace("TextImage", type);
-			break;
-		case ecComponentType::Icon:
-			m_mapComponentTypeString.emplace(type, "Icon");
-			m_mapComponentType.emplace("Icon", type);
+		case ecComponentType::Image:
+			m_mapComponentTypeString.emplace(type, "Image");
+			m_mapComponentType.emplace("Image", type);
 			break;
 		case ecComponentType::MAX:
 			m_mapComponentTypeString.emplace(type, "MAX");
@@ -166,7 +158,6 @@ bool ModBusEnumDeclare::initializeComponentType()
 	}
 	return true;
 }
-
 
 std::string ModBusEnumDeclare::convertToSceneString(const ecSceneId& _sceneId)
 {

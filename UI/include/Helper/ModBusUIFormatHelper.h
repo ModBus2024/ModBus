@@ -13,13 +13,15 @@ public:
 	virtual void onUpdate() override;
 
 	CSS_MAP getCSSMap() const;
-	virtual stComponentFormat getMainFormat() const = 0;
-	virtual std::string getStyleSheet() = 0;
-	virtual void applyCSSFormatToTarget() = 0;
+	MOD_FORCE_INLINE stComponentFormat getMainFormat() const { return m_format; }
+	// This method get QSS style string from qss file (Contained in m_format)
+	virtual bool getStyleSheet();
+	// This method apply QSS style get in 'getStyleSheet' method
+	virtual void activateStyleSheet();
 
 protected:
-	virtual void getMainComponentList() = 0;
-	bool loadCSSMap(const std::string& _CSSPath);
+	bool loadCSSMap(const std::string&);
+	void setTargetFormat(const std::vector<std::string>&);
 
 protected:
 	CSS_MAP m_cssMap;

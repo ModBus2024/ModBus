@@ -17,6 +17,15 @@
 #define CSS_REGEX_RULE R"(([^{}]+)\{([^{}]+)\})" 
 #define CSS_MAP std::unordered_map<std::string, std::string>
 
+#define DEFAULT_STATE_STR "DEFAULT"
+#define HOVER_STATE_STR "HOVER"
+#define PRESSED_STATE_STR "PRESSED"
+#define LOADING_STATE_STR "LOADING"
+#define DISABLE_STATE_STR "DISABLE"
+
+// Define image's extension
+const std::string PNG_EXTEND = ".png";
+
 class WidgetBase;
 enum eLayoutDirection
 {
@@ -50,70 +59,57 @@ struct stChildInfo
 
 struct stComponentFormat
 {
-	eLayoutDirection mLayoutDirection;
-	double mGap;						// Space between widget inside a layout
-	double* mContentMargin;				// Space between warpper of all widget/layout (contents) with parent layout/widget (Inner Margin)
-	double* mMargin;					// Space between each widget/layout  (Outner Margin)
-	int mWidth;
-	int mHeight;
-	std::string mAlign_items;
-	std::string mBackground;
-	std::string mBackgroundColor;
-	std::string mBackgroundSize;
-	std::string mBackgroundPosition;
-	std::string mBorderColor;
-	std::string mBorderColorGradient;
-	std::string mBorderRadius;
-	std::string mBGUrl;
-	std::string mStroke;
-	std::string mStrokeWidth;
+	double mWidth;
+	double mHeight;
+	double mMoveX;
+	double mMoveY;
+	QString mStyle;
+	std::string mBackgroundUrl;
+	std::string mQSSUrl;
 
 	stComponentFormat():
-		mAlign_items(""),
-		mBackground(""),
-		mBackgroundColor(""),
-		mBorderColor(""),
-		mBorderRadius(""),
-		mBorderColorGradient(""),
-		mBackgroundSize(""),
-		mBackgroundPosition(""),
-		mStroke(""),
-		mStrokeWidth(""),
-		mLayoutDirection(Horizontal),
-		mGap(0),
-		mBGUrl(""),
 		mWidth(0),
-		mHeight(0)
+		mHeight(0),
+		mMoveX(0),
+		mMoveY(0),
+		mStyle(QString()),
+		mBackgroundUrl(""),
+		mQSSUrl("")
 	{
-		mContentMargin = (double*)calloc(4, sizeof(double));
-		mMargin = (double*)calloc(4, sizeof(double));
 	}
 
 	~stComponentFormat()
 	{
-		free(mContentMargin);
-		free(mMargin);
 	}
 };
 
 enum class ecComponentType
 {
 	None,
-	Style_Button,
-	Normal_Button,
+	Button,
 	Label,
 	TextField,
 	Frame,
 	Window,
-	TextImage,
-	Icon,
+	Image,
 	MAX
+};
+
+// Define all widget's available state
+enum eState
+{
+	DEFAULT = 0,
+	HOVER,
+	PRESSED,
+	LOADING,
+	DISABLE
 };
 
 /*---------------------------------------------------------*/
 
 /*-------------------- Core definition --------------------*/
-#define CSS_REGEX_RULE R"(([^{}]+)\{([^{}]+)\})" 
+#define CSS_REGEX_RULE R"((\.[\w-]+)\s*\{((?:[^{}]|\{(?:[^{}]*|\{[^{}]*\})*\})*)\})"
+
 enum class ecMethodId
 {
 	None = -1,
@@ -157,7 +153,7 @@ enum class ecServiceType
 	MAX
 };
 
-enum error_t
+enum MOD_ERROR
 {
 	E_ERROR = -1,
 	E_OK	= 0

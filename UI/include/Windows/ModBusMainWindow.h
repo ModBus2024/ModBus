@@ -17,19 +17,7 @@ public:
     void onUpdate() override;
     void onFinalize() override;
     void onShow() override;
-	virtual bool initChilds() override;
-	virtual bool setStyle() override;
-	virtual std::string getStyle() override;
-	virtual bool addLayout() override;
-	
-public:
-	MOD_FORCE_INLINE virtual void setType(const ecComponentType& _type) override;
 
 protected:
-    void centerComponent(QWidget* _src=nullptr, QWidget* _dst=nullptr) override;
     void keyPressEvent(QKeyEvent* event) override;
-    void paintEvent(QPaintEvent* event) override;
-
-    // Test method
-    void onTestButtonClicked();
 };

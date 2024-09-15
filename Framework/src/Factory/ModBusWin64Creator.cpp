@@ -1,15 +1,13 @@
 #pragma once
 #include <Factory/ModBusWin64Creator.h>
-
 #include <Core/ModBusWin64Application.h>
 #include <Core/ModBusWin64Screen.h>
 #include <Core/ModBusMethod.h>
-
 #include <Common/ModBusDef.h>
 #include <Common/ModBusLoggerDef.h>
-
-#include <Component/ModBusButton_Style.h>
-#include <Component/ModBusCard_TCP.h>
+#include <Component/ModBusButton.h>
+#include <Component/ModBusFrame.h>
+#include<Component/ModBusImage.h>
 
 IModBusCreator *g_ModBusCreator = nullptr;
 ModBusScreen *g_pScreen = nullptr;
@@ -86,11 +84,8 @@ WidgetBase *ModBusWin64Creator::createComponent(const ecComponentType &_type, co
 
 	switch (_type)
 	{
-	case ecComponentType::Style_Button:
-		component = new ModBusButton_Style(_parent);
-		break;
-	case ecComponentType::Normal_Button:
-		MODBUSLOG_INFO("Normal button component type is not supported yet!");
+	case ecComponentType::Button:
+		component = new ModBusButton(_parent, _id);
 		break;
 	case ecComponentType::Label:
 		MODBUSLOG_INFO("Label component type is not supported yet!");
@@ -99,10 +94,13 @@ WidgetBase *ModBusWin64Creator::createComponent(const ecComponentType &_type, co
 		MODBUSLOG_INFO("Normal button component type is not supported yet!");
 		break;
 	case ecComponentType::Frame:
-		component = new ModBusCard_TCP(_parent);
+		component = new ModBusFrame(_parent, _id);
 		break;
 	case ecComponentType::Window:
 		MODBUSLOG_INFO("Window component type is not supported yet!");
+		break;
+	case ecComponentType::Image:
+		component = new ModBusImage(_parent, _id);
 		break;
 	default:
 		MODBUSLOG_ERROR("Invalid component type!");

@@ -1,7 +1,7 @@
 #include<Helper/ModBusUILayoutHelper.h>
 #include<Common/ModBusLoggerDef.h>
 #include<Common/SharedData.h>
-#include<Component/Interface/WidgetBase.h>
+#include<Interface/WidgetBase.h>
 
 ModBusLayout::ModBusLayout(const std::string& _id, const eLayoutDirection& _direction) :
 	mId(_id),
@@ -76,13 +76,12 @@ bool ModBusLayout::onInit(const std::string& _cssRule)
 
 bool ModBusLayout::onInit(WidgetBase* _component)
 {
-	mId = _component->getId();
+	//mId = _component->getId();
 
-	stComponentFormat stFormat = _component->getFormat();
-	mDirection = stFormat.mLayoutDirection;
-	mMargin = stFormat.mMargin;
-	mContentMargin = stFormat.mContentMargin;
-
+	//stComponentFormat stFormat;
+	//MOD_ERROR err = _component->getFormat(stFormat);
+	//
+	//return err;
 	return true;
 }
 
