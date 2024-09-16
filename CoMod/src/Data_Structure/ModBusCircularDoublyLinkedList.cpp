@@ -257,7 +257,7 @@ T ModBus_Circular_Doubly_LinkedList<T>::removeAt(const int& _index)
 		if (m_size == 1) {
 			// If the list has only one node
 			T data = m_first->m_data;
-			delete m_first;
+			MOD_FREE_MEMORY(m_first);
 			m_first = nullptr;
 			m_size--;
 			return data;
@@ -288,11 +288,11 @@ T ModBus_Circular_Doubly_LinkedList<T>::removeAt(const int& _index)
 	pTemp->m_next = p->m_next; //The node before `p` points to the next node of `p`
 	p->m_next->m_prev = pTemp; //// The next node of `p` points to the previous node `p`
 
-	/*p->m_next = NULL;
-	p->m_prev = NULL;*/
+	p->m_next = NULL;
+	p->m_prev = NULL;
 
 	T data = p->m_data;
-	operator delete(p);
+	MOD_FREE_MEMORY(p);
 
 	if (m_size > 0)
 	{
