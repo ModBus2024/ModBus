@@ -7,7 +7,7 @@ class ModBusUIFormatHelper;
 class MOD_API WidgetBase
 {
 public:
-    WidgetBase(const std::string& _id) : m_id(_id) {}
+    WidgetBase(WidgetBase* _ref=nullptr, const std::string& _id="") : m_id(_id), m_parent(_ref) {}
 	virtual ~WidgetBase() = default;
 
     virtual bool onInitialize(const std::string&) = 0;
@@ -15,14 +15,14 @@ public:
     virtual void onUpdate() = 0;
 
 public:
-    virtual bool setLayout();
+    virtual bool applyLayout();
     virtual void setType(const ecComponentType& _type);
     MOD_FORCE_INLINE virtual ecComponentType getType() { return m_type; }
     MOD_FORCE_INLINE virtual std::string getId() { return m_id; }
     MOD_FORCE_INLINE virtual std::list<WidgetBase*> getChildList() { return m_childs; }
     virtual MOD_ERROR getFormat(stComponentFormat&);
     virtual WidgetBase* getChild(const std::string&);
-    virtual void centerComponent(QWidget*);
+    virtual void centerComponent(QWidget* _dst=nullptr);
 
     // Convert WidgetBase to QWidget
     QWidget* toWidgetInterface();
@@ -35,7 +35,6 @@ protected:
 protected:
     std::string m_id;
     ecComponentType m_type{ecComponentType::MAX};
-    CSS_MAP m_cssMap;
     ModBusUIFormatHelper* m_pFormatHelper{ nullptr };
     WidgetBase* m_parent{ nullptr };
     std::list<WidgetBase*> m_childs;

@@ -1,12 +1,12 @@
 #pragma once
 #include<Interface/WidgetBase.h>
 
-class MOD_API ModBusImage : public QWidget, public WidgetBase
+class MOD_API ModBusImage : public QFrame, public WidgetBase
 {
     Q_OBJECT
 
 public:
-	ModBusImage(QWidget* parent = nullptr, const std::string& _id = "");
+	ModBusImage(QWidget* parent = nullptr, WidgetBase* _ref = nullptr, const std::string& _id = "");
 	virtual ~ModBusImage() = default;
 
     virtual bool onInitialize(const std::string&) override;

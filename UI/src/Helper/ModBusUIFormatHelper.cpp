@@ -4,6 +4,7 @@
 #include<Common/ModBusResource.h>
 #include<Common/SharedData.h>
 #include<Common/ModBusDef.h>
+#include<Common/ModBusEnumDeclare.h>
 
 ModBusUIFormatHelper::ModBusUIFormatHelper(QWidget* _target, WidgetBase* _ref) :
 	ModBusUIHelper(_target, _ref),
@@ -42,6 +43,11 @@ bool ModBusUIFormatHelper::onInitialize(const std::string& _inputStr)
 	{
 		this->setTargetFormat(splitStringFunc(prop, ':'));
 	}
+	// Create Main format's QSS Url
+	m_format.mQSSUrl = ModBusEnumDeclare::getInstance()->convertToComponentTypeString(m_ref->getType()) \
+														.append("/") \
+														.append(m_ref->getId()) \
+														.append(".qss");
 
 	/* Get full StyleSheet from main format (Replace image path's placeholder by actual path) */
 	if (m_ref->getType() != ecComponentType::Window)
@@ -165,25 +171,25 @@ void ModBusUIFormatHelper::setTargetFormat(const std::vector<std::string>& _prop
 		m_format.mMoveX = stringToNumberFunc(token.at(0));
 		m_format.mMoveY = stringToNumberFunc(token.at(1));
 	}
-	else if (_properties.at(0).compare("qssUrl") == 0)
+	else if (_properties.at(0).compare("type") == 0)
 	{
-		m_format.mQSSUrl = _properties.at(1);
+		MODBUSLOG_INFO("Skip 'type' property!");
 	}
 	else
 	{
-		MODBUSLOG_WARNING("Invalid property!");
+		MODBUSLOG_WARNING("Invalid property: %s!", _properties.at(0).c_str());
 	}
 }
 
 bool ModBusUIFormatHelper::getStyleSheet()
 {
-	std::string qssFullPath = ModBusResource::getInstance()->getResourcePath() + m_format.mQSSUrl;
+	std::string qssFullPath = ModBusResource::getInstance()->getResourcePath() + "\\StyleSheet\\" + m_format.mQSSUrl;
 	replaceSubStringFunc(qssFullPath, "/", "\\");
 	bool bRtn = true;
 
 	QTextStream* pQSSTextStream = nullptr;
 	QFile* pQSSFile = new QFile(QString(qssFullPath.c_str()));
-	if (!pQSSFile)
+	if (!pQSSFile->open(QFile::Text | QFile::ReadOnly))
 	{
 		MODBUSLOG_ERROR("Cannot open qssFile!");
 		bRtn = false;
@@ -201,6 +207,7 @@ bool ModBusUIFormatHelper::getStyleSheet()
 		{
 			// Read all contents in css file
 			QString styleSheet = pQSSTextStream->readAll();
+			pQSSFile->close();
 
 			if ("" == styleSheet)
 			{
@@ -217,7 +224,6 @@ bool ModBusUIFormatHelper::getStyleSheet()
 
 				if (err == E_OK)
 				{
-					/* vu.chu */
 					// Get temp string as std::string class from styleSheet
 					std::string sTmp = styleSheet.toStdString();
 
@@ -245,7 +251,6 @@ bool ModBusUIFormatHelper::getStyleSheet()
 
 	// Free memories
 	MOD_FREE_MEMORY(pQSSTextStream)
-	m_pCSSFile->close();
 	MOD_FREE_MEMORY(pQSSFile)
 
 	return bRtn;

@@ -6,7 +6,7 @@ class MOD_API ModBusFrame : public QFrame, public WidgetBase
     Q_OBJECT
 
 public:
-    ModBusFrame(QWidget* parent = nullptr, const std::string& _id = "", Qt::WindowFlags f = Qt::WindowFlags());
+    ModBusFrame(QWidget* parent = nullptr, WidgetBase* _ref = nullptr, const std::string& _id = "", Qt::WindowFlags f = Qt::WindowFlags());
     virtual ~ModBusFrame() = default;
 
     virtual bool onInitialize(const std::string&) override;

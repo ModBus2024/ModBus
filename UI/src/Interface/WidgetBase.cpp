@@ -5,6 +5,7 @@
 #include<Component/ModBusButton.h>
 #include<Component/ModBusFrame.h>
 #include<Component/ModBusImage.h>
+#include<Common/ModBusEnumDeclare.h>
 
 bool WidgetBase::makeChildList(CSS_MAP& _cssMap)
 {
@@ -35,20 +36,21 @@ bool WidgetBase::makeChildList(CSS_MAP& _cssMap)
 
         if (sCheckType.compare("type: Fr") == 0)
         {
-            child = g_ModBusCreator->createComponent(ecComponentType::Frame, pair.first.substr(1), this->toWidgetInterface());
+            child = g_ModBusCreator->createComponent(ecComponentType::Frame, pair.first.substr(1), this->toWidgetInterface(), this);
         }
         else if (sCheckType.compare("type: Bu") == 0)
         {
-            child = g_ModBusCreator->createComponent(ecComponentType::Button, pair.first.substr(1), this->toWidgetInterface());
+            child = g_ModBusCreator->createComponent(ecComponentType::Button, pair.first.substr(1), this->toWidgetInterface(), this);
         }
-        else if (sCheckType.compare("type: Im") == 0)
+        // vuchu: Currently, Image and Label widget are cheated as the same
+        else if (sCheckType.compare("type: Im") == 0 || sCheckType.compare("type: La") == 0)
         {
-            child = g_ModBusCreator->createComponent(ecComponentType::Image, pair.first.substr(1), this->toWidgetInterface());
+            child = g_ModBusCreator->createComponent(ecComponentType::Image, pair.first.substr(1), this->toWidgetInterface(), this);
         }
-        else if (sCheckType.compare("type: La") == 0)
-        {
-            MODBUSLOG_INFO("Label widget is not supported yet!");
-        }
+        //else if (sCheckType.compare("type: La") == 0)
+        //{
+        //    MODBUSLOG_INFO("Label widget is not supported yet!");
+        //}
         else if (sCheckType.compare("type: Te") == 0)
         {
             MODBUSLOG_INFO("TextField widget is not supported yet!");
@@ -70,7 +72,27 @@ bool WidgetBase::makeChildList(CSS_MAP& _cssMap)
 
 bool WidgetBase::initChilds()
 {
-    return true;
+    bool bRtn = true;
+    if (m_childs.empty())
+    {
+        MODBUSLOG_INFO("%s: %s dose not have any child!", ModBusEnumDeclare::getInstance()->convertToComponentTypeString(m_type).c_str(), m_id.c_str());
+    }
+    else
+    {
+        for (auto pChild : m_childs)
+        {
+            CSS_MAP childMap = m_pFormatHelper->getCSSMap();
+            std::string sCSSStyle = childMap[std::string(".").append(pChild->m_id)];
+            if (!pChild->onInitialize(sCSSStyle))
+            {
+                MODBUSLOG_ERROR("Failed to init component: %s", pChild->m_id);
+                bRtn = false;
+                break;
+            }
+        }
+    }
+
+    return bRtn;
 }
 
 MOD_ERROR WidgetBase::getFormat(stComponentFormat& _format)
@@ -206,7 +228,7 @@ void WidgetBase::setType(const ecComponentType& _type)
     }
 }
 
-bool WidgetBase::setLayout()
+bool WidgetBase::applyLayout()
 {
     if (!m_pFormatHelper)
     {

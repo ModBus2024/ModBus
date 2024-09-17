@@ -6,7 +6,7 @@ class MOD_API ModBusButton : public QPushButton, public WidgetBase
     Q_OBJECT
 
 public:
-	ModBusButton(QWidget* parent = nullptr, const std::string& _id = "");
+	ModBusButton(QWidget* parent = nullptr, WidgetBase* _ref = nullptr, const std::string& _id = "");
 	virtual ~ModBusButton() = default;
 
     virtual bool onInitialize(const std::string&) override;

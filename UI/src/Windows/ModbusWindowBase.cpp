@@ -13,7 +13,7 @@ extern IModBusCreator* g_ModBusCreator;
 
 ModBusWindowBase::ModBusWindowBase(QWidget* parent, const std::string& _id) :
 	QMainWindow(parent),
-	WidgetBase(_id),
+	WidgetBase(nullptr, _id),
 	ui(new Ui::MainWindow)
 {
 	ui->setupUi(this);
@@ -67,7 +67,7 @@ bool ModBusWindowBase::onInitialize(const std::string& _cssPath)
 	}
 
 	// Move main window to center of screen after booting process
-	centerComponent(this);
+	centerComponent();
 
 	return true;
 }
