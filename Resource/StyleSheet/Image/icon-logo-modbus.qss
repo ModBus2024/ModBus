@@ -1,6 +1,8 @@
 QFrame {
-	border-image: url(DEFAULT) 0 0 0 0 stretch stretch;
+	background-image: url(DEFAULT);
 	border: none;
+	background-repeat: no-repeat;
+	background-position: center;
 	min-width: 36px;
 	max-width: 36px;
 	min-height: 36px;

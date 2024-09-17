@@ -87,8 +87,8 @@
 			type: Button;
 			width: 768px;
 			height: 252px;
-			move: 40 88;
-			qssUrl: Button/button-connect-TCP.qss;
+			move: 40 372;
+			qssUrl: Button/button-connect-Serial.qss;
 		}
 	}
 	.button-connect-TCP
@@ -98,8 +98,8 @@
 			type: Button;
 			width: 768px;
 			height: 252px;
-			move: 40 372;
-			qssUrl: Button/button-connect-Serial.qss;
+			move: 40 88;
+			qssUrl: Button/button-connect-TCP.qss;
 		}
 	}
 	.label-choose-connecting-method
