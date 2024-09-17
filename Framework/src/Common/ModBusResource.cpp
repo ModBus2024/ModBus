@@ -2,6 +2,7 @@
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusDef.h>
 #include<Common/ModBusEnumDeclare.h>
+#include<Common/SharedData.h>
 
 ModBusResource* ModBusResource::m_pInstance = nullptr;
 
@@ -42,8 +43,7 @@ MOD_ERROR ModBusResource::getImagePath(const std::string& _componentName, const 
 	if (ecComponentType::None != _componentType || ecComponentType::MAX != _componentType)
 	{
 		// Get path to StyleSheet folder
-		std::string sImagePath = m_Resource_Path.append("\\") \
-												.append("Image\\");
+		std::string sImagePath = m_Resource_Path + "\\" + "Image\\";
 
 		// Get Widget type as string
 		std::string sWidgetType = ModBusEnumDeclare::getInstance()->convertToComponentTypeString(_componentType);
@@ -56,15 +56,18 @@ MOD_ERROR ModBusResource::getImagePath(const std::string& _componentName, const 
 					   .append("\\").append(_componentName.c_str())\
 					   .append("\\");
 
-			_stateArr[eState::DEFAULT] = sCommonPath.append(_componentName.c_str()).append("-default").append(PNG_EXTEND.c_str());
+			COMOD_ALGORITHM_COMMON_REPLACESUBSTRING pReplaceStr = ModBusSharedData::getInstance()->getReplaceSubString();
+			pReplaceStr(sCommonPath, "\\", "/");
+
+			_stateArr[eState::DEFAULT] = sCommonPath + _componentName.c_str() + "-default" + PNG_EXTEND;
 
 			// If Widget is a Button, need to add full state
 			if (ecComponentType::Button == _componentType)
 			{
-				_stateArr[eState::HOVER] = sCommonPath.append(_componentName.c_str()).append("-hover").append(PNG_EXTEND.c_str());
-				_stateArr[eState::PRESSED] = sCommonPath.append(_componentName.c_str()).append("-pressed").append(PNG_EXTEND.c_str());
-				_stateArr[eState::LOADING] = sCommonPath.append(_componentName.c_str()).append("-loading").append(PNG_EXTEND.c_str());
-				_stateArr[eState::DISABLE] = sCommonPath.append(_componentName.c_str()).append("-disable").append(PNG_EXTEND.c_str());
+				_stateArr[eState::HOVER] = sCommonPath + _componentName.c_str() + "-hover" + PNG_EXTEND;
+				_stateArr[eState::PRESSED] = sCommonPath + _componentName.c_str() + "-pressed" + PNG_EXTEND;
+				_stateArr[eState::LOADING] = sCommonPath + _componentName.c_str() + "-loading" + PNG_EXTEND;
+				_stateArr[eState::DISABLE] = sCommonPath + _componentName.c_str() + "-disable" + PNG_EXTEND;
 			}
 		}
 		else
@@ -99,8 +102,7 @@ MOD_ERROR ModBusResource::getStylePath(const std::string& _componentName, const 
 	sWidgetType = (sWidgetType.compare("Label") == 0) ? "Image" : sWidgetType;
 
 	// Get path to StyleSheet folder
-	std::string sStyleSheetPath = m_Resource_Path.append("\\") \
-												 .append("StyleSheet\\");
+	std::string sStyleSheetPath = m_Resource_Path + "\\" + "StyleSheet\\";
 
 	// Make full path to CSS file
 	_path.append(sStyleSheetPath.c_str()) \

@@ -22,6 +22,6 @@ public:
 	// virtual ModBusDevice* createModBusDevice() override;
 	// virtual void destroyModBusDevice() override;
 
-	virtual WidgetBase *createComponent(const ecComponentType &, const std::string &, QWidget *) override;
+	virtual WidgetBase *createComponent(const ecComponentType &, const std::string &, QWidget *, WidgetBase*) override;
 	virtual void destroyComponent(WidgetBase *) override;
 };

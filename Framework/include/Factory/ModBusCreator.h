@@ -31,7 +31,7 @@ public:
 	// virtual ModBusDevice* createModBusDevice() = 0;
 	// virtual void destroyModBusDevice() = 0;
 
-	virtual WidgetBase *createComponent(const ecComponentType &, const std::string &, QWidget *) = 0;
+	virtual WidgetBase *createComponent(const ecComponentType &, const std::string &, QWidget *, WidgetBase*) = 0;
 	virtual void destroyComponent(WidgetBase *) = 0;
 
 protected:

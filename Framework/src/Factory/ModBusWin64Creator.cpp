@@ -73,7 +73,7 @@ void ModBusWin64Creator::destroyModBusMethod(ModBusMethod *_method)
 	}
 }
 
-WidgetBase *ModBusWin64Creator::createComponent(const ecComponentType &_type, const std::string &_id, QWidget *_parent)
+WidgetBase *ModBusWin64Creator::createComponent(const ecComponentType &_type, const std::string &_id, QWidget *_parent, WidgetBase* _ref)
 {
 	WidgetBase *component = nullptr;
 	if (!_parent || ecComponentType::None == _type)
@@ -85,7 +85,7 @@ WidgetBase *ModBusWin64Creator::createComponent(const ecComponentType &_type, co
 	switch (_type)
 	{
 	case ecComponentType::Button:
-		component = new ModBusButton(_parent, _id);
+		component = new ModBusButton(_parent, _ref, _id);
 		break;
 	case ecComponentType::Label:
 		MODBUSLOG_INFO("Label component type is not supported yet!");
@@ -94,13 +94,13 @@ WidgetBase *ModBusWin64Creator::createComponent(const ecComponentType &_type, co
 		MODBUSLOG_INFO("Normal button component type is not supported yet!");
 		break;
 	case ecComponentType::Frame:
-		component = new ModBusFrame(_parent, _id);
+		component = new ModBusFrame(_parent, _ref, _id);
 		break;
 	case ecComponentType::Window:
 		MODBUSLOG_INFO("Window component type is not supported yet!");
 		break;
 	case ecComponentType::Image:
-		component = new ModBusImage(_parent, _id);
+		component = new ModBusImage(_parent, _ref, _id);
 		break;
 	default:
 		MODBUSLOG_ERROR("Invalid component type!");
