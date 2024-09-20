@@ -601,7 +601,19 @@ void ModBus_Circular_Doubly_LinkedList<T>::mergeByLink(ModBus_Node<T>** _headNod
 
 	// For each list merged, point last node to head node.
 	ModBus_Node<T>* pivot = bLeftRemaining ? pLeftPivot : pRightPivot;
-	currentNode->m_next = bLeftRemaining ? _leftArr : _rightArr;
+	
+	
+	if (bLeftRemaining)
+	{
+		currentNode->m_next = _leftArr;
+		_leftArr->m_prev = currentNode;
+	}
+	else
+	{
+		currentNode->m_next = _rightArr;
+		_rightArr->m_prev = currentNode;
+	}
+
 	if (currentNode->m_next)
 	{
 		currentNode = currentNode->m_next;
@@ -651,9 +663,10 @@ void ModBus_Circular_Doubly_LinkedList<T>::split(ModBus_Node<T>* _headNode, ModB
 		iter = iter->m_next;
 	}
 	iter->m_next = *_rightArr;
+	(*_rightArr)->m_prev = iter;
 	pTemp->m_next = _headNode;
-	_headNode->m_prev = iter;
-	(*_rightArr)->m_prev = pTemp;
+	_headNode->m_prev = pTemp;
+	
 }
 
 template <typename T>
