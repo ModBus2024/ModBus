@@ -1,0 +1,5 @@
+QFrame
+{
+	background-color: #121212;
+	border: none;
+}

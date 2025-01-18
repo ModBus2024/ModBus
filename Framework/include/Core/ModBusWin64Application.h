@@ -22,5 +22,5 @@ protected:
 	virtual void onFinalizePlatform() override;
 
 private:
-	ModBusMainWindow* m_mainWindow;
+	ModBusWindowBase* m_mainWindow;
 };

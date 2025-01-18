@@ -7,20 +7,17 @@ namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
 
 class ModBusUIDrawHelper;
-class ModBusMainWindow : public ModBusWindowBase
+class MOD_API ModBusMainWindow : public ModBusWindowBase
 {
 public:
-    ModBusMainWindow(QWidget *parent = nullptr);
-    virtual ~ModBusMainWindow();
+    ModBusMainWindow(QWidget *parent = nullptr, const std::string& _id="");
+    virtual ~ModBusMainWindow() = default;
 
     bool onInitialize() override;
     void onUpdate() override;
     void onFinalize() override;
+    void onShow() override;
 
 protected:
-    void centerWindow();
     void keyPressEvent(QKeyEvent* event) override;
-
-private:
-    ModBusUIDrawHelper* m_pDrawHelper;
 };

@@ -1,0 +1,116 @@
+.main {
+	width: 1080px;
+	height: 768px;
+}
+
+.frame-top-header {
+	.main 
+	{
+		type: Frame;
+		width: 1080px;
+		height: 36px;
+		move: 0 0;
+		qssUrl: Frame/frame-top-header.qss;
+	}
+	.button-minimize-window
+	{
+		.main
+		{
+			type: Button;
+			width: 48px;
+			height: 36px;
+			move: 984 0;
+			qssUrl: Button/button-minimize-window.qss;
+		}
+	}
+	.button-shut-down
+	{
+		.main
+		{
+			type: Button;
+			width: 48px;
+			height: 36px;
+			move: 1032 0;
+			qssUrl: Button/button-shut-down.qss;
+		}
+	}
+}
+
+.frame-option
+{
+	.main 
+	{
+		type: Frame;
+		width: 232px;
+		height: 732px;
+		move: 0 36;
+		qssUrl: Frame/frame-option.qss;
+	}
+	.icon-logo-modbus
+	{
+		.main
+		{
+			type: Image;
+			width: 36px;
+			height: 36px;
+			move: 28 20;
+			qssUrl: Image/icon-logo-modbus.qss;
+		}
+	}
+	.icon-text-modbus
+	{
+		.main
+		{
+			type: Image;
+			width: 98px;
+			height: 36px;
+			move: 68 20;
+			qssUrl: Image/icon-text-modbus.qss;
+		}
+	}
+}
+
+.frame-main-content
+{
+	.main
+	{
+		type: Frame;
+		width: 848px;
+		height: 732px;
+		move: 232 36;
+		qssUrl: Frame/frame-main-content.qss;
+	}
+	.button-connect-Serial
+	{
+		.main
+		{
+			type: Button;
+			width: 768px;
+			height: 252px;
+			move: 40 372;
+			qssUrl: Button/button-connect-Serial.qss;
+		}
+	}
+	.button-connect-TCP
+	{
+		.main
+		{
+			type: Button;
+			width: 768px;
+			height: 252px;
+			move: 40 88;
+			qssUrl: Button/button-connect-TCP.qss;
+		}
+	}
+	.label-choose-connecting-method
+	{
+		.main
+		{
+			type: Label;
+			width: 332px;
+			height: 28px;
+			move: 40 28;
+			qssUrl: Image/label-choose-connecting-method.qss;
+		}
+	}
+}

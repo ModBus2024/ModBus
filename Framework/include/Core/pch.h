@@ -15,6 +15,8 @@
 #include<algorithm>
 #include<limits>
 #include<fstream>
+#include<math.h>
+#include<regex>
 
 // CXX container
 #include<vector>
@@ -30,15 +32,31 @@
 
 // Qt framework
 #include<QApplication>
+#include<QGraphicsEffect>
+#include<QGraphicsRotation>
+#include<QMatrix4x4>
 #include<QDebug>
 #include<QMainWindow>
 #include<QThread>
 #include<QDir>
 #include<QTimer>
-#include<QEventLoop>
-#include<QKeyEvent>
 #include<QPainter>
 #include<QPen>
+#include<QFile>
+#include<QFrame>
+#include<QPushButton>
+#include<QTextStream>
+#include<QGraphicsBlurEffect>
+#include<QRegularExpression>
+#include<QVBoxLayout>
+#include<QHBoxLayout>
+#include<QGridLayout>
+#include<QFormLayout>
+
+// Qt Events
+#include<QEventLoop>
+#include<QKeyEvent>
+#include<QMouseEvent>
 
 //Function libraries
 #include<stdio.h>
@@ -76,9 +94,9 @@
 
 // Static assert macro
 #if defined(__clang__) || defined(__gcc__)
-	#define MOD_RUNTIME_ASSERT _Static_assert
+	#define MOD_STATIC_ASSERT _Static_assert
 #else
-	#define MOD_RUNTIME_ASSERT static_assert
+	#define MOD_STATIC_ASSERT static_assert
 #endif
 
 // Inline macro

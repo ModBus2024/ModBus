@@ -1,55 +1,74 @@
 #include<Windows/ModBusMainWindow.h>
 #include<Event/ModBusEventHandler.h>
 #include<Event/ModBusMethodEvent.h>
-#include<Helper/ModBusUIDrawHelper.h>
+#include<Helper/ModBusUIFormatHelper.h>
 #include<Common/ModBusLoggerDef.h>
+#include<Common/ModBusResource.h>
 
-ModBusMainWindow::ModBusMainWindow(QWidget *parent) :
-	ModBusWindowBase(parent),
-	m_pDrawHelper(nullptr)
+ModBusMainWindow::ModBusMainWindow(QWidget* parent, const std::string& _id) :
+	ModBusWindowBase(parent, _id)
 {
+
 }
 
 bool ModBusMainWindow::onInitialize()
 {
-	if (!m_pDrawHelper)
+	#pragma region Setup Format Helper
+	/* Format Helper Setup Start */
+	m_pFormatHelper = new ModBusUIFormatHelper(this,  this);
+	if (!m_pFormatHelper)
 	{
-		m_pDrawHelper = new ModBusUIDrawHelper(this);
-		if (!m_pDrawHelper)
-		{
-			MODBUSLOG_ERROR("Failed to create draw helper!");
-			return false;
-		}
+		MODBUSLOG_ERROR("Failed to create format helper!");
+		return false;
 	}
 
-	if (!m_pDrawHelper->onInitialize())
+	std::string sCSSPath = "";
+	ModBusResource::getInstance()->getStylePath(m_id, m_type, sCSSPath);
+
+	if (!m_pFormatHelper->onInitialize(sCSSPath))
 	{
-		MODBUSLOG_ERROR("Failed to init draw helper!");
+		MODBUSLOG_ERROR("Failed to init format helper!");
+		return false;
+	}
+	/* Format Helper Setup Finished */
+	#pragma endregion
+
+	CSS_MAP cssMap = m_pFormatHelper->getCSSMap();
+	if (cssMap.size() == 0)
+	{
+		MODBUSLOG_ERROR("CSS Map is empty or failed to get!");
+		return false;
+	}
+
+	/* Collect all component that is child of main window */
+	if (!makeChildList(cssMap))
+	{
+		MODBUSLOG_ERROR("Failed to get child list!");
+		return false;
+	}
+
+	if (!initChilds())
+	{
+		MODBUSLOG_ERROR("Failed to init childs!");
 		return false;
 	}
 
 	// Move main window to center of screen after booting process
-	centerWindow();
+	centerComponent(this);
 	
 	return true;
 }
 
 void ModBusMainWindow::onUpdate()
 {
-	m_pDrawHelper->onUpdate();
+	// vuchu
+	// Will be impl later...	
 }
 
 void ModBusMainWindow::onFinalize()
 {
-	MOD_FREE_MEMORY(m_pDrawHelper)
-}
-
-void ModBusMainWindow::centerWindow()
-{
-	QRect screenGeometry = QGuiApplication::primaryScreen()->geometry();
-	int x = (screenGeometry.width() - width()) / 2;
-	int y = (screenGeometry.height() - height()) / 2;
-	move(x, y);
+	MOD_FREE_MEMORY(m_pFormatHelper)
+	MOD_FREE_MEMORY(ui)
 }
 
 void ModBusMainWindow::keyPressEvent(QKeyEvent* event)
@@ -65,12 +84,7 @@ void ModBusMainWindow::keyPressEvent(QKeyEvent* event)
 	}
 }
 
-ModBusMainWindow::~ModBusMainWindow()
+void ModBusMainWindow::onShow()
 {
-    if (ui)
-    {
-        delete ui;
-        ui = nullptr;
-    }
+	this->show();
 }
-

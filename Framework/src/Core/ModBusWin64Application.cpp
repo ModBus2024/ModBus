@@ -6,9 +6,8 @@
 #include<Event/ModBusMethodEvent.h>
 #include<Common/ModBusEnumDeclare.h>
 #include<Common/ModBusDef.h>
-#include<Common/SharedData.h>
 #include<Common/ModBusLoggerDef.h>
-#include<Helper/ModBusUIDrawHelper.h>
+#include<Common/ModBusResource.h>
 
 ModBusWin64Application::ModBusWin64Application(int _argc, char** _argv) :
 	ModBusApplication(_argc, _argv)
@@ -55,9 +54,10 @@ bool ModBusWin64Application::onInitialize()
 		return false;
 	}
 
-	m_mainWindow = new ModBusMainWindow();
-	m_mainWindow->resize(MAIN_WINDOW_WIDTH, MAIN_WINDOW_HEIGHT);
-	if (!m_mainWindow->onInitialize())
+	m_mainWindow = new ModBusMainWindow(nullptr, "main-window");
+	std::string sCSSPath = "";
+	(void)ModBusResource::getInstance()->getStylePath(m_mainWindow->getId(), m_mainWindow->getType(), sCSSPath);
+	if (!m_mainWindow->onInitialize(sCSSPath))
 	{
 		MODBUSLOG_ERROR ("Failed to init main window!");
 		return false;
@@ -122,6 +122,6 @@ void ModBusWin64Application::mainLoop()
 int ModBusWin64Application::runMainLoop()
 {
 	ModBusTimer::getInstance()->m_timer.start(MODBUS_MAIN_DELAYTIME);
-	m_mainWindow->show();
+	m_mainWindow->onShow();
 	return exec();
 }

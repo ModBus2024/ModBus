@@ -1,0 +1,35 @@
+QPushButton
+{
+	background-image: url(DEFAULT);
+	border: none;
+	background-repeat: no-repeat;
+	background-position: center;
+	min-width: 48px;
+	max-width: 48px;
+	min-height: 36px;
+	max-height: 36px;
+}
+
+QPushButton:hover
+{
+	background-image: url(HOVER);
+	border: none;
+	background-repeat: no-repeat;
+	background-position: center;
+	min-width: 48px;
+	max-width: 48px;
+	min-height: 36px;
+	max-height: 36px;
+}
+
+QPushButton:pressed
+{
+	background-image: url(PRESSED);
+	border: none;
+	background-repeat: no-repeat;
+	background-position: center;
+	min-width: 48px;
+	max-width: 48px;
+	min-height: 36px;
+	max-height: 36px;
+}

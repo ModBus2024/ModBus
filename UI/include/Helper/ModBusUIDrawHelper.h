@@ -1,26 +1,25 @@
 #pragma once
-#include<Helper/ModBusUIHelper.h>
+#include<Helper/Interface/ModBusUIHelper.h>
 
 class ModBusUIDrawHelper : public ModBusUIHelper
 {
 public:
-	ModBusUIDrawHelper(QWidget* parent = nullptr);
+	ModBusUIDrawHelper(QWidget* _target = nullptr, WidgetBase* _ref = nullptr);
 	virtual ~ModBusUIDrawHelper() = default;
 
-	virtual bool onInitialize() override;
-	virtual void onFinalize() override;
-	virtual void onUpdate() override;
+	virtual bool onInitialize(const std::string& _path = "") = 0;
+	virtual void onFinalize() = 0;
+	virtual void onUpdate() = 0;
 
-	MOD_FORCE_INLINE virtual void setPixMap(QPixmap _pixMap);
-	MOD_FORCE_INLINE virtual QPixmap* getPixMap();
-	MOD_FORCE_INLINE virtual void setTarget(QRect _target);
-	MOD_FORCE_INLINE virtual QRect* getTarget();
+	MOD_FORCE_INLINE virtual void setPixMap(QPixmap) = 0;
+	MOD_FORCE_INLINE virtual QPixmap* getPixMap() = 0;
+	MOD_FORCE_INLINE virtual void setTarget(QRect) = 0;
+	MOD_FORCE_INLINE virtual QRect* getTarget() = 0;
 
-protected:
-	void paintEvent(QPaintEvent* event) override;
+public:
+	virtual void onDraw() = 0;
 
 private:
 	QPen* m_pPen;
-	QPixmap* m_pBackground;
 	QRect* m_pTarget;
 };

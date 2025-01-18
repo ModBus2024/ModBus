@@ -35,6 +35,12 @@ bool ModBusEnumDeclare::onInitialize()
 		return false;
 	}
 
+	if (!initializeComponentType())
+	{
+		MODBUSLOG_ERROR ("Failed to init ComponentType's map!");
+		return false;
+	}
+
 	return true;
 }
 
@@ -107,6 +113,51 @@ bool ModBusEnumDeclare::initializeSceneId()
 	return true;
 }
 
+bool ModBusEnumDeclare::initializeComponentType()
+{
+	for (int i = (int)ecComponentType::None; i < (int)ecComponentType::MAX; i++)
+	{
+		ecComponentType type = static_cast<ecComponentType>(i);
+		switch (type)
+		{
+		case ecComponentType::None:
+			m_mapComponentTypeString.emplace(type, "None");
+			m_mapComponentType.emplace("None", type);
+			break;
+		case ecComponentType::Button:
+			m_mapComponentTypeString.emplace(type, "Button");
+			m_mapComponentType.emplace("Button", type);
+			break;
+		case ecComponentType::Label:
+			m_mapComponentTypeString.emplace(type, "Label");
+			m_mapComponentType.emplace("Label", type);
+			break;
+		case ecComponentType::TextField:
+			m_mapComponentTypeString.emplace(type, "TextField");
+			m_mapComponentType.emplace("TextField", type);
+			break;
+		case ecComponentType::Frame:
+			m_mapComponentTypeString.emplace(type, "Frame");
+			m_mapComponentType.emplace("Frame", type);
+			break;
+		case ecComponentType::Window:
+			m_mapComponentTypeString.emplace(type, "Window");
+			m_mapComponentType.emplace("Window", type);
+			break;
+		case ecComponentType::Image:
+			m_mapComponentTypeString.emplace(type, "Image");
+			m_mapComponentType.emplace("Image", type);
+			break;
+		case ecComponentType::MAX:
+			m_mapComponentTypeString.emplace(type, "MAX");
+			m_mapComponentType.emplace("MAX", type);
+			break;
+		default:
+			break;
+		}
+	}
+	return true;
+}
 
 std::string ModBusEnumDeclare::convertToSceneString(const ecSceneId& _sceneId)
 {
@@ -159,4 +210,31 @@ ecMethodId ModBusEnumDeclare::convertToMethodId(const std::string& _methodString
 	
 	MODBUSLOG_ERROR ("MethodString is invalid!");
 	return ecMethodId::None;
+}
+
+
+std::string ModBusEnumDeclare::convertToComponentTypeString(const ecComponentType& _type)
+{
+	auto iter = m_mapComponentTypeString.find(_type);
+
+	if (m_mapComponentTypeString.end() != iter)
+	{
+		return (*iter).second;
+	}
+	
+	MODBUSLOG_ERROR ("ComponentType is invalid!");
+	return "";
+}
+
+ecComponentType ModBusEnumDeclare::convertToComponentType(const std::string& _componentTypeStr)
+{
+	auto iter = m_mapComponentType.find(_componentTypeStr);
+
+	if (m_mapComponentType.end() != iter)
+	{
+		return (*iter).second;
+	}
+	
+	MODBUSLOG_ERROR ("ComponentType string is invalid!");
+	return ecComponentType::None;
 }
