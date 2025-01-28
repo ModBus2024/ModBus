@@ -1,6 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <RCC>
-    <qresource prefix="/Resource">
-        <file>D:/ModBus_Project/ModBus/UI_QML/ModBusMain.qml</file>
+    <qresource prefix="/">
+        <file>ModBusMain.qml</file>
     </qresource>
 </RCC>
