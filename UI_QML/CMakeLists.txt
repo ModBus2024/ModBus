@@ -12,13 +12,16 @@ file(GLOB_RECURSE RESOURCE_FILES ${CMAKE_CURRENT_SOURCE_DIR}/Resource/*)
 set(QRC_FILE ${CMAKE_CURRENT_SOURCE_DIR}/Resource.qrc)
 
 # Open Resource.qrc file
-set(QRC_CONTENT "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
+#set(QRC_CONTENT "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
 set(QRC_CONTENT "${QRC_CONTENT}<RCC>\n")
-set(QRC_CONTENT "${QRC_CONTENT}    <qresource prefix=\"/Resource\">\n")
+set(QRC_CONTENT "${QRC_CONTENT}    <qresource prefix=\"/\">\n")  # Prefix for qrc is "/"
 
 # Refresh all new qml or resource file
 foreach(file ${QML_FILES} ${RESOURCE_FILES})
-    string(APPEND QRC_CONTENT "        <file>${file}</file>\n")
+    # Only get related path instead of full path
+    # Ex: D:/ModBus_Project/ModBus/UI_QML/ModBusMain.qml -> ModBusMain.qml
+    file(RELATIVE_PATH RELATIVE_FILE "${CMAKE_CURRENT_SOURCE_DIR}/" "${file}")
+    string(APPEND QRC_CONTENT "        <file>${RELATIVE_FILE}</file>\n")
 endforeach()
 
 # Close the QRC_CONENT and RCC tags
