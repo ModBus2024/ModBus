@@ -14,7 +14,6 @@
 #define MAIN_WINDOW_HEIGHT 800
 
 /*-------------------- UI definition --------------------*/
-#define CSS_REGEX_RULE R"(([^{}]+)\{([^{}]+)\})" 
 #define CSS_MAP std::unordered_map<std::string, std::string>
 
 #define DEFAULT_STATE_STR "DEFAULT"

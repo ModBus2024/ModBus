@@ -10,20 +10,26 @@ namespace Main
 {
 	std::string getRootPath(char** _argv)
 	{
+		std::string sResult = "";
+#ifndef _QML
+		// If deploy using QtWidget: RootPath should be FullPath to resource file
 		std::string origin(*_argv);
-		std::string result = "";
 		std::string token = "";
 		std::stringstream ss(origin);
 		while (std::getline(ss, token, '\\'))
 		{
-			result += token + "\\";
+			sResult += token + "\\";
 			if ("ModBus" == token)
 			{
 				break;
 			}
 		}
+#else
+		// If deploy using QtQuick: RootPath should be qrc:/
+		sResult = "qrc:/";
+#endif
 
-		return result;
+		return sResult;
 	}
 
 	bool initialize(int _argc, char** _argv)
@@ -79,7 +85,7 @@ namespace Main
 		}
 		else
 		{
-			MODBUSLOG_ERROR ("ModBusMain: Something is wrong in runMainLoop!");
+			MODBUSLOG_ERROR ("ModBusMain: Something is wrong in runMainLoop! Exit Code: %d", nRtn);
 		}
 
 		return nRtn;
