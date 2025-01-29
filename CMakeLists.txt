@@ -6,28 +6,69 @@ set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
-include_directories(
-    ${CMAKE_SOURCE_DIR}/Framework/include
-    ${CMAKE_SOURCE_DIR}/Framework
-    ${CMAKE_SOURCE_DIR}/UI/include
-    ${CMAKE_SOURCE_DIR}/UI
-    ${CMAKE_SOURCE_DIR}/Service/include
-    ${CMAKE_SOURCE_DIR}/Service/
-    ${CMAKE_SOURCE_DIR}/Vendors/include
-    ${CMAKE_SOURCE_DIR}/CoMod/include
-    ${CMAKE_SOURCE_DIR}/CoMod/
-)
+# Turn QML_FLAG ON in case want to build project with QtQuick (Turn OFF if QWidget)
+set(QML_FLAG 1)
 
-file(GLOB_RECURSE UI_SOURCES 
-    ${CMAKE_SOURCE_DIR}/UI/include/*.h
-    ${CMAKE_SOURCE_DIR}/UI/src/*.cpp
-    ${CMAKE_SOURCE_DIR}/UI/src/*.ui
-)
+if (${QML_FLAG} EQUAL 1)
+    #If project implemented using QtQuick (UI: QML - Service: C++)
+    include_directories(
+        ${CMAKE_SOURCE_DIR}/Framework/include
+        ${CMAKE_SOURCE_DIR}/Framework
+        ${CMAKE_SOURCE_DIR}/Service/include
+        ${CMAKE_SOURCE_DIR}/Service/
+        ${CMAKE_SOURCE_DIR}/Vendors/include
+        ${CMAKE_SOURCE_DIR}/CoMod/include
+        ${CMAKE_SOURCE_DIR}/CoMod/
+    )
+else()
+    #If project implemented using QtWidget (UI: C++ - Service: C++)
+    include_directories(
+        ${CMAKE_SOURCE_DIR}/Framework/include
+        ${CMAKE_SOURCE_DIR}/Framework
+        ${CMAKE_SOURCE_DIR}/UI/include
+        ${CMAKE_SOURCE_DIR}/UI
+        ${CMAKE_SOURCE_DIR}/Service/include
+        ${CMAKE_SOURCE_DIR}/Service/
+        ${CMAKE_SOURCE_DIR}/Vendors/include
+        ${CMAKE_SOURCE_DIR}/CoMod/include
+        ${CMAKE_SOURCE_DIR}/CoMod/
+    )
+endif()
+
+if (${QML_FLAG} EQUAL 1)
+    message(STATUS "Included QML files and Resource")
+    file(GLOB_RECURSE UI_SOURCES 
+        ${CMAKE_SOURCE_DIR}/UI_QML/*.qml
+        ${CMAKE_SOURCE_DIR}/UI_QML/Resource/*
+        ${CMAKE_SOURCE_DIR}/UI_QML/*.qrc
+    )
+else()
+    file(GLOB_RECURSE UI_SOURCES 
+        ${CMAKE_SOURCE_DIR}/UI/include/*.h
+        ${CMAKE_SOURCE_DIR}/UI/src/*.cpp
+        ${CMAKE_SOURCE_DIR}/UI/src/*.ui
+    )
+endif()
+
 
 file(GLOB_RECURSE FRAMEWORK_SOURCES 
     ${CMAKE_SOURCE_DIR}/Framework/include/*.h
     ${CMAKE_SOURCE_DIR}/Framework/src/*.cpp
 )
+
+if (${QML_FLAG} EQUAL 1)
+    # Remove Factory/creator for QWidget in case using QtQuick
+    list(REMOVE_ITEM FRAMEWORK_SOURCES
+    "${CMAKE_SOURCE_DIR}/Framework/include/Factory/ModBusWin64Creator.h"
+    "${CMAKE_SOURCE_DIR}/Framework/src/Factory/ModBusWin64Creator.cpp"
+    )
+else()
+    # Remove Factory/creator for QtQuick in case using QWidget
+    list(REMOVE_ITEM FRAMEWORK_SOURCES
+    "${CMAKE_SOURCE_DIR}/Framework/include/Factory/ModBusWin64CreatorQtQuick.h"
+    "${CMAKE_SOURCE_DIR}/Framework/src/Factory/ModBusWin64CreatorQtQuick.cpp"
+    )
+endif()
 
 file(GLOB_RECURSE SERVICE_SOURCES 
     ${CMAKE_SOURCE_DIR}/Service/*.h
@@ -39,12 +80,32 @@ file(GLOB_RECURSE COMOD_SOURCES
     ${CMAKE_SOURCE_DIR}/CoMod/src/*.cpp
 )
 
-find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
+# Find required packets for project
+if (${QML_FLAG} EQUAL 1)
+    message(STATUS "Required to find QtQuick packets")
+    find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Quick QuickControls2)
+    find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Quick QuickControls2)
+else()
+    find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
+    find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
+endif()
 
+# Define flag _QML in case QML_FLAG is ON
+if (${QML_FLAG} EQUAL 1)
+    message(STATUS "Defined flag _QML")
+    add_compile_definitions(_QML)
+endif()
+
+
+# Running all Sub-CMakeLists
 add_subdirectory(Framework)
 add_subdirectory(Service)
-add_subdirectory(UI)
+if (${QML_FLAG} EQUAL 1)
+    message(STATUS "Running Sub-CMakeList UI_QML")
+    add_subdirectory(UI_QML)
+else()
+    add_subdirectory(UI)
+endif()
 add_subdirectory(CoMod)
 
 
@@ -79,7 +140,18 @@ else()
     endif()
 endif()
 
-target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Framework Service UI CoMod)
+if (${QML_FLAG} EQUAL 1)
+    message(STATUS "Linking QML libraries")
+    target_link_libraries(${PROJECT_NAME} PRIVATE
+        Qt${QT_VERSION_MAJOR}::Widgets
+        Qt${QT_VERSION_MAJOR}::Quick
+        Qt${QT_VERSION_MAJOR}::QuickControls2
+        Framework Service CoMod
+    )
+else()
+    target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Framework Service UI CoMod)
+endif()
+
 target_precompile_headers(${PROJECT_NAME} PUBLIC ${CMAKE_SOURCE_DIR}/Framework/include/Core/pch.h)
 
 # Optionally, set the SUBSYSTEM property explicitly (this option will show log on the termial console)

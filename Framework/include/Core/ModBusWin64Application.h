@@ -1,6 +1,9 @@
 #pragma once
 #include<Core/ModBusApplication.h>
+
+#ifndef _QML
 #include<Windows/ModBusMainWindow.h>
+#endif
 
 class MOD_API ModBusWin64Application : public ModBusApplication
 {
@@ -22,5 +25,9 @@ protected:
 	virtual void onFinalizePlatform() override;
 
 private:
-	ModBusWindowBase* m_mainWindow;
+#ifndef _QML
+	ModBusWindowBase* m_mainWindow{ nullptr };
+#else
+	QQmlApplicationEngine* m_pEngine{ nullptr };
+#endif
 };

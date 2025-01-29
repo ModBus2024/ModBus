@@ -3,16 +3,17 @@
 #include<Core/ModBusWin64Screen.h>
 #include<Timer/ModBusTimer.h>
 #include<Event/ModBusEventHandler.h>
+#include<Factory/ModBusCreator.h>
 #include<Event/ModBusMethodEvent.h>
 #include<Common/ModBusEnumDeclare.h>
 #include<Common/ModBusDef.h>
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusResource.h>
+#include<Common/SharedData.h>
 
 ModBusWin64Application::ModBusWin64Application(int _argc, char** _argv) :
 	ModBusApplication(_argc, _argv)
 {
-	m_mainWindow = nullptr;
 }
 
 bool ModBusWin64Application::onInitialize()
@@ -54,6 +55,8 @@ bool ModBusWin64Application::onInitialize()
 		return false;
 	}
 
+#ifndef _QML
+	// Create + Init MainWindow through QWidget
 	m_mainWindow = new ModBusMainWindow(nullptr, "main-window");
 	std::string sCSSPath = "";
 	(void)ModBusResource::getInstance()->getStylePath(m_mainWindow->getId(), m_mainWindow->getType(), sCSSPath);
@@ -62,6 +65,28 @@ bool ModBusWin64Application::onInitialize()
 		MODBUSLOG_ERROR ("Failed to init main window!");
 		return false;
 	}
+#else
+	// Create + Init Windows through QtQuick
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+		QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
+#endif
+		// Load QML files (Ex: ModBusMain.qml) through QmlApplicationEngine
+		m_pEngine = new QQmlApplicationEngine();
+		const QUrl url(QStringLiteral("qrc:/ModBusMain.qml"));
+		//qmlRegisterSingletonType(QUrl(QStringLiteral("qrc:/Style.qml")), "Style", 1, 0, "Style");
+		QObject::connect(
+			m_pEngine,
+			&QQmlApplicationEngine::objectCreated,
+			this,
+			[url](QObject* obj, const QUrl& objUrl) {
+				if (!obj && url == objUrl)
+				{
+					QCoreApplication::exit(-1);
+				}
+			},
+			Qt::QueuedConnection);
+		m_pEngine->load(url);
+#endif
 
 	return true;
 }
@@ -91,6 +116,7 @@ void ModBusWin64Application::onFinalize()
 {
 	ModBusEventHandler::getInstance()->onFinalize();
 	this->onFinalizePlatform();
+	MOD_FREE_MEMORY(m_pEngine)
 }
 
 void ModBusWin64Application::onUpdate()
@@ -106,7 +132,11 @@ void ModBusWin64Application::onRendering()
 {
 	// Rendering UI.
 	MODBUSLOG_INFO("Updating UI...");
+#ifndef _QML
 	m_mainWindow->onUpdate();
+#else
+	// Update UI (QtQuick)
+#endif
 }
 
 void ModBusWin64Application::mainLoop()
@@ -122,6 +152,8 @@ void ModBusWin64Application::mainLoop()
 int ModBusWin64Application::runMainLoop()
 {
 	ModBusTimer::getInstance()->m_timer.start(MODBUS_MAIN_DELAYTIME);
+#ifndef _QML
 	m_mainWindow->onShow();
+#endif
 	return exec();
 }
