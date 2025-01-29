@@ -31,6 +31,12 @@
 #include<unordered_map>
 
 // Qt framework
+
+#ifdef _QML
+// QtQuick include
+#include <QQmlApplicationEngine>
+#endif
+
 #include<QApplication>
 #include<QGraphicsEffect>
 #include<QGraphicsRotation>
