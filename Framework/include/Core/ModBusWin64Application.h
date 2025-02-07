@@ -29,5 +29,6 @@ private:
 	ModBusWindowBase* m_mainWindow{ nullptr };
 #else
 	QQmlApplicationEngine* m_pEngine{ nullptr };
+    QQmlContext* m_pContext {nullptr};
 #endif
 };

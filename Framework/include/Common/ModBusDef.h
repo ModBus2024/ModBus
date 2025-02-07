@@ -56,31 +56,72 @@ struct stChildInfo
 	}
 };
 
+#ifndef _QML
 struct stComponentFormat
 {
-	double mWidth;
-	double mHeight;
-	double mMoveX;
-	double mMoveY;
-	QString mStyle;
-	std::string mBackgroundUrl;
-	std::string mQSSUrl;
+    double mWidth;
+    double mHeight;
+    double mMoveX;
+    double mMoveY;
+    std::string mBackground[4];
 
-	stComponentFormat():
-		mWidth(0),
-		mHeight(0),
-		mMoveX(0),
-		mMoveY(0),
-		mStyle(QString()),
-		mBackgroundUrl(""),
-		mQSSUrl("")
-	{
-	}
+    // For Image, Icon
+    std::string mSource;
 
-	~stComponentFormat()
-	{
-	}
+    // For Label
+    std::string mFontFamily{""};
+    std::string mFontSize{""};
+    std::string mFontStyle{""};
+    std::string mFontWeight{""};
+    std::string mLineHeight{""};
+    std::string mText{""};
+    std::string mColor{""};
+
+    stComponentFormat():
+        mWidth(0),
+        mHeight(0),
+        mMoveX(0),
+        mMoveY(0),
+        mSource("")
+    {
+    }
+
+    ~stComponentFormat()
+    {
+    }
 };
+
+#else
+struct stComponentFormat
+{
+    QString mWidth{""};
+    QString mHeight{""};
+    QString mMoveX{""};
+    QString mMoveY{""};
+    QString mBackground[4];
+
+    // For Image, Icon
+    QString mSource{""};
+
+    // For Label
+    QString mFontFamily{""};
+    QString mFontSize{""};
+    QString mFontStyle{""};
+    QString mFontWeight{""};
+    QString mLineHeight{""};
+    QString mText{""};
+    QString mColor{""};
+
+    stComponentFormat()
+    {
+    }
+
+    ~stComponentFormat()
+    {
+    }
+};
+
+#endif
 
 enum class ecComponentType
 {

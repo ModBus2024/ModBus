@@ -19,6 +19,7 @@ if (${QML_FLAG} EQUAL 1)
         ${CMAKE_SOURCE_DIR}/Vendors/include
         ${CMAKE_SOURCE_DIR}/CoMod/include
         ${CMAKE_SOURCE_DIR}/CoMod/
+        ${CMAKE_SOURCE_DIR}/UI_QML/Helper/include
     )
 else()
     #If project implemented using QtWidget (UI: C++ - Service: C++)
@@ -41,6 +42,8 @@ if (${QML_FLAG} EQUAL 1)
         ${CMAKE_SOURCE_DIR}/UI_QML/*.qml
         ${CMAKE_SOURCE_DIR}/UI_QML/Resource/*
         ${CMAKE_SOURCE_DIR}/UI_QML/*.qrc
+        ${CMAKE_SOURCE_DIR}/UI_QML/*.h
+        ${CMAKE_SOURCE_DIR}/UI_QML/*.cpp
     )
 else()
     file(GLOB_RECURSE UI_SOURCES 
@@ -146,7 +149,7 @@ if (${QML_FLAG} EQUAL 1)
         Qt${QT_VERSION_MAJOR}::Widgets
         Qt${QT_VERSION_MAJOR}::Quick
         Qt${QT_VERSION_MAJOR}::QuickControls2
-        Framework Service CoMod
+        Framework Service UI CoMod
     )
 else()
     target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Framework Service UI CoMod)

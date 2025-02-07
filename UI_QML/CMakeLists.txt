@@ -4,9 +4,17 @@ set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Quick QuickControls2)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Quick QuickControls2)
+
 # Gather all Qml and Resource files
+file(GLOB_RECURSE UI_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp)
 file(GLOB_RECURSE QML_FILES ${CMAKE_CURRENT_SOURCE_DIR}/*.qml)
 file(GLOB_RECURSE RESOURCE_FILES ${CMAKE_CURRENT_SOURCE_DIR}/Resource/*)
+
+add_library(${PROJECT_NAME} STATIC ${UI_SOURCES})
+target_link_libraries(${PROJECT_NAME} PRIVATE Framework)
+target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Quick Qt${QT_VERSION_MAJOR}::QuickControls2)
 
 # Define the .qrc file path
 set(QRC_FILE ${CMAKE_CURRENT_SOURCE_DIR}/Resource.qrc)
