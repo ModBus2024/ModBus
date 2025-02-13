@@ -1,132 +1,110 @@
-.main {
-	background: qrc:/Resource/Image/Background/MainSceneBackground.png;
+.connectMethodScene
+{
+	type: Scene;
+	width: 848px;
+	height: 732px;
+	source: Resource/Image/Background/MainSceneBackground.png;
 }
 
 .button-connect-serial
 {
-	.main
-	{
-		type: Button;
-		width: 768px;
-		height: 252px;
-		move: 40 372;
-		background: qrc:/Resource/Image/Background/MethodButtonBackground-default.png;
-		background-hover: qrc:/Resource/Image/Background/MethodButtonBackground-hover.png;
-	}
-	
-	.label-serial
-	{
-		.main
-		{
-			type: Label;
-			color: #02C78C;
-			font-family: Poppins;
-			font-size: 64px;
-			font-style: normal;
-			font-weight: 600;
-			line-height: 76px;
-			move: 80 50;
-			text: SERIAL;
-		}
-	}
-	
-	.label-connect
-	{
-		.main
-		{
-			type: Label;
-			color: #FFF;
-			font-family: Poppins;
-			font-size: 64px;
-			font-style: normal;
-			font-weight: 600;
-			line-height: 76px;
-			move: 80 126;
-			text: CONNECT;
-		}
-	}
-	
-	.icon-serial
-	{
-		.main
-		{
-			type: Image;
-			width: 198;
-			height: 198;
-			move: 470 27;
-			source: qrc:/Resource/Image/ImageSerial.png;
-		}
-	}
+	type: Button;
+	width: 768px;
+	height: 252px;
+	move: 40 372;
+	source: Resource/Image/Background/MethodButtonBackground-default.png;
+	source-hover: Resource/Image/Background/MethodButtonBackground-hover.png;
 }
-.button-connect-TCP
+
+.label-serial
 {
-	.main
-	{
-		type: Button;
-		width: 768px;
-		height: 252px;
-		move: 40 88;
-		background: qrc:/Resource/Image/Background/MethodButtonBackground-default.png;
-		background-hover: qrc:/Resource/Image/Background/MethodButtonBackground-hover.png;
-	}
-	
-	.label-tcp
-	{
-		.main
-		{
-			type: Label;
-			color: #02C78C;
-			font-family: Poppins;
-			font-size: 64px;
-			font-style: normal;
-			font-weight: 600;
-			line-height: 76px;
-			move: 80 50;
-			text: TCP;
-		}
-	}
-	
-	.label-connect
-	{
-		.main
-		{
-			type: Label;
-			color: #FFF;
-			font-family: Poppins;
-			font-size: 64px;
-			font-style: normal;
-			font-weight: 600;
-			line-height: 76px;
-			move: 80 126;
-			text: CONNECT;
-		}
-	}
-	
-	.icon-wifi
-	{
-		.main
-		{
-			type: Image;
-			width: 198;
-			height: 198;
-			move: 470 27;
-			source: qrc:/Resource/Image/ImageWifi.png;
-		}
-	}
+	type: Label;
+	color: #02C78C;
+	font-family: Poppins;
+	font-size: 64px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 76px;
+	move: 80 50;
+	text: SERIAL;
+}
+
+.label-connect
+{
+	type: Label;
+	color: #FFF;
+	font-family: Poppins;
+	font-size: 64px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 76px;
+	move: 80 126;
+	text: CONNECT;
+}
+
+.icon-serial
+{
+	type: Image;
+	width: 198;
+	height: 198;
+	move: 470 27;
+	source: Resource/Image/ImageSerial.png;
+}
+
+.buttonConnectTCP
+{
+	type: Button;
+	width: 768px;
+	height: 252px;
+	move: 40 88;
+	source: Resource/Image/Button/button-connect-TCP-default.png;
+	source-hover: Resource/Image/Button/button-connect-TCP-hover.png;
+}
+
+.label-tcp
+{
+	type: Label;
+	color: #02C78C;
+	font-family: Poppins;
+	font-size: 64px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 76px;
+	move: 80 50;
+	text: TCP;
+}
+
+.label-connect
+{
+	type: Label;
+	color: #FFF;
+	font-family: Poppins;
+	font-size: 64px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 76px;
+	move: 80 126;
+	text: CONNECT;
+}
+
+.icon-wifi
+{
+	type: Image;
+	width: 198;
+	height: 198;
+	move: 470 27;
+	source: Resource/Image/ImageWifi.png;
 }
 
 .label-choose-connecting-method
 {
-	.main
-	{
-		type: Label;
-		color: #FFF;
-		font-family: Poppins;
-		font-size: 20px;
-		font-style: normal;
-		font-weight: 500;
-		line-height: 28px;
-		move: 40 28;
-		text: Choose your connecting method;
-	}
+	type: Label;
+	color: #FFF;
+	font-family: Poppins;
+	font-size: 20px;
+	font-style: normal;
+	font-weight: 500;
+	line-height: 28px;
+	move: 40 28;
+	text: Choose your connecting method;
 }
