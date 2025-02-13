@@ -5,7 +5,36 @@ struct stComponentFormat;
 class MOD_API ModBusUIFormatHelper : public ModBusUIHelper
 {
     Q_OBJECT
+
 public:
+    enum PropertyIndex
+    {
+        X,
+        Y,
+        Width,
+        Height,
+        Source,
+        FontFamily,
+        FontSize,
+        FontStyle,
+        FontWeight,
+        LineHeight,
+        Text,
+        Color
+    };
+
+    enum State
+    {
+        DEFAULT,
+        HOVER,
+        PRESSED,
+        LOADING,
+        DISABLE
+    };
+
+    Q_ENUM(PropertyIndex)
+    Q_ENUM(State)
+
     ModBusUIFormatHelper(QObject* parent = nullptr);
 	virtual ~ModBusUIFormatHelper() = default;
 
@@ -13,16 +42,26 @@ public:
 	virtual void onFinalize() override;
 	virtual void onUpdate() override;
 
+    // Read + Load properties stored in _filePath (.css)
+    bool loadProperty(const std::string&);
     CSS_MAP getCSSMap() const;
 
+    /*
+     * This method is available in QML -> Used to get property of specified component
+     * @param _componentId: Component's id that want to collect property
+     * @param _propId: Property Index that want to collect (Ex: X, Y, FontFamily, Text, ...)
+     * @param _state: State of component (Only need with property 'Source)
+     *                  -> With property "Source", there is 5 state (DEFAULT, HOVER, PRESSED, LOADING, DISSABLED)
+    */
+    Q_INVOKABLE QString getValue(const QString& _componentId, const int& _propId, const int& _state=DEFAULT);
+
 protected:
-	bool loadCSSMap(const std::string&);
+    bool loadCSSMap(const std::string&);
 	void setTargetFormat(const std::vector<std::string>&);
 
 protected:
 	CSS_MAP m_cssMap;
     stComponentFormat m_format;
-    std::string m_mainStyle;
 
     // File controls
 	QFile* m_pCSSFile;
@@ -30,7 +69,9 @@ protected:
 
     // Supported APIs
 	COMOD_ALGORITHM_COMMON_SPLITSTRING splitStringFunc;
-	COMOD_ALGORITHM_COMMON_REPLACESUBSTRING replaceSubStringFunc;
-	COMOD_ALGORITHM_COMMON_ANGLETOCOORDINATE angleToCoordinateFunc;
+    COMOD_ALGORITHM_COMMON_REPLACESUBSTRING replaceSubStringFunc;
 	COMOD_ALGORITHM_COMMON_STRINGTONUMBER stringToNumberFunc;
+
+    // Maping component's id with its own property
+    PROPERTY_MAP m_propertyMap;
 };
