@@ -33,7 +33,7 @@ bool ModBusResource::onInitialize(const std::string& _rootPath)
 
 	m_Resource_Path = _rootPath + "Resource";
 #else
-    m_Resource_Path = "qrc:/Resource";
+    m_Resource_Path = ":/Resource";
 #endif
 
 	return true;

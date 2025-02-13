@@ -14,7 +14,9 @@
 #define MAIN_WINDOW_HEIGHT 800
 
 /*-------------------- UI definition --------------------*/
+struct stComponentFormat;
 #define CSS_MAP std::unordered_map<std::string, std::string>
+#define PROPERTY_MAP std::unordered_map<QString, stComponentFormat>
 
 #define DEFAULT_STATE_STR "DEFAULT"
 #define HOVER_STATE_STR "HOVER"
@@ -98,10 +100,9 @@ struct stComponentFormat
     QString mHeight{""};
     QString mMoveX{""};
     QString mMoveY{""};
-    QString mBackground[4];
 
     // For Image, Icon
-    QString mSource{""};
+    QString mSource[4];
 
     // For Label
     QString mFontFamily{""};
@@ -132,6 +133,7 @@ enum class ecComponentType
 	Frame,
 	Window,
 	Image,
+    Scene,
 	MAX
 };
 
@@ -143,6 +145,12 @@ enum eState
 	PRESSED,
 	LOADING,
 	DISABLE
+};
+
+enum class ecHelperType
+{
+    Format = 0,
+    MAX
 };
 
 /*---------------------------------------------------------*/

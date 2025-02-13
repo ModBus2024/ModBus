@@ -24,6 +24,12 @@ protected:
 	virtual bool onInitializePlatform() override;
 	virtual void onFinalizePlatform() override;
 
+    /*
+     * Functions initialize for QtQuick platform
+    */
+    virtual void onRegisterContext();
+    virtual bool onInitQQMLEngine();
+
 private:
 #ifndef _QML
 	ModBusWindowBase* m_mainWindow{ nullptr };

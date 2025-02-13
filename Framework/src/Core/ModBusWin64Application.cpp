@@ -1,15 +1,27 @@
 #include<ModBus.h>
+
+// Framework include
 #include<Core/ModBusWin64Application.h>
 #include<Core/ModBusWin64Screen.h>
-#include<Timer/ModBusTimer.h>
-#include<Event/ModBusEventHandler.h>
 #include<Factory/ModBusCreator.h>
+#include<Event/ModBusEventHandler.h>
 #include<Event/ModBusMethodEvent.h>
+
+// Monitor include
+#include<Timer/ModBusTimer.h>
+
+// Common include
 #include<Common/ModBusEnumDeclare.h>
 #include<Common/ModBusDef.h>
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusResource.h>
 #include<Common/SharedData.h>
+
+#ifdef _QML
+// UI include
+#include<ModBusUILoader.h>
+#include<ModBusUIFormatHelper.h>
+#endif
 
 ModBusWin64Application::ModBusWin64Application(int _argc, char** _argv) :
     ModBusApplication(_argc, _argv)
@@ -49,9 +61,30 @@ bool ModBusWin64Application::onInitialize()
         }
     }
 
+    /*
+     * Init platform
+    */
     if (!this->onInitializePlatform())
     {
         MODBUSLOG_ERROR ("Failed to init Platform!");
+        return false;
+    }
+
+    /*
+     * Init UI Loader
+    */
+    ModBusUILoader* pUILoader = ModBusUILoader::getInstance()->getInstance();
+    if (pUILoader)
+    {
+        if (!pUILoader->onInitialize())
+        {
+            MODBUSLOG_ERROR("Failed to init ModBusUILoader");
+            return false;
+        }
+    }
+    else
+    {
+        MODBUSLOG_ERROR("Failed to created ModBusUILoader Instance");
         return false;
     }
 
@@ -71,29 +104,9 @@ bool ModBusWin64Application::onInitialize()
     QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
 #endif \
     // Load QML files (Ex: ModBusMain.qml) through QML engine
-    m_pEngine = new QQmlApplicationEngine();
-    if (m_pEngine)
+    if (!this->onInitQQMLEngine())
     {
-        // If QML engine was allocated succuessfully -> Register + Load QML components
-        m_pContext = m_pEngine->rootContext();
-        const QUrl url(QStringLiteral("qrc:/ModBusMain.qml"));
-        //qmlRegisterSingletonType(QUrl(QStringLiteral("qrc:/Style.qml")), "Style", 1, 0, "Style");
-        QObject::connect(
-            m_pEngine,
-            &QQmlApplicationEngine::objectCreated,
-            this,
-            [url](QObject* obj, const QUrl& objUrl) {
-                if (!obj && url == objUrl)
-                {
-                    QCoreApplication::exit(-1);
-                }
-            },
-            Qt::QueuedConnection);
-        m_pEngine->load(url);
-    }
-    else
-    {
-        MODBUSLOG_ERROR("Failed to allocated QQmlApplicationEngine");
+        MODBUSLOG_ERROR("Failed to init QQmlApplicationEngine");
         return false;
     }
 
@@ -142,7 +155,7 @@ void ModBusWin64Application::onUpdate()
 void ModBusWin64Application::onRendering()
 {
     // Rendering UI.
-    MODBUSLOG_INFO("Updating UI...");
+//    MODBUSLOG_INFO("Updating UI...");
 #ifndef _QML
     m_mainWindow->onUpdate();
 #else
@@ -167,4 +180,62 @@ int ModBusWin64Application::runMainLoop()
     m_mainWindow->onShow();
 #endif
     return exec();
+}
+
+bool ModBusWin64Application::onInitQQMLEngine()
+{
+    MODBUSLOG_INFO("-- ModBusWin64Application -- onInitQQMLEngine");
+    bool bRtn = true;
+    m_pEngine = new QQmlApplicationEngine();
+    if (m_pEngine)
+    {
+        // Get Root Context pointer
+        m_pContext = m_pEngine->rootContext();
+
+        // Created Url for QML Main File
+        const QUrl url(QStringLiteral("qrc:/ModBusMain.qml"));
+
+        // Register all context need to be available in QML side
+        this->onRegisterContext();
+        // Loaded Main QML file into QQMLEngine after QQMLEngine created object successfully
+        QObject::connect(
+            m_pEngine,
+            &QQmlApplicationEngine::objectCreated,
+            this,
+            [url](QObject* obj, const QUrl& objUrl) {
+                if (!obj && url == objUrl)
+                {
+                    QCoreApplication::exit(-1);
+                }
+            },
+            Qt::QueuedConnection);
+
+        // Load QML Main File
+        m_pEngine->load(url);
+    }
+    else
+    {
+        MODBUSLOG_ERROR("Failed to allocated QQmlApplicationEngine");
+        bRtn = false;
+    }
+
+    return bRtn;
+}
+
+void ModBusWin64Application::onRegisterContext()
+{
+    MODBUSLOG_INFO("-- ModBusWin64Application -- onRegisterContext");
+    /*
+     * Register new SingleTon qml type
+    */
+    qmlRegisterSingletonType(QUrl(QStringLiteral("qrc:/Style.qml")), "Style", 1, 0, "Style");
+
+    QString sErrorMsg = "Cannot create type in QML. Not allowed";
+    qmlRegisterUncreatableType<ModBusUIFormatHelper>("ModBus.FormatHelper", 1, 0, "ModBusUIFormatHelper", sErrorMsg);
+
+    /*
+     * Register C++ class to be used in QML
+    */
+    ModBusUIFormatHelper* pFormatHelper = dynamic_cast<ModBusUIFormatHelper*>(ModBusUILoader::getInstance()->getHelper(ecHelperType::Format));
+    m_pContext->setContextProperty("FormatHelper", pFormatHelper);
 }
