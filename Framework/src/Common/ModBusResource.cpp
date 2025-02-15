@@ -24,18 +24,7 @@ ModBusResource* ModBusResource::getInstance()
 
 bool ModBusResource::onInitialize(const std::string& _rootPath)
 {
-#ifndef _QML
-    if ("" == _rootPath)
-    {
-        MODBUSLOG_ERROR("Root path is empty!");
-        return false;
-    }
-
-	m_Resource_Path = _rootPath + "Resource";
-#else
     m_Resource_Path = ":/Resource";
-#endif
-
 	return true;
 }
 
@@ -53,18 +42,8 @@ MOD_ERROR ModBusResource::getImagePath(const std::string& _componentName, const 
 			// If Widget is a lable then its path is the same as Image Widget
             sWidgetType = (sWidgetType.compare("Label") == 0) ? "Image" : sWidgetType;
 
-#ifndef _QML
-            std::string sImagePath = m_Resource_Path + "\\" + "Image\\";
-			sCommonPath.append(sImagePath.c_str()).append(sWidgetType.c_str())\
-					   .append("\\").append(_componentName.c_str())\
-                       .append("\\");
-
-            COMOD_ALGORITHM_COMMON_REPLACESUBSTRING pReplaceStr = ModBusSharedData::getInstance()->getReplaceSubString();
-            pReplaceStr(sCommonPath, "\\", "/");
-#else
             std::string sImagePath = m_Resource_Path + "/" + "Image/";
             sCommonPath.append(sImagePath.c_str()).append(sWidgetType.c_str()).append("/");
-#endif
 
 			_stateArr[eState::DEFAULT] = sCommonPath + _componentName.c_str() + "-default" + PNG_EXTEND;
 

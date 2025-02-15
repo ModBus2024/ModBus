@@ -32,8 +32,17 @@ public:
         DISABLE
     };
 
+    enum Padding
+    {
+        TOP_PADDING,
+        LEFT_PADDING,
+        DOWN_PADDING,
+        RIGHT_PADDING
+    };
+
     Q_ENUM(PropertyIndex)
     Q_ENUM(State)
+    Q_ENUM(Padding)
 
     ModBusUIFormatHelper(QObject* parent = nullptr);
 	virtual ~ModBusUIFormatHelper() = default;

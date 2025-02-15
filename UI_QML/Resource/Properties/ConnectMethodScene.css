@@ -6,14 +6,14 @@
 	source: Resource/Image/Background/MainSceneBackground.png;
 }
 
-.button-connect-serial
+.buttonConnectSerial
 {
 	type: Button;
 	width: 768px;
 	height: 252px;
 	move: 40 372;
-	source: Resource/Image/Background/MethodButtonBackground-default.png;
-	source-hover: Resource/Image/Background/MethodButtonBackground-hover.png;
+	source: Resource/Image/Background/buttonConnect-default.png;
+	source-hover: Resource/Image/Background/buttonConnect-hover.png;
 }
 
 .label-serial
@@ -57,8 +57,8 @@
 	width: 768px;
 	height: 252px;
 	move: 40 88;
-	source: Resource/Image/Button/button-connect-TCP-default.png;
-	source-hover: Resource/Image/Button/button-connect-TCP-hover.png;
+	source: Resource/Image/Button/buttonConnect-default.png;
+	source-hover: Resource/Image/Button/buttonConnect-hover.png;
 }
 
 .label-tcp

@@ -5,9 +5,10 @@
         <file>Scene/ConnectMethodScene.qml</file>
         <file>Style.qml</file>
         <file>Window/MainWindow.qml</file>
+        <file>Window/WindowBase.qml</file>
         <file>Resource/Image/Background/MainSceneBackground.png</file>
-        <file>Resource/Image/Button/button-connect-TCP-default.png</file>
-        <file>Resource/Image/Button/button-connect-TCP-hover.png</file>
+        <file>Resource/Image/Button/buttonConnect-default.png</file>
+        <file>Resource/Image/Button/buttonConnect-hover.png</file>
         <file>Resource/Properties/ConnectMethodScene.css</file>
     </qresource>
 </RCC>

@@ -17,11 +17,8 @@
 #include<Common/ModBusResource.h>
 #include<Common/SharedData.h>
 
-#ifdef _QML
-// UI include
 #include<ModBusUILoader.h>
 #include<ModBusUIFormatHelper.h>
-#endif
 
 ModBusWin64Application::ModBusWin64Application(int _argc, char** _argv) :
     ModBusApplication(_argc, _argv)
@@ -88,17 +85,6 @@ bool ModBusWin64Application::onInitialize()
         return false;
     }
 
-#ifndef _QML
-    // Create + Init MainWindow through QWidget
-    m_mainWindow = new ModBusMainWindow(nullptr, "main-window");
-    std::string sCSSPath = "";
-    (void)ModBusResource::getInstance()->getStylePath(m_mainWindow->getId(), m_mainWindow->getType(), sCSSPath);
-    if (!m_mainWindow->onInitialize(sCSSPath))
-    {
-        MODBUSLOG_ERROR ("Failed to init main window!");
-        return false;
-    }
-#else
     // Create + Init Windows through QtQuick
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
     QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
@@ -109,8 +95,6 @@ bool ModBusWin64Application::onInitialize()
         MODBUSLOG_ERROR("Failed to init QQmlApplicationEngine");
         return false;
     }
-
-#endif
 
     return true;
 }
@@ -155,12 +139,8 @@ void ModBusWin64Application::onUpdate()
 void ModBusWin64Application::onRendering()
 {
     // Rendering UI.
-//    MODBUSLOG_INFO("Updating UI...");
-#ifndef _QML
-    m_mainWindow->onUpdate();
-#else
+    // MODBUSLOG_INFO("Updating UI...");
     // Update UI (QtQuick)
-#endif
 }
 
 void ModBusWin64Application::mainLoop()
@@ -176,9 +156,6 @@ void ModBusWin64Application::mainLoop()
 int ModBusWin64Application::runMainLoop()
 {
     ModBusTimer::getInstance()->m_timer.start(MODBUS_MAIN_DELAYTIME);
-#ifndef _QML
-    m_mainWindow->onShow();
-#endif
     return exec();
 }
 

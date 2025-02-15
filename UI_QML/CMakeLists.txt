@@ -8,7 +8,7 @@ find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Quick QuickControls2)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Quick QuickControls2)
 
 # Gather all Qml and Resource files
-file(GLOB_RECURSE UI_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp)
+file(GLOB_RECURSE UI_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/Helper/src/*.cpp)
 file(GLOB_RECURSE QML_FILES ${CMAKE_CURRENT_SOURCE_DIR}/*.qml)
 file(GLOB_RECURSE RESOURCE_FILES ${CMAKE_CURRENT_SOURCE_DIR}/Resource/*)
 

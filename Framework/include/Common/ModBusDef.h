@@ -58,42 +58,6 @@ struct stChildInfo
 	}
 };
 
-#ifndef _QML
-struct stComponentFormat
-{
-    double mWidth;
-    double mHeight;
-    double mMoveX;
-    double mMoveY;
-    std::string mBackground[4];
-
-    // For Image, Icon
-    std::string mSource;
-
-    // For Label
-    std::string mFontFamily{""};
-    std::string mFontSize{""};
-    std::string mFontStyle{""};
-    std::string mFontWeight{""};
-    std::string mLineHeight{""};
-    std::string mText{""};
-    std::string mColor{""};
-
-    stComponentFormat():
-        mWidth(0),
-        mHeight(0),
-        mMoveX(0),
-        mMoveY(0),
-        mSource("")
-    {
-    }
-
-    ~stComponentFormat()
-    {
-    }
-};
-
-#else
 struct stComponentFormat
 {
     QString mWidth{""};
@@ -103,6 +67,12 @@ struct stComponentFormat
 
     // For Image, Icon
     QString mSource[4];
+
+	// Padding
+	QString mTopPadding{""};
+	QString mLeftPadding{""};
+	QString mDownPadding{""};
+	QString mRightPadding{""};
 
     // For Label
     QString mFontFamily{""};
@@ -121,8 +91,6 @@ struct stComponentFormat
     {
     }
 };
-
-#endif
 
 enum class ecComponentType
 {

@@ -1,48 +1,59 @@
-import QtQuick 6.0
-import QtQuick.Controls 6.0
+import QtQuick 2.15
+import QtQuick.Controls 2.9
+import QtQuick.Layouts 1.3
+import Style 1.0
 
-Item
+import "../Scene"
+
+WindowBase
 {
-    id: mainWindowId
-    width: 1080
-    height: 768
-    visible: True
+    id: root
 
-    Rectangle
+    // Function to switch scene by focus option index
+    function switchPage(index)
     {
-        id: mainWindow_TopHeaderBarId
-        color: "#121212"
-        width: parent.width
-        height: parent.height / 20
-        anchors
+        switch(index)
         {
-            top: parent.top
+        case 0:
+            sceneLoaderId.sourceComponent = connectMethodSceneId
+            break;
+//        case 1:
+//            settingsLoader.sourceComponent =  displayPage
+//            break;
+//        case 2:
+//            settingsLoader.sourceComponent =  bluetoothPage
+//            break;
+//        case 3:
+//            settingsLoader.sourceComponent =  mytripPage
+//            break;
         }
     }
 
-    Rectangle
+    // Main Screen Area: [ModBus2024][UI] Create MainScreen #24
+    Component
     {
-        id: mainWindow_LeftOptionPanelId
-        color: "#121212"
-        width: parent.width / 5
-        anchors
+        id: connectMethodSceneId
+        ConnectMethodScene
         {
-            top: mainWindow_TopHeaderBarId.bottom
-            bottom: parent.bottom
-            left: parent.left
+
         }
     }
 
-    Rectangle
+    // Loader: Load and change Scene when Option List changed focus
+    Item
     {
-        id: mainWindow_MainScreenId
-        color: "#005642"
-        anchors
+        Layout.fillWidth: true
+        Layout.fillHeight: true
+        StackView
         {
-            left: mainWindow_LeftOptionPanelId.right
-            bottom: parent.bottom
-            top: mainWindow_TopHeaderBarId.bottom
-            right: parent.right
+            id: mainWindowSceneStackViewId
+            anchors.fill: connectMethodSceneId
+            initialItem: Loader
+            {
+                id: sceneLoaderId
+                sourceComponent: connectMethodSceneId
+                onLoaded: item.gModBusStack = mainWindowSceneStackViewId
+            }
         }
     }
 }
