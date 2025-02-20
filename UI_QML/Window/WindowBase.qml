@@ -1,11 +1,13 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.9
 import QtQuick.Window 2.0
+import ModBus.FormatHelper 1.0
+import Style 1.0
 
 ApplicationWindow
 {
-    width: 1080
-    height: 768
+    width: FormatHelper.getWindowSize(0)
+    height: FormatHelper.getWindowSize(1)
     visible: true
 
     // MainBackground Rectangle
@@ -13,11 +15,11 @@ ApplicationWindow
     {
         id: rootContainerRectId
         anchors.fill: parent
-        color: "#121212"
+        color: Style.background_bar
     }
 
     // Hide default top header bar of window
-    flags: Qt.FramelessWindowHint
+//    flags: Qt.FramelessWindowHint
 
     // Center the window in the primary screen (Native env only)
     Component.onCompleted: {

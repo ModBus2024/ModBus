@@ -1,9 +1,14 @@
 .connectMethodScene
 {
 	type: Scene;
-	width: 848px;
-	height: 732px;
+	padding: 36 232 0 0;
 	source: Resource/Image/Background/MainSceneBackground.png;
+}
+
+.connectMethodSceneColumnLayout
+{
+	padding: 28 40 108 40;
+	spacing: 32;
 }
 
 .buttonConnectSerial
@@ -12,8 +17,8 @@
 	width: 768px;
 	height: 252px;
 	move: 40 372;
-	source: Resource/Image/Background/buttonConnect-default.png;
-	source-hover: Resource/Image/Background/buttonConnect-hover.png;
+	source: Resource/Image/Button/buttonConnect-default.png;
+	source-hover: Resource/Image/Button/buttonConnect-hover.png;
 }
 
 .label-serial

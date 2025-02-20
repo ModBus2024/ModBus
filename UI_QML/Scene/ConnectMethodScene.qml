@@ -1,64 +1,78 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.9
+import QtQuick.Layouts 1.3
 import ModBus.FormatHelper 1.0
+
+import "../Component"
 
 BaseScene
 {
-    id: connectMethodScene
+    id: root
     objectName: "connectMethodScene"
-    width: parseFloat(FormatHelper.getValue(objectName, ModBusUIFormatHelper.Width))
-    height: parseFloat(FormatHelper.getValue(objectName, ModBusUIFormatHelper.Height))
+    anchors.fill: parent
 
     Image
     {
         id: backgroundImageId
+        visible: true
         anchors.fill: parent
-        source: FormatHelper.getValue(objectName, ModBusUIFormatHelper.Source)
+        source: FormatHelper.getProperty(root.objectName, ModBusUIFormatHelper.Source)
     }
 
-    Rectangle
+    // Set column layout for 2 connect method button
+    ColumnLayout
     {
-        id: buttonConnectTCP
-        objectName: "buttonConnectTCP"
-        width: parseFloat(FormatHelper.getValue(objectName, ModBusUIFormatHelper.Width))
-        height: parseFloat(FormatHelper.getValue(objectName, ModBusUIFormatHelper.Height))
-        anchors.centerIn: parent
-        property bool isHovered: false
-        color: "transparent"
-        Image
-        {
-            anchors.fill: parent
-            source: FormatHelper.getValue(buttonConnectTCP.objectName, ModBusUIFormatHelper.Source)
-        }
-        MouseArea
-        {
-            anchors.fill: parent
-            hoverEnabled: true
-            onEntered: backgroundButtonImageId.source = FormatHelper.getValue(parent.objectName, ModBusUIFormatHelper.Source, ModBusUIFormatHelper.HOVER)
-            onExited:backgroundButtonImageId.source = FormatHelper.getValue(parent.objectName, ModBusUIFormatHelper.Source)
-        }
-    }
+        id: connectMethodSceneColumnLayoutId
+        objectName: "connectMethodSceneColumnLayout"
 
-    Rectangle
-    {
-        id: buttonConnectSerial
-        objectName: "buttonConnectSerial"
-        width: parseFloat(FormatHelper.getValue(objectName, ModBusUIFormatHelper.Width))
-        height: parseFloat(FormatHelper.getValue(objectName, ModBusUIFormatHelper.Height))
-        anchors.centerIn: parent
-        property bool isHovered: false
-        color: "transparent"
-        Image
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+
+        // Set margin or column layout base on scene
+        anchors
         {
-            anchors.fill: parent
-            source: FormatHelper.getValue(buttonConnectSerial.objectName, ModBusUIFormatHelper.Source)
+            topMargin: FormatHelper.getPadding(connectMethodSceneColumnLayoutId.objectName, ModBusUIFormatHelper.TOP_PADDING)
+            leftMargin: FormatHelper.getPadding(connectMethodSceneColumnLayoutId.objectName, ModBusUIFormatHelper.LEFT_PADDING)
+            bottomMargin: FormatHelper.getPadding(connectMethodSceneColumnLayoutId.objectName, ModBusUIFormatHelper.BOTTOM_PADDING)
+            rightMargin: FormatHelper.getPadding(connectMethodSceneColumnLayoutId.objectName, ModBusUIFormatHelper.RIGHT_PADDING)
         }
-        MouseArea
+
+        // Set Spacing
+        spacing: parseFloat(FormatHelper.getProperty(connectMethodSceneColumnLayoutId.objectName, ModBusUIFormatHelper.Spacing))
+
+        // Child Components
+        ModBusButton
         {
-            anchors.fill: parent
-            hoverEnabled: true
-            onEntered: backgroundButtonImageId.source = FormatHelper.getValue(parent.objectName, ModBusUIFormatHelper.Source, ModBusUIFormatHelper.HOVER)
-            onExited:backgroundButtonImageId.source = FormatHelper.getValue(parent.objectName, ModBusUIFormatHelper.Source)
+            id: buttonConnectTCPId
+            objectName: "buttonConnectTCP"
+            Layout.fillWidth: true
+            Layout.preferredHeight: (parent.height - spacing) / 2
+//            width: parseFloat(FormatHelper.getProperty(buttonConnectTCPId.objectName, ModBusUIFormatHelper.Width))
+//            height: parseFloat(FormatHelper.getProperty(buttonConnectTCPId.objectName, ModBusUIFormatHelper.Height))
+
+            // Set default properties
+            bHaveBackground: true
+            bHoverEnabled: true
+            backgroundSource_Default: FormatHelper.getProperty(buttonConnectTCPId.objectName, ModBusUIFormatHelper.Source)
+            backgroundSource_Hover: FormatHelper.getProperty(buttonConnectTCPId.objectName, ModBusUIFormatHelper.Source, ModBusUIFormatHelper.HOVER)
+        }
+
+        ModBusButton
+        {
+            id: buttonConnectSerialId
+            objectName: "buttonConnectSerial"
+            Layout.fillWidth: true
+            Layout.preferredHeight: (parent.height - spacing) / 2
+//            width: parseFloat(FormatHelper.getProperty(buttonConnectSerialId.objectName, ModBusUIFormatHelper.Width))
+//            height: parseFloat(FormatHelper.getProperty(buttonConnectSerialId.objectName, ModBusUIFormatHelper.Height))
+
+            // Set Default properties
+            bHaveBackground: true
+            bHoverEnabled: true
+            backgroundSource_Default: FormatHelper.getProperty(buttonConnectSerialId.objectName, ModBusUIFormatHelper.Source)
+            backgroundSource_Hover: FormatHelper.getProperty(buttonConnectSerialId.objectName, ModBusUIFormatHelper.Source, ModBusUIFormatHelper.HOVER)
         }
     }
 }

@@ -6,4 +6,5 @@ import "./Window"
 MainWindow
 {
     id: root
+    visible: true
 }

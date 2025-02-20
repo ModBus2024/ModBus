@@ -1,5 +1,6 @@
 <RCC>
     <qresource prefix="/">
+        <file>Component/ModBusButton.qml</file>
         <file>ModBusMain.qml</file>
         <file>Scene/BaseScene.qml</file>
         <file>Scene/ConnectMethodScene.qml</file>
