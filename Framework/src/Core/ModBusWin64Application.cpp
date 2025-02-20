@@ -215,4 +215,6 @@ void ModBusWin64Application::onRegisterContext()
     */
     ModBusUIFormatHelper* pFormatHelper = dynamic_cast<ModBusUIFormatHelper*>(ModBusUILoader::getInstance()->getHelper(ecHelperType::Format));
     m_pContext->setContextProperty("FormatHelper", pFormatHelper);
+
+    MODBUSLOG_INFO("-- ModBusWin64Application -- onRegisterContext Successfully!");
 }

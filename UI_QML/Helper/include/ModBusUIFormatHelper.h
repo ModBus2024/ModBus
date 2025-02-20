@@ -20,7 +20,8 @@ public:
         FontWeight,
         LineHeight,
         Text,
-        Color
+        Color,
+        Spacing
     };
 
     enum State
@@ -32,17 +33,17 @@ public:
         DISABLE
     };
 
-    enum Padding
+    enum ePadding
     {
         TOP_PADDING,
         LEFT_PADDING,
-        DOWN_PADDING,
+        BOTTOM_PADDING,
         RIGHT_PADDING
     };
 
     Q_ENUM(PropertyIndex)
     Q_ENUM(State)
-    Q_ENUM(Padding)
+    Q_ENUM(ePadding)
 
     ModBusUIFormatHelper(QObject* parent = nullptr);
 	virtual ~ModBusUIFormatHelper() = default;
@@ -57,12 +58,28 @@ public:
 
     /*
      * This method is available in QML -> Used to get property of specified component
-     * @param _componentId: Component's id that want to collect property
-     * @param _propId: Property Index that want to collect (Ex: X, Y, FontFamily, Text, ...)
-     * @param _state: State of component (Only need with property 'Source)
+     * @param[in] _componentId: Component's id that want to collect property
+     * @param[in] _propId: Property Index that want to collect (Ex: X, Y, FontFamily, Text, ...)
+     * @param[in] _state: State of component (Only need with property 'Source)
      *                  -> With property "Source", there is 5 state (DEFAULT, HOVER, PRESSED, LOADING, DISSABLED)
+     * @param[out] Return specified property value of component
     */
-    Q_INVOKABLE QString getValue(const QString& _componentId, const int& _propId, const int& _state=DEFAULT);
+    Q_INVOKABLE QString getProperty(const QString& _componentId, const int& _propId, const int& _state=DEFAULT);
+
+    /*
+     * This method is available in QML -> Used to get padding value of specified component
+     * @param[in] _componentId: Component's id that want to collect property
+     * @param[in] _paddingId: Padding Index that want to collect (Ex: TOP, LEFT, BOTTOM, RIGHT)
+     * @param[out] return padding value of specified Padding Index
+    */
+    Q_INVOKABLE double getPadding(const QString& _componentId, const int& _paddingId);
+
+    /*
+     * This method is available in QML -> Used to get window size (From Figma)
+     * @param[in] _sizeId: Size Id that want to collect: 0 is Width, 1 is Height
+     * @param[out] return specified size base on Size Id
+    */
+    Q_INVOKABLE double getWindowSize(const int& _sizeId);
 
 protected:
     bool loadCSSMap(const std::string&);

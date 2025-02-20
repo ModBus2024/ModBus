@@ -52,7 +52,7 @@ void ModBusUILoader::onFinalize()
 bool ModBusUILoader::onHelperInit()
 {
     // Init Format Hepler
-    MODBUSLOG_INFO("ModBusUILoader -- onHelperInit");
+    MODBUSLOG_INFO("ModBusUILoader -- onHelperInit Started...");
 
     m_pFormatHelper = new ModBusUIFormatHelper();
     if (m_pFormatHelper)
@@ -69,11 +69,14 @@ bool ModBusUILoader::onHelperInit()
         return false;
     }
 
+    MODBUSLOG_INFO("ModBusUILoader -- onHelperInit Finished Successfully!");
     return true;
 }
 
 ModBusUIHelper* ModBusUILoader::getHelper(const ecHelperType& _helperType)
 {
+    MODBUSLOG_INFO("ModBusUILoader -- getHelper");
+    MODBUSLOG_INFO("ModBusUILoader -- getHelper -- HelperType: %d", static_cast<int>(_helperType));
     ModBusUIHelper* pHelper = nullptr;
     switch (_helperType)
     {
@@ -84,6 +87,8 @@ ModBusUIHelper* ModBusUILoader::getHelper(const ecHelperType& _helperType)
         MODBUSLOG_WARNING("Helper type is not supported!");
         break;
     }
+
+    MODBUSLOG_INFO("ModBusUILoader -- getHelper Successfully!");
 
     return pHelper;
 }

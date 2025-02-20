@@ -10,8 +10,8 @@
 #define QWORD_MAX	0xFFFFFFFFFFFFFFFF
 
 // UI definition
-#define MAIN_WINDOW_WIDTH 1300
-#define MAIN_WINDOW_HEIGHT 800
+#define MAIN_WINDOW_WIDTH 1080
+#define MAIN_WINDOW_HEIGHT 768
 
 /*-------------------- UI definition --------------------*/
 struct stComponentFormat;
@@ -58,6 +58,7 @@ struct stChildInfo
 	}
 };
 
+enum class ecComponentType;
 struct stComponentFormat
 {
     QString mWidth{""};
@@ -65,14 +66,17 @@ struct stComponentFormat
     QString mMoveX{""};
     QString mMoveY{""};
 
+	// Component's Type
+	ecComponentType mType;
+
     // For Image, Icon
     QString mSource[4];
 
 	// Padding
-	QString mTopPadding{""};
-	QString mLeftPadding{""};
-	QString mDownPadding{""};
-	QString mRightPadding{""};
+	double mTopPadding{0};
+	double mLeftPadding{0};
+	double mBottomPadding{0};
+	double mRightPadding{0};
 
     // For Label
     QString mFontFamily{""};
@@ -82,6 +86,9 @@ struct stComponentFormat
     QString mLineHeight{""};
     QString mText{""};
     QString mColor{""};
+
+	// For Column/Row Layout
+	QString mSpacing{ "" };
 
     stComponentFormat()
     {

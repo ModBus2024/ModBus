@@ -240,13 +240,37 @@ void ModBusUIFormatHelper::setTargetFormat(const std::vector<std::string>& _prop
         std::string sFullSourcePath = "qrc:/" + _properties.at(1);
         m_format.mSource[eState::HOVER] = QString::fromStdString(sFullSourcePath);
     }
+    else if (_properties.at(0).compare("padding") == 0)
+    {
+        // Split raw data to token vector: 0 0 0 0 -> std::vector : {0, 0, 0, 0}
+        std::vector<std::string> vToken = splitStringFunc(_properties.at(1), ' ');
+        // Assign specified padding into m_format via Padding Index (ModBusUIFormatHelper::ePadding)
+        m_format.mTopPadding = std::stod(vToken.at(ePadding::TOP_PADDING));
+        m_format.mLeftPadding = std::stod(vToken.at(ePadding::LEFT_PADDING));
+        m_format.mBottomPadding = std::stod(vToken.at(ePadding::BOTTOM_PADDING));
+        m_format.mRightPadding = std::stod(vToken.at(ePadding::RIGHT_PADDING));
+    }
+    else if (_properties.at(0).compare("type") == 0)
+    {
+        // Get component type form string
+        m_format.mType = ModBusEnumDeclare::getInstance()->convertToComponentType(_properties.at(1));
+
+        if (m_format.mType == ecComponentType::None || m_format.mType == ecComponentType::MAX)
+        {
+            MODBUSLOG_WARNING("--setTargetFormat-- ComponentType: %s is Invalid!", _properties.at(1).c_str());
+        }
+    }
+    else if (_properties.at(0).compare("spacing") == 0)
+    {
+        m_format.mSpacing = QString::fromStdString(_properties.at(1));
+    }
 	else
 	{
         MODBUSLOG_WARNING("Invalid property: %s! Skipped!", _properties.at(0).c_str());
 	}
 }
 
-QString ModBusUIFormatHelper::getValue(const QString& _componentId, const int& _propId, const int& _state)
+QString ModBusUIFormatHelper::getProperty(const QString& _componentId, const int& _propId, const int& _state)
 {
     // Get component format by id
     QString sResult = "";
@@ -320,14 +344,78 @@ QString ModBusUIFormatHelper::getValue(const QString& _componentId, const int& _
             sResult = format.mColor;
             break;
         }
+        case PropertyIndex::Spacing:
+        {
+            sResult = format.mSpacing;
+            break;
+        }
         default:
+            MODBUSLOG_WARNING("--getProperty-- Unknown Property Index!");
             break;
         }
     }
     else
     {
-        MODBUSLOG_ERROR("Cannot file format for component: %s", _componentId.toStdString().c_str());
+        MODBUSLOG_ERROR("Cannot find format for component: %s", _componentId.toStdString().c_str());
     }
 
     return sResult;
+}
+
+double ModBusUIFormatHelper::getPadding(const QString& _componentId, const int& _paddingId)
+{
+    double nResult = 0;
+    stComponentFormat format;
+    PROPERTY_MAP::iterator pIter = m_propertyMap.find(_componentId);
+    if (pIter != m_propertyMap.end())
+    {
+        format = pIter->second;
+        switch (_paddingId)
+        {
+        case ePadding::TOP_PADDING:
+        {
+            nResult = format.mTopPadding;
+            break;
+        }
+        case ePadding::LEFT_PADDING:
+        {
+            nResult = format.mLeftPadding;
+            break;
+        }
+        case ePadding::BOTTOM_PADDING:
+        {
+            nResult = format.mBottomPadding;
+            break;
+        }
+        case ePadding::RIGHT_PADDING:
+        {
+            nResult = format.mRightPadding;
+            break;
+        }
+        default:
+            MODBUSLOG_WARNING("--getPadding-- Padding id: %d is invalid", _paddingId);
+            break;
+        }
+    }
+
+    return nResult;
+}
+
+double ModBusUIFormatHelper::getWindowSize(const int& _sizeId)
+{
+    double nResult = 0;
+    switch (_sizeId)
+    {
+    case 0:
+        nResult = MAIN_WINDOW_WIDTH;
+        break;
+    case 1:
+        nResult = MAIN_WINDOW_HEIGHT;
+        break;
+    default:
+        MODBUSLOG_WARNING("--getWindowSize-- Size Id %d is Invalid Id!", _sizeId);
+        break;
+    }
+
+    return nResult;
 }
