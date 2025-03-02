@@ -122,6 +122,7 @@ void ModBusWin64Application::onFinalizePlatform()
 
 void ModBusWin64Application::onFinalize()
 {
+    MODBUSLOG_INFO(" onFinalize");
     ModBusEventHandler::getInstance()->onFinalize();
     this->onFinalizePlatform();
     MOD_FREE_MEMORY(m_pEngine)
@@ -202,10 +203,12 @@ bool ModBusWin64Application::onInitQQMLEngine()
 void ModBusWin64Application::onRegisterContext()
 {
     MODBUSLOG_INFO("-- ModBusWin64Application -- onRegisterContext");
+
     /*
      * Register new SingleTon qml type
     */
     qmlRegisterSingletonType(QUrl(QStringLiteral("qrc:/Style.qml")), "Style", 1, 0, "Style");
+    qmlRegisterSingletonType(QUrl(QStringLiteral("qrc:/Common.qml")), "Common", 1, 0, "Common");
 
     QString sErrorMsg = "Cannot create type in QML. Not allowed";
     qmlRegisterUncreatableType<ModBusUIFormatHelper>("ModBus.FormatHelper", 1, 0, "ModBusUIFormatHelper", sErrorMsg);

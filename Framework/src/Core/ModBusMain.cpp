@@ -95,8 +95,8 @@ namespace Main
 		ModBusApplication* pModBusApp = g_ModBusCreator->createApplication(_argc, _argv);
 		if (pModBusApp)
 		{
-			pModBusApp->onFinalize();
-			g_ModBusCreator->destroyApplication();
+            pModBusApp->onFinalize();
+//			g_ModBusCreator->destroyApplication();
 		}
 
 		if (g_pScreen)

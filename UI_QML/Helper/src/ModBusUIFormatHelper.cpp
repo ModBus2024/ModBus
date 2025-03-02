@@ -180,17 +180,11 @@ void ModBusUIFormatHelper::setTargetFormat(const std::vector<std::string>& _prop
     // General
 	if (_properties.at(0).compare("width") == 0)
     {
-        // Trim the last px in width property loaded from CSS file
-        std::string sNumberic = _properties.at(1);
-        replaceSubStringFunc(sNumberic, "px", "");
-        m_format.mWidth = QString::fromStdString(sNumberic);
+        m_format.mWidth = QString::fromStdString(_properties.at(1));
 	}
 	else if (_properties.at(0).compare("height") == 0)
 	{
-        // Trim the last px in heigh property loaded from CSS file
-        std::string sNumberic = _properties.at(1);
-        replaceSubStringFunc(sNumberic, "px", "");
-        m_format.mHeight = QString::fromStdString(sNumberic);
+        m_format.mHeight = QString::fromStdString(_properties.at(1));
 	}
 	else if (_properties.at(0).compare("move") == 0)
 	{
@@ -205,7 +199,9 @@ void ModBusUIFormatHelper::setTargetFormat(const std::vector<std::string>& _prop
     }
     else if (_properties.at(0).compare("font-family") == 0)
     {
-        m_format.mFontFamily = QString::fromStdString(_properties.at(1));
+        // Add Prefix into Fonts Path
+        std::string sFullSourcePath = "qrc:/" + _properties.at(1);
+        m_format.mFontFamily = QString::fromStdString(sFullSourcePath);
     }
     else if (_properties.at(0).compare("font-size") == 0)
     {
@@ -225,7 +221,7 @@ void ModBusUIFormatHelper::setTargetFormat(const std::vector<std::string>& _prop
     }
     else if (_properties.at(0).compare("text") == 0)
     {
-        m_format.mLineHeight = QString::fromStdString(_properties.at(1));
+        m_format.mText = QString::fromStdString(_properties.at(1));
     }
     // Image, Icon
     else if (_properties.at(0).compare("source") == 0)
@@ -316,7 +312,7 @@ QString ModBusUIFormatHelper::getProperty(const QString& _componentId, const int
         }
         case PropertyIndex::FontSize:
         {
-            sResult = format.mFontFamily;
+            sResult = format.mFontSize;
             break;
         }
         case PropertyIndex::FontStyle:
