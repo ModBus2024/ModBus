@@ -15,13 +15,15 @@ QtObject {
     property int right : 1
     property int alternate : 2
 
-    readonly property int h1: 28
-    readonly property int h2: 26
-    readonly property int h3: 24
-    readonly property int h4: 22
-    readonly property int h5: 20
-    readonly property int h6: 18
-    readonly property int paragraph : 16
+    // Font-Size
+    readonly property int fontsize1: 64
+    readonly property int fontsize2: 26
+    readonly property int fontsize3: 24
+    readonly property int fontsize4: 22
+    readonly property int fontsize5: 20
+    readonly property int fontsize6: 18
+    readonly property int fontsize7: 14
+    readonly property int fontsizeDefault : 16
 
     readonly property var systemPalette: SystemPalette { colorGroup: SystemPalette.Active }
 }

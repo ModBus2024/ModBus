@@ -5,22 +5,21 @@ import ModBus.FormatHelper 1.0
 
 Rectangle
 {
-    id: root
     property string backgroundSource_Default: ""
     property string backgroundSource_Hover: ""
     property bool bHaveBackground: false
     property bool bHoverEnabled: false
     property bool bClickEnabled: true
 
+    visible: true
     color: "transparent"
 
-    // Button's background
+    // ModBus Button's background (Default)
     Image
     {
         id: backgroundButtonImageId
         anchors.fill: parent
         visible: bHaveBackground
-        clip: false
         source: backgroundSource_Default
     }
 
@@ -29,8 +28,8 @@ Rectangle
     {
         anchors.fill: parent
         hoverEnabled: bHoverEnabled
-        onEntered: backgroundButtonImageId.source = backgroundSource_Hover
-        onExited:backgroundButtonImageId.source = backgroundSource_Default
+        onEntered: handleHovered(true)
+        onExited: handleHovered(false)
 
         onClicked:
         {
@@ -51,5 +50,19 @@ Rectangle
     function handleClicked()
     {
         console.log("Clicked on button: %s", objectName)
+    }
+
+    function handleHovered(_bIsEntered: Boolean)
+    {
+        console.log("Hovered on buton: Call Base handling method...")
+        // Default behavior
+        if (_bIsEntered)
+        {
+            backgroundButtonImageId.source = backgroundSource_Hover
+        }
+        else
+        {
+            backgroundButtonImageId.source = backgroundSource_Default
+        }
     }
 }

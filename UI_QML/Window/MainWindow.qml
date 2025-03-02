@@ -3,12 +3,14 @@ import QtQuick.Controls 2.9
 import QtQuick.Layouts 1.3
 import ModBus.FormatHelper 1.0
 import Style 1.0
+import Common 1.0
 
 import "../Scene"
 
 WindowBase
 {
     id: root
+    objectName: "MainWindow"
 
     // Function to switch scene by focus option index
     function switchPage(index)
@@ -36,6 +38,8 @@ WindowBase
     // Loader: Load and change Scene when Option List changed focus
     Item
     {
+        id: mainWindowSceneStackViewContainerId
+        objectName: "mainWindowSceneStackViewContainerId"
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
@@ -48,12 +52,24 @@ WindowBase
             rightMargin: FormatHelper.getPadding("connectMethodScene", ModBusUIFormatHelper.RIGHT_PADDING)
         }
 
+        property var paddingArr: [anchors.topMargin, anchors.leftMargin, anchors.bottomMargin, anchors.rightMargin]
+
+        Component.onCompleted:
+        {
+            // Adjust Size
+            Common.adjustSize(root, this, paddingArr)
+        }
+
         StackView
         {
             id: mainWindowSceneStackViewId
-            anchors.fill: parent
+            objectName: "mainWindowSceneStackViewId"
+            width: parent.width
+            height: parent.height
+            anchors.centerIn: parent
             initialItem: Loader
             {
+                anchors.fill: parent
                 id: sceneLoaderId
                 sourceComponent: connectMethodSceneContainerId
                 onLoaded: item.gModBusStack = mainWindowSceneStackViewId

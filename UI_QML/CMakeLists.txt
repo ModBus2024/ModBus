@@ -14,7 +14,11 @@ file(GLOB_RECURSE RESOURCE_FILES ${CMAKE_CURRENT_SOURCE_DIR}/Resource/*)
 
 add_library(${PROJECT_NAME} STATIC ${UI_SOURCES})
 target_link_libraries(${PROJECT_NAME} PRIVATE Framework)
-target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Quick Qt${QT_VERSION_MAJOR}::QuickControls2)
+target_link_libraries(${PROJECT_NAME} PRIVATE 
+    Qt${QT_VERSION_MAJOR}::Widgets
+    Qt${QT_VERSION_MAJOR}::Quick
+    Qt${QT_VERSION_MAJOR}::QuickControls2
+)
 
 # Define the .qrc file path
 set(QRC_FILE ${CMAKE_CURRENT_SOURCE_DIR}/Resource.qrc)

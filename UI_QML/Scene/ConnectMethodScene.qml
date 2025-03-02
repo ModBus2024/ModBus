@@ -9,7 +9,11 @@ BaseScene
 {
     id: root
     objectName: "connectMethodScene"
-    anchors.fill: parent
+    Rectangle
+    {
+        anchors.fill: parent
+        color: "#121212"
+    }
 
     Image
     {
@@ -25,54 +29,70 @@ BaseScene
         id: connectMethodSceneColumnLayoutId
         objectName: "connectMethodSceneColumnLayout"
 
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-
-        // Set margin or column layout base on scene
         anchors
         {
-            topMargin: FormatHelper.getPadding(connectMethodSceneColumnLayoutId.objectName, ModBusUIFormatHelper.TOP_PADDING)
-            leftMargin: FormatHelper.getPadding(connectMethodSceneColumnLayoutId.objectName, ModBusUIFormatHelper.LEFT_PADDING)
-            bottomMargin: FormatHelper.getPadding(connectMethodSceneColumnLayoutId.objectName, ModBusUIFormatHelper.BOTTOM_PADDING)
-            rightMargin: FormatHelper.getPadding(connectMethodSceneColumnLayoutId.objectName, ModBusUIFormatHelper.RIGHT_PADDING)
+            top: parent.top
+            left: parent.left
+            bottom: parent.bottom
+            right: parent.right
+
+            topMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.TOP_PADDING)
+            leftMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.LEFT_PADDING)
+            bottomMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.BOTTOM_PADDING)
+            rightMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.RIGHT_PADDING)
         }
 
-        // Set Spacing
-        spacing: parseFloat(FormatHelper.getProperty(connectMethodSceneColumnLayoutId.objectName, ModBusUIFormatHelper.Spacing))
+        spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
         // Child Components
-        ModBusButton
+        ModBusLabel
+        {
+            id: labelChooseConnectingMethod
+            objectName: "labelChooseConnectingMethod"
+
+            color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+            font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+            font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+            font.family: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontFamily)
+            text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
+
+            width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+            height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+
+            Layout.fillHeight: true
+        }
+
+        ConnectMethodButton
         {
             id: buttonConnectTCPId
             objectName: "buttonConnectTCP"
-            Layout.fillWidth: true
-            Layout.preferredHeight: (parent.height - spacing) / 2
-//            width: parseFloat(FormatHelper.getProperty(buttonConnectTCPId.objectName, ModBusUIFormatHelper.Width))
-//            height: parseFloat(FormatHelper.getProperty(buttonConnectTCPId.objectName, ModBusUIFormatHelper.Height))
+
+            width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+            height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
 
             // Set default properties
-            bHaveBackground: true
             bHoverEnabled: true
-            backgroundSource_Default: FormatHelper.getProperty(buttonConnectTCPId.objectName, ModBusUIFormatHelper.Source)
-            backgroundSource_Hover: FormatHelper.getProperty(buttonConnectTCPId.objectName, ModBusUIFormatHelper.Source, ModBusUIFormatHelper.HOVER)
+            sMethodText: "TCP"
+            sIconName: "iconWifi"
+
+            Layout.fillWidth: true
+            Layout.fillHeight: true
         }
 
-        ModBusButton
+        ConnectMethodButton
         {
             id: buttonConnectSerialId
             objectName: "buttonConnectSerial"
-            Layout.fillWidth: true
-            Layout.preferredHeight: (parent.height - spacing) / 2
-//            width: parseFloat(FormatHelper.getProperty(buttonConnectSerialId.objectName, ModBusUIFormatHelper.Width))
-//            height: parseFloat(FormatHelper.getProperty(buttonConnectSerialId.objectName, ModBusUIFormatHelper.Height))
+            width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+            height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
 
             // Set Default properties
-            bHaveBackground: true
             bHoverEnabled: true
-            backgroundSource_Default: FormatHelper.getProperty(buttonConnectSerialId.objectName, ModBusUIFormatHelper.Source)
-            backgroundSource_Hover: FormatHelper.getProperty(buttonConnectSerialId.objectName, ModBusUIFormatHelper.Source, ModBusUIFormatHelper.HOVER)
+            sMethodText: "SERIAL"
+            sIconName: "iconSerial"
+
+            Layout.fillWidth: true
+            Layout.fillHeight: true
         }
     }
 }
