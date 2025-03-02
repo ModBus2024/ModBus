@@ -5,18 +5,6 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
 file(GLOB_RECURSE FRAMEWORK_SOURCES ${CMAKE_SOURCE_DIR}/Framework/src/*.cpp)
-if (${QML_FLAG} EQUAL 1)
-    # Remove Factory/creator for QWidget in case using QtQuick
-    list(REMOVE_ITEM FRAMEWORK_SOURCES
-    "${CMAKE_SOURCE_DIR}/Framework/src/Factory/ModBusWin64Creator.cpp"
-    )
-else()
-    # Remove Factory/creator for QtQuick in case using QWidget
-    list(REMOVE_ITEM FRAMEWORK_SOURCES
-    "${CMAKE_SOURCE_DIR}/Framework/src/Factory/ModBusWin64CreatorQtQuick.cpp"
-    )
-endif()
-
 
 set(DEFINITION_FLAG
     -D_DYNAMIC_BUILD=0
@@ -25,26 +13,18 @@ set(DEFINITION_FLAG
 )
 
 # Find required packets for project
-if (${QML_FLAG} EQUAL 1)
-    message(STATUS "Required to find QtQuick packets")
-    find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Quick QuickControls2)
-    find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Quick QuickControls2)
-else()
-    find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
-    find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
-endif()
+message(STATUS "Required to find QtQuick packets")
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Quick QuickControls2)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Quick QuickControls2)
 
 add_library(${PROJECT_NAME} STATIC ${FRAMEWORK_SOURCES})
-if (${QML_FLAG} EQUAL 1)
-    message(STATUS "Linking QML libraries")
-    target_link_libraries(${PROJECT_NAME} PRIVATE
-        Qt${QT_VERSION_MAJOR}::Widgets
-        Qt${QT_VERSION_MAJOR}::Quick
-        Qt${QT_VERSION_MAJOR}::QuickControls2
-    )
-else()
-    target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
-endif()
+
+message(STATUS "Linking QML libraries")
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    Qt${QT_VERSION_MAJOR}::Widgets
+    Qt${QT_VERSION_MAJOR}::Quick
+    Qt${QT_VERSION_MAJOR}::QuickControls2
+)
 
 target_compile_definitions(${PROJECT_NAME} PUBLIC ${DEFINITION_FLAG})
 target_link_directories(${PROJECT_NAME} PUBLIC ${CMAKE_SOURCE_DIR}/Vendors/bin)

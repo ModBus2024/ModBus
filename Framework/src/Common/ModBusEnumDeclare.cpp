@@ -148,6 +148,10 @@ bool ModBusEnumDeclare::initializeComponentType()
 			m_mapComponentTypeString.emplace(type, "Image");
 			m_mapComponentType.emplace("Image", type);
 			break;
+		case ecComponentType::Scene:
+			m_mapComponentTypeString.emplace(type, "Scene");
+			m_mapComponentType.emplace("Scene", type);
+			break;
 		case ecComponentType::MAX:
 			m_mapComponentTypeString.emplace(type, "MAX");
 			m_mapComponentType.emplace("MAX", type);

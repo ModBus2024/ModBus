@@ -1,5 +1,25 @@
 <RCC>
     <qresource prefix="/">
+        <file>Common.qml</file>
+        <file>Component/ConnectMethodButton.qml</file>
+        <file>Component/ModBusButton.qml</file>
+        <file>Component/ModBusIcon.qml</file>
+        <file>Component/ModBusLabel.qml</file>
         <file>ModBusMain.qml</file>
+        <file>Scene/BaseScene.qml</file>
+        <file>Scene/ConnectMethodScene.qml</file>
+        <file>Style.qml</file>
+        <file>Window/MainWindow.qml</file>
+        <file>Window/WindowBase.qml</file>
+        <file>Resource/Fonts/Poppins-Bold.ttf</file>
+        <file>Resource/Fonts/Poppins-Italic.ttf</file>
+        <file>Resource/Fonts/Poppins-Regular.ttf</file>
+        <file>Resource/Image/Background/MainSceneBackground.png</file>
+        <file>Resource/Image/Button/buttonConnect-default.png</file>
+        <file>Resource/Image/Button/buttonConnect-hover.png</file>
+        <file>Resource/Image/Icon/IconOpen.png</file>
+        <file>Resource/Image/Icon/IconSerial.png</file>
+        <file>Resource/Image/Icon/IconWifi.png</file>
+        <file>Resource/Properties/ConnectMethodScene.css</file>
     </qresource>
 </RCC>

@@ -32,10 +32,9 @@
 
 // Qt framework
 
-#ifdef _QML
 // QtQuick include
 #include <QQmlApplicationEngine>
-#endif
+#include <QQmlContext>
 
 #include<QApplication>
 #include<QGraphicsEffect>
