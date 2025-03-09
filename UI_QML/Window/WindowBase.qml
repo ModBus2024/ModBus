@@ -9,6 +9,7 @@ ApplicationWindow
     width: FormatHelper.getWindowSize(0)
     height: FormatHelper.getWindowSize(1)
     visible: true
+    // flags: Qt.FramelessWindowHint
 
     // MainBackground Rectangle
     Rectangle

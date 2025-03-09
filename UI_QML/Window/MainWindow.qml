@@ -6,6 +6,7 @@ import Style 1.0
 import Common 1.0
 
 import "../Scene"
+import "../Component"
 
 WindowBase
 {
@@ -35,11 +36,38 @@ WindowBase
         }
     }
 
+
+    MainWindowTopHeaderBar
+    {
+        id: mainWindowTopHeaderBarId
+        objectName: "mainWindowTopHeaderBar"
+        width: parent.width
+        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height)) * parent.height / 768
+
+        // anchors
+        // {
+        //     top: parent.top
+        //     left: parent.left
+        //     bottom: parent.bottom
+        //     right: parent.right
+
+        //     // topMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.TOP_PADDING)
+        //     // leftMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.LEFT_PADDING)
+        //     // bottomMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.BOTTOM_PADDING)
+        //     // rightMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.RIGHT_PADDING)
+        // }
+    }
+
     // Loader: Load and change Scene when Option List changed focus
     Item
     {
         id: mainWindowSceneStackViewContainerId
         objectName: "mainWindowSceneStackViewContainerId"
+
+
+        width: 848 * parent.width / 1080
+        height: 732 * parent.height / 768
+
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
@@ -54,11 +82,11 @@ WindowBase
 
         property var paddingArr: [anchors.topMargin, anchors.leftMargin, anchors.bottomMargin, anchors.rightMargin]
 
-        Component.onCompleted:
-        {
-            // Adjust Size
-            Common.adjustSize(root, this, paddingArr)
-        }
+        // Component.onCompleted:
+        // {
+        //     // Adjust Size
+        //     // Common.adjustSize(root, this, paddingArr)
+        // }
 
         StackView
         {
