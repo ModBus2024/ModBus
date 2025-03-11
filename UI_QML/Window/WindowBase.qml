@@ -9,7 +9,6 @@ ApplicationWindow
     width: FormatHelper.getWindowSize(0)
     height: FormatHelper.getWindowSize(1)
     visible: true
-    // flags: Qt.FramelessWindowHint
 
     // MainBackground Rectangle
     Rectangle
@@ -20,7 +19,7 @@ ApplicationWindow
     }
 
     // Hide default top header bar of window
-//    flags: Qt.FramelessWindowHint
+    // flags: Qt.FramelessWindowHint | Qt.Window
 
     // Center the window in the primary screen (Native env only)
     Component.onCompleted: {

@@ -41,21 +41,11 @@ WindowBase
     {
         id: mainWindowTopHeaderBarId
         objectName: "mainWindowTopHeaderBar"
+
+        ref: root
+
         width: parent.width
         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height)) * parent.height / 768
-
-        // anchors
-        // {
-        //     top: parent.top
-        //     left: parent.left
-        //     bottom: parent.bottom
-        //     right: parent.right
-
-        //     // topMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.TOP_PADDING)
-        //     // leftMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.LEFT_PADDING)
-        //     // bottomMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.BOTTOM_PADDING)
-        //     // rightMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.RIGHT_PADDING)
-        // }
     }
 
     // Loader: Load and change Scene when Option List changed focus
@@ -70,11 +60,11 @@ WindowBase
 
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.top: parent.top
+        anchors.top: mainWindowTopHeaderBarId.bottom
         anchors.bottom: parent.bottom
         anchors
         {
-            topMargin: FormatHelper.getPadding("connectMethodScene", ModBusUIFormatHelper.TOP_PADDING)
+            // topMargin: FormatHelper.getPadding("connectMethodScene", ModBusUIFormatHelper.TOP_PADDING)
             leftMargin: FormatHelper.getPadding("connectMethodScene", ModBusUIFormatHelper.LEFT_PADDING)
             bottomMargin: FormatHelper.getPadding("connectMethodScene", ModBusUIFormatHelper.BOTTOM_PADDING)
             rightMargin: FormatHelper.getPadding("connectMethodScene", ModBusUIFormatHelper.RIGHT_PADDING)

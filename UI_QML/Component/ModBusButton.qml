@@ -5,8 +5,11 @@ import ModBus.FormatHelper 1.0
 
 Rectangle
 {
+    id: root
     property string backgroundSource_Default: ""
     property string backgroundSource_Hover: ""
+    property string backgroundColor_Default: "transparent"
+    property string backgroundColor_Hover:  "transparent"
     property bool bHaveBackground: false
     property bool bHoverEnabled: false
     property bool bClickEnabled: true
@@ -58,11 +61,27 @@ Rectangle
         // Default behavior
         if (_bIsEntered)
         {
-            backgroundButtonImageId.source = backgroundSource_Hover
+            if (backgroundSource_Hover != "")
+            {
+                root.color = backgroundColor_Hover
+                backgroundButtonImageId.source = backgroundSource_Hover
+            }
+            else
+            {
+                root.color = backgroundColor_Hover
+            }
         }
         else
         {
-            backgroundButtonImageId.source = backgroundSource_Default
+            if (backgroundSource_Default != "")
+            {
+                root.color = backgroundColor_Default
+                backgroundButtonImageId.source = backgroundSource_Default
+            }
+            else
+            {
+                root.color = backgroundColor_Default
+            }
         }
     }
 }
