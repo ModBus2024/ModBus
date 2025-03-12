@@ -13,6 +13,8 @@ WindowBase
     id: root
     objectName: "MainWindow"
 
+    refApp: root
+
     // Function to switch scene by focus option index
     function switchPage(index)
     {
@@ -26,6 +28,32 @@ WindowBase
         }
     }
 
+    // Resize
+    Repeater
+    {
+        model:
+        [
+            { edge: Qt.LeftEdge,   x: 0, y: 0, w: 5, h: refApp.height, cursor: Qt.SizeHorCursor },
+            { edge: Qt.RightEdge,  x: refApp.width - 5, y: 0, w: 5, h: refApp.height, cursor: Qt.SizeHorCursor },
+            { edge: Qt.TopEdge,    x: 0, y: 0, w: refApp.width, h: 5, cursor: Qt.SizeVerCursor },
+            { edge: Qt.BottomEdge, x: 0, y: refApp.height - 5, w: refApp.width, h: 5, cursor: Qt.SizeVerCursor },
+            { edge: Qt.TopLeftCorner,    x: 0, y: 0, w: 10, h: 10, cursor: Qt.SizeFDiagCursor },
+            { edge: Qt.TopRightCorner,   x: refApp.width - 10, y: 0, w: 10, h: 10, cursor: Qt.SizeBDiagCursor },
+            { edge: Qt.BottomLeftCorner, x: 0, y: refApp.height - 10, w: 10, h: 10, cursor: Qt.SizeBDiagCursor },
+            { edge: Qt.BottomRightCorner, x: refApp.width - 10, y: refApp.height - 10, w: 10, h: 10, cursor: Qt.SizeFDiagCursor }
+        ]
+
+        delegate: MouseArea
+        {
+            x: modelData.x
+            y: modelData.y
+            width: modelData.w
+            height: modelData.h
+            cursorShape: modelData.cursor
+            onPressed: refApp.startSystemResize(modelData.edge)
+        }
+    }
+
     // Main Screen Area: [ModBus2024][UI] Create MainScreen #24
     Component
     {
@@ -36,13 +64,13 @@ WindowBase
         }
     }
 
-
+    // Header bar
     MainWindowTopHeaderBar
     {
         id: mainWindowTopHeaderBarId
         objectName: "mainWindowTopHeaderBar"
 
-        ref: root
+        refWindow: root
 
         width: parent.width
         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height)) * parent.height / 768

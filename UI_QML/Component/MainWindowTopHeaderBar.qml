@@ -18,11 +18,6 @@ ModBusTopHeaderBar
             top: parent.top
             bottom: parent.bottom
             right: parent.right
-
-            // topMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.TOP_PADDING)
-            // leftMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.LEFT_PADDING)
-            // bottomMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.BOTTOM_PADDING)
-            // rightMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.RIGHT_PADDING)
         }
 
         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
@@ -45,12 +40,6 @@ ModBusTopHeaderBar
             {
                 top: parent.top
                 bottom: parent.bottom
-                // right: parent.right
-
-                // topMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.TOP_PADDING)
-                // leftMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.LEFT_PADDING)
-                // bottomMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.BOTTOM_PADDING)
-                // rightMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.RIGHT_PADDING)
             }
 
             Layout.fillWidth: true
@@ -61,6 +50,12 @@ ModBusTopHeaderBar
             backgroundColor_Hover: "#D62929"
             bHaveBackground: true
             bHoverEnabled: true
+
+            function handleClicked()
+            {
+                console.log("Clicked on button: %s", objectName)
+                refWindow.close()
+            }
         }
 
         // Minimize Button
@@ -80,6 +75,12 @@ ModBusTopHeaderBar
             backgroundColor_Hover: "#292929"
             bHaveBackground: true
             bHoverEnabled: true
+
+            function handleClicked()
+            {
+                console.log("Clicked on button: %s", objectName)
+                refWindow.showMinimized()
+            }
         }
     }
 }
