@@ -6,6 +6,7 @@
         <file>Component/ModBusButton.qml</file>
         <file>Component/ModBusIcon.qml</file>
         <file>Component/ModBusLabel.qml</file>
+        <file>Component/ModBusResizer.qml</file>
         <file>Component/ModBusTopHeaderBar.qml</file>
         <file>ModBusMain.qml</file>
         <file>Scene/BaseScene.qml</file>

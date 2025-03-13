@@ -21,7 +21,7 @@ ApplicationWindow
     // Hide default top header bar of window
     flags: Qt.FramelessWindowHint | Qt.Window
 
-    property var refApp: NULL
+    // property var refApp: NULL
     // Resize
     // Repeater
     // {

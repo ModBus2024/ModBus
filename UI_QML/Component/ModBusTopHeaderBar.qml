@@ -6,15 +6,14 @@ Rectangle
     id: root
     visible: true
     color: Style.background_bar
-    property var refWindow: NULL
+    property var sourceWindow: NULL
 
     MouseArea
     {
         anchors.fill: parent
         onPressed:
         {
-            refWindow.startSystemMove()
-            // refWindow.startSystemResize(Qt.BottomEdge | Qt.RightEdge)
+            sourceWindow.startSystemMove()
         }
     }
 }

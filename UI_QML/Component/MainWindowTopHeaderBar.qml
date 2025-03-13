@@ -51,11 +51,11 @@ ModBusTopHeaderBar
             bHaveBackground: true
             bHoverEnabled: true
 
-            function handleClicked()
-            {
-                console.log("Clicked on button: %s", objectName)
-                refWindow.close()
-            }
+            // function handleClicked()
+            // {
+            //     console.log("Clicked on button: %s", objectName)
+            //     refWindow.close()
+            // }
         }
 
         // Minimize Button
@@ -76,11 +76,11 @@ ModBusTopHeaderBar
             bHaveBackground: true
             bHoverEnabled: true
 
-            function handleClicked()
-            {
-                console.log("Clicked on button: %s", objectName)
-                refWindow.showMinimized()
-            }
+            // function handleClicked()
+            // {
+            //     console.log("Clicked on button: %s", objectName)
+            //     refWindow.showMinimized()
+            // }
         }
     }
 }
