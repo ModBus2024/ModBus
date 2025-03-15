@@ -50,12 +50,6 @@ ModBusTopHeaderBar
             backgroundColor_Hover: "#D62929"
             bHaveBackground: true
             bHoverEnabled: true
-
-            // function handleClicked()
-            // {
-            //     console.log("Clicked on button: %s", objectName)
-            //     refWindow.close()
-            // }
         }
 
         // Minimize Button
@@ -75,12 +69,6 @@ ModBusTopHeaderBar
             backgroundColor_Hover: "#292929"
             bHaveBackground: true
             bHoverEnabled: true
-
-            // function handleClicked()
-            // {
-            //     console.log("Clicked on button: %s", objectName)
-            //     refWindow.showMinimized()
-            // }
         }
     }
 }
