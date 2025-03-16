@@ -2,6 +2,7 @@ import QtQuick 2.15
 import QtQuick.Controls 2.9
 import QtQuick.Layouts 1.3
 import ModBus.FormatHelper 1.0
+import Qt5Compat.GraphicalEffects
 
 import "../Component"
 
@@ -9,18 +10,41 @@ BaseScene
 {
     id: root
     objectName: "connectMethodScene"
+
+    property real nRadius: 20
+
     Rectangle
     {
         anchors.fill: parent
         color: "#121212"
     }
 
-    Image
+    Item
     {
-        id: backgroundImageId
-        visible: true
         anchors.fill: parent
-        source: FormatHelper.getProperty(root.objectName, ModBusUIFormatHelper.Source)
+
+        Image
+        {
+            id: backgroundImageId
+            visible: false
+            anchors.fill: parent
+            source: FormatHelper.getProperty(root.objectName, ModBusUIFormatHelper.Source)
+        }
+
+        OpacityMask
+        {
+            id: backgroundOpacityMaskId
+
+            width: backgroundImageId.width + root.nRadius
+            height: backgroundImageId.height + root.nRadius
+            source: backgroundImageId
+            maskSource: Rectangle
+            {
+                width: backgroundImageId.width + root.nRadius
+                height: backgroundImageId.height + root.nRadius
+                radius: root.nRadius
+            }
+        }
     }
 
     // Set column layout for 2 connect method button

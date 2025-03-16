@@ -19,7 +19,7 @@ ApplicationWindow
     }
 
     // Hide default top header bar of window
-//    flags: Qt.FramelessWindowHint
+    flags: Qt.FramelessWindowHint | Qt.Window
 
     // Center the window in the primary screen (Native env only)
     Component.onCompleted: {

@@ -128,7 +128,7 @@ ModBusButton
                 //Layout.fillHeight: true
                 Layout.alignment: Qt.AlignVCenter
 
-                // Get Default background
+                // Set default properties
                 sIconSource: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
             }
         }
@@ -151,7 +151,7 @@ ModBusButton
                 rightMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.RIGHT_PADDING)
             }
 
-            // Get Default background
+            // Set default properties
             backgroundSource_Default: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
             bHaveBackground: true
         }
