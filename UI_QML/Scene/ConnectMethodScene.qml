@@ -10,6 +10,9 @@ BaseScene
 {
     id: root
     objectName: "connectMethodScene"
+
+    property real nRadius: 20
+
     Rectangle
     {
         anchors.fill: parent
@@ -31,14 +34,15 @@ BaseScene
         OpacityMask
         {
             id: backgroundOpacityMaskId
-            width: backgroundImageId.width + 20
-            height: backgroundImageId.height + 20
+
+            width: backgroundImageId.width + root.nRadius
+            height: backgroundImageId.height + root.nRadius
             source: backgroundImageId
             maskSource: Rectangle
             {
-                width: backgroundImageId.width + 20
-                height: backgroundImageId.height + 20
-                radius: 20
+                width: backgroundImageId.width + root.nRadius
+                height: backgroundImageId.height + root.nRadius
+                radius: root.nRadius
             }
         }
     }

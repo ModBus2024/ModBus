@@ -13,8 +13,6 @@ WindowBase
     id: root
     objectName: "MainWindow"
 
-    // refApp: root
-
     // Function to switch scene by focus option index
     function switchPage(index)
     {
@@ -47,7 +45,7 @@ WindowBase
         sourceWindow: root
 
         width: parent.width
-        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height)) * parent.height / 768
+        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height)) * parent.height / FormatHelper.getWindowSize(1)
     }
 
     // Resize
@@ -62,7 +60,6 @@ WindowBase
         id: mainWindowSceneStackViewContainerId
         objectName: "mainWindowSceneStackViewContainerId"
 
-
         width: 848 * parent.width / 1080
         height: 732 * parent.height / 768
 
@@ -72,19 +69,12 @@ WindowBase
         anchors.bottom: parent.bottom
         anchors
         {
-            // topMargin: FormatHelper.getPadding("connectMethodScene", ModBusUIFormatHelper.TOP_PADDING)
             leftMargin: FormatHelper.getPadding("connectMethodScene", ModBusUIFormatHelper.LEFT_PADDING)
             bottomMargin: FormatHelper.getPadding("connectMethodScene", ModBusUIFormatHelper.BOTTOM_PADDING)
             rightMargin: FormatHelper.getPadding("connectMethodScene", ModBusUIFormatHelper.RIGHT_PADDING)
         }
 
         property var paddingArr: [anchors.topMargin, anchors.leftMargin, anchors.bottomMargin, anchors.rightMargin]
-
-        // Component.onCompleted:
-        // {
-        //     // Adjust Size
-        //     // Common.adjustSize(root, this, paddingArr)
-        // }
 
         StackView
         {
