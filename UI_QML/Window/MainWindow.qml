@@ -54,6 +54,14 @@ WindowBase
         sourceWindow: root
     }
 
+    MainWindowLeftPanel
+    {
+        anchors.left: parent.left
+        anchors.right: mainWindowSceneStackViewContainerId.left
+        anchors.top: mainWindowTopHeaderBarId.bottom
+        anchors.bottom: parent.bottom
+    }
+
     // Loader: Load and change Scene when Option List changed focus
     Item
     {

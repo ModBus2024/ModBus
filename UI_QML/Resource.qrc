@@ -2,10 +2,12 @@
     <qresource prefix="/">
         <file>Common.qml</file>
         <file>Component/ConnectMethodButton.qml</file>
+        <file>Component/MainWindowLeftPanel.qml</file>
         <file>Component/MainWindowTopHeaderBar.qml</file>
         <file>Component/ModBusButton.qml</file>
         <file>Component/ModBusIcon.qml</file>
         <file>Component/ModBusLabel.qml</file>
+        <file>Component/ModBusLeftPanel.qml</file>
         <file>Component/ModBusResizer.qml</file>
         <file>Component/ModBusTopHeaderBar.qml</file>
         <file>ModBusMain.qml</file>
@@ -14,9 +16,24 @@
         <file>Style.qml</file>
         <file>Window/MainWindow.qml</file>
         <file>Window/WindowBase.qml</file>
+        <file>Resource/Fonts/Poppins-Black.ttf</file>
+        <file>Resource/Fonts/Poppins-BlackItalic.ttf</file>
         <file>Resource/Fonts/Poppins-Bold.ttf</file>
+        <file>Resource/Fonts/Poppins-BoldItalic.ttf</file>
+        <file>Resource/Fonts/Poppins-ExtraBold.ttf</file>
+        <file>Resource/Fonts/Poppins-ExtraBoldItalic.ttf</file>
+        <file>Resource/Fonts/Poppins-ExtraLight.ttf</file>
+        <file>Resource/Fonts/Poppins-ExtraLightItalic.ttf</file>
         <file>Resource/Fonts/Poppins-Italic.ttf</file>
+        <file>Resource/Fonts/Poppins-Light.ttf</file>
+        <file>Resource/Fonts/Poppins-LightItalic.ttf</file>
+        <file>Resource/Fonts/Poppins-Medium.ttf</file>
+        <file>Resource/Fonts/Poppins-MediumItalic.ttf</file>
         <file>Resource/Fonts/Poppins-Regular.ttf</file>
+        <file>Resource/Fonts/Poppins-SemiBold.ttf</file>
+        <file>Resource/Fonts/Poppins-SemiBoldItalic.ttf</file>
+        <file>Resource/Fonts/Poppins-Thin.ttf</file>
+        <file>Resource/Fonts/Poppins-ThinItalic.ttf</file>
         <file>Resource/Image/Background/MainSceneBackground.png</file>
         <file>Resource/Image/Button/buttonClose-default.png</file>
         <file>Resource/Image/Button/buttonConnect-default.png</file>
@@ -25,7 +42,9 @@
         <file>Resource/Image/Icon/IconOpen.png</file>
         <file>Resource/Image/Icon/IconSerial.png</file>
         <file>Resource/Image/Icon/IconWifi.png</file>
+        <file>Resource/Image/Icon/logoIconModbus.png</file>
         <file>Resource/Properties/ConnectMethodScene.css</file>
+        <file>Resource/Properties/LeftOptionPanel.css</file>
         <file>Resource/Properties/MainWindowTopHeaderBar.css</file>
     </qresource>
 </RCC>

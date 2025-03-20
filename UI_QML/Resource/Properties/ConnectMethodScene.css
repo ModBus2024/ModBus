@@ -62,7 +62,7 @@
 	color: #02C78C;
 	width: 314;
 	height: 76;
-	font-family: Poppins;
+	font-family: Resource/Fonts/Poppins-SemiBold.ttf;
 	font-size: 64;
 	font-style: normal;
 	font-weight: 600;
@@ -72,7 +72,7 @@
 	color: #FFF;
 	width: 314;
 	height: 76;
-	font-family: Poppins;
+	font-family: Resource/Fonts/Poppins-SemiBold.ttf;
 	font-size: 64;
 	font-style: normal;
 	font-weight: 600;
@@ -90,7 +90,7 @@
 	width: 332;
 	height: 28;
 	padding: 28 40 676 476;
-	font-family: Resource/Fonts/Poppins-Regular.ttf;
+	font-family: Resource/Fonts/Poppins-Medium.ttf;
 	font-size: 20;
 	font-style: normal;
 	font-weight: 500;

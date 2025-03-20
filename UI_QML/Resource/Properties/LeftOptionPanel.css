@@ -1,0 +1,112 @@
+.leftOptionPanel {
+	padding: 36 0 0 848;
+	width: 232;
+	height: 732;
+}
+
+.logoIconModbus {
+	width: 36;
+	height: 36;
+	padding: 20 28 676 168;
+	source: Resource/Image/Icon/logoIconModbus.png;
+}
+
+.labelModbus {
+	color: #02C78C;
+	width: 98;
+	height: 36;
+	padding: 20 68 676 66;
+	font-family: Resource/Fonts/Poppins-Regular.ttf;
+	font-size: 24;
+	font-style: normal;
+	font-weight: 500;
+	line-height: 36;
+	text: Modbus;
+}
+
+/* .connectMethodSceneColumnLayout {
+	padding: 28 40 108 40;
+	spacing: 32;
+}
+
+.buttonConnectMethodRowLayout {
+	padding: 0 80 0 100;
+	spacing: 76;
+}
+
+.labelConnectColumnLayout {
+	width: 314;
+	height: 152;
+	spacing: 0;
+}
+
+.labelSerialConnect {
+	color: #FFF;
+	font-family: Poppins;
+	font-size: 64px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 76px;
+	text: CONNECT;
+}
+
+.iconSerial {
+	width: 198;
+	height: 198;
+	source: Resource/Image/Icon/IconSerial.png;
+}
+
+.iconOpenNewWindow {
+	width: 32;
+	height: 32;
+	padding: 16 720 204 16;
+	source: Resource/Image/Icon/IconOpen.png;
+}
+
+.buttonConnectSerial {
+	width: 768;
+	height: 252;
+	padding: 372 40 108 40;
+	source: Resource/Image/Button/buttonConnect-default.png;
+	source-hover: Resource/Image/Button/buttonConnect-hover.png;
+}
+
+.labelMainMethod {
+	color: #02C78C;
+	width: 314;
+	height: 76;
+	font-family: Poppins;
+	font-size: 64;
+	font-style: normal;
+	font-weight: 600;
+}
+
+.labelConnect {
+	color: #FFF;
+	width: 314;
+	height: 76;
+	font-family: Poppins;
+	font-size: 64;
+	font-style: normal;
+	font-weight: 600;
+	text: CONNECT;
+}
+
+.iconWifi {
+	width: 198;
+	height: 198;
+	source: Resource/Image/Icon/IconWifi.png;
+}
+
+.labelChooseConnectingMethod {
+	color: #FFF;
+	width: 332;
+	height: 28;
+	padding: 28 40 676 476;
+	font-family: Resource/Fonts/Poppins-Regular.ttf;
+	font-size: 20;
+	font-style: normal;
+	font-weight: 500;
+	content: Choose your connecting method;
+	text: Choose your connecting method;
+} */
