@@ -65,7 +65,7 @@
 	font-family: Resource/Fonts/Poppins-SemiBold.ttf;
 	font-size: 64;
 	font-style: normal;
-	font-weight: 600;
+	font-weight: 800;
 }
 
 .labelConnect {
@@ -75,7 +75,7 @@
 	font-family: Resource/Fonts/Poppins-SemiBold.ttf;
 	font-size: 64;
 	font-style: normal;
-	font-weight: 600;
+	font-weight: 800;
 	text: CONNECT;
 }
 
@@ -90,10 +90,9 @@
 	width: 332;
 	height: 28;
 	padding: 28 40 676 476;
-	font-family: Resource/Fonts/Poppins-Medium.ttf;
 	font-size: 20;
 	font-style: normal;
-	font-weight: 500;
+	font-weight: 200;
 	content: Choose your connecting method;
 	text: Choose your connecting method;
 }

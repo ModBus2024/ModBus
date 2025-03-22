@@ -1,5 +1,5 @@
 import QtQuick 2.15
-import QtQuick.Controls 2.9
+import QtQuick.Controls 2.5
 import QtQuick.Layouts 1.3
 import ModBus.FormatHelper 1.0
 import Qt5Compat.GraphicalEffects
@@ -77,8 +77,8 @@ BaseScene
 
             color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
             font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-            font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-            font.family: Style.modBusFont_Poppins_Medium.name
+            font.weight: Font.Normal
+            font.family: Style.modBusPoppinsFont.name
             text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
 
             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))

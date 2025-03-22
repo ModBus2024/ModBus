@@ -1,5 +1,6 @@
 import QtQuick 2.15
 import QtQuick.Layouts 1.3
+import QtQuick.Controls 2.5
 import ModBus.FormatHelper 1.0
 import Style 1.0
 
@@ -32,10 +33,10 @@ ModBusLeftPanel
 
         color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
         font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-        font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-        font.family: Style.modBusFont_Poppins_Italic.name
+//        font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+        font.weight: Font.Normal
+        font.family: Style.modBusPoppinsFont.name
         wrapMode: Text.Normal
-        // horizontalAlignment: Text.AlignLeft
         text: "Modbus"
 
     }
