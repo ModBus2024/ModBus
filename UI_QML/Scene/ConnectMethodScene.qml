@@ -7,55 +7,19 @@ import Style 1.0
 
 import "../Component"
 
-BaseScene
-{
+BaseScene {
     id: root
     objectName: "connectMethodScene"
 
-    property real nRadius: 20
-
-    Rectangle
-    {
-        anchors.fill: parent
-        color: "#121212"
-    }
-
-    Item
-    {
-        anchors.fill: parent
-
-        Image
-        {
-            id: backgroundImageId
-            visible: false
-            anchors.fill: parent
-            source: FormatHelper.getProperty(root.objectName, ModBusUIFormatHelper.Source)
-        }
-
-        OpacityMask
-        {
-            id: backgroundOpacityMaskId
-
-            width: backgroundImageId.width + root.nRadius
-            height: backgroundImageId.height + root.nRadius
-            source: backgroundImageId
-            maskSource: Rectangle
-            {
-                width: backgroundImageId.width + root.nRadius
-                height: backgroundImageId.height + root.nRadius
-                radius: root.nRadius
-            }
-        }
-    }
+    // Set background image
+    backgroundSource: FormatHelper.getProperty(root.objectName, ModBusUIFormatHelper.Source)
 
     // Set column layout for 2 connect method button
-    ColumnLayout
-    {
+    ColumnLayout {
         id: connectMethodSceneColumnLayoutId
         objectName: "connectMethodSceneColumnLayout"
 
-        anchors
-        {
+        anchors {
             top: parent.top
             left: parent.left
             bottom: parent.bottom
@@ -70,8 +34,7 @@ BaseScene
         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
         // Child Components
-        ModBusLabel
-        {
+        ModBusLabel {
             id: labelChooseConnectingMethod
             objectName: "labelChooseConnectingMethod"
 
@@ -87,8 +50,7 @@ BaseScene
             Layout.fillHeight: true
         }
 
-        ConnectMethodButton
-        {
+        ConnectMethodButton {
             id: buttonConnectTCPId
             objectName: "buttonConnectTCP"
 
@@ -104,8 +66,7 @@ BaseScene
             Layout.fillHeight: true
         }
 
-        ConnectMethodButton
-        {
+        ConnectMethodButton {
             id: buttonConnectSerialId
             objectName: "buttonConnectSerial"
             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))

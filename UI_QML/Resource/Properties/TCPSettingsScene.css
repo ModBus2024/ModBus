@@ -1,0 +1,213 @@
+.tcpSettingsScene
+{
+    padding: 36 232 0 0;
+}
+.textFieldRect
+{
+    color: #FFF;
+    width: 76;
+    height: 40;
+}
+
+.textField
+{
+    padding: 8 12 8 12;
+    color: #6D6D6D;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.tcpSettingsRect
+{
+    padding: 24 40 24 40;
+}
+
+.tcpSettingsSceneColumnLayout
+{
+    spacing: 12;
+}
+
+.labelTCPSettings
+{
+    color: #005642;
+    width: 112;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 18;
+    font-style: normal;
+    font-weight: 500;
+    content: TCP settings;
+    text: TCP settings;
+}
+
+.tcpConfigurationRowLayout
+{
+    spacing: 54;
+}
+
+.tcpConnectHandlerRowLayout
+{
+    spacing: 68;
+}
+
+.tcpTableResultColumnLayout
+{
+    spacing: 12;
+}
+
+.labelTCPIPAddress
+{
+    color: #292929;
+    width: 83;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+    content: IP Address;
+    text: IP Address;
+}
+
+.tcpIPAddressColumnLayout
+{
+    spacing: 8;
+}
+
+.tcpIPAddressTextFieldRowLayout
+{
+    spacing: 16;
+}
+
+.tcpPortColumnLayout
+{
+    spacing: 8;
+}
+
+.labelTCPPort
+{
+    color: #292929;
+    width: 32;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+    content: Port;
+    text: Port;
+}
+
+.tcpSlaveIDColumnLayout
+{
+    spacing: 8;
+}
+
+.labelTCPSlaveID
+{
+    color: #292929;
+    width: 59;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+    content: SlaveID;
+    text: SlaveID;
+}
+
+.tcpSlaveIDRowLayout
+{
+    spacing: 12;
+}
+
+.spinBoxColumnLayout
+{
+    spacing: 6;
+}
+
+.spinBoxButtonUp
+{
+    width: 16;
+    height: 16;
+    source: Resource/Image/Button/buttonTriangle-up-disable.png
+}
+
+.spinBoxButtonDown
+{
+    width: 16;
+    height: 16;
+    source: Resource/Image/Button/buttonTriangle-down-disable.png
+}
+
+.tcpSlaveSpinBox
+{
+    width: 16;
+    height: 38;
+}
+
+.tcpConnectHandlerRowLayout
+{
+    spacing: 8;
+}
+
+.labelTCPUpdateMode
+{
+    color: #292929;
+    width: 111;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+    content: Update mode;
+    text: Update mode;
+}
+
+.selectRowRect
+{
+    color: #FFF;
+    width: 352;
+    height: 40;
+}
+
+.dropdownRect
+{
+    width: 328;
+    height: 24;
+    padding: 8 12 8 12;
+}
+
+.dropdownRowLayout
+{
+    spacing: 12;
+}
+
+.labelDropdown
+{
+    width: 292;
+    color: #6D6D6D;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.iconChevronUp
+{
+    width: 24;
+    height: 24;
+    source: Resource/Image/Icon/IconChevronUp.png
+}
+
+.iconChevronDown
+{
+    width: 24;
+    height: 24;
+    source: Resource/Image/Icon/IconChevronDown.png
+}
+
+.tcpUpdateModeColumnLayout
+{
+    spacing: 12;
+}

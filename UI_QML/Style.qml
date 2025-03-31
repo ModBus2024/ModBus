@@ -1,6 +1,7 @@
 pragma Singleton
 
 import QtQuick 2.15
+
 QtObject {
     readonly property color background_bar: "#121212"
     readonly property color background_bar_hoverColor: "#292929"
@@ -13,9 +14,9 @@ QtObject {
     readonly property color disableColor: "#888888"
     readonly property color connectMethodColor: "#02C78C"
 
-    property int left : 0
-    property int right : 1
-    property int alternate : 2
+    property int left: 0
+    property int right: 1
+    property int alternate: 2
 
     // Font-Size
     readonly property int fontsize1: 64
@@ -25,10 +26,13 @@ QtObject {
     readonly property int fontsize5: 20
     readonly property int fontsize6: 18
     readonly property int fontsize7: 14
-    readonly property int fontsizeDefault : 16
+    readonly property int fontsizeDefault: 16
 
-    readonly property var systemPalette: SystemPalette { colorGroup: SystemPalette.Active }
-    readonly property var modBusPoppinsFont: FontLoader{
-            source: "qrc:/Resource/Fonts/Poppins-Regular.ttf"
-        }
+    readonly property var systemPalette: SystemPalette {
+        colorGroup: SystemPalette.Active
+    }
+
+    readonly property var modBusPoppinsFont: FontLoader {
+        source: "qrc:/Resource/Fonts/Poppins-Regular.ttf"
+    }
 }
