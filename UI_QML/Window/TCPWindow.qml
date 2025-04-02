@@ -45,7 +45,8 @@ WindowBase
         sourceWindow: root
 
         width: parent.width
-        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height)) * parent.height / FormatHelper.getWindowSize(1)
+        // vuchu: HardCode for TCP window -> Should be changed later (603 val)
+        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height)) * parent.height / 603
     }
 
     // Resize
@@ -60,8 +61,9 @@ WindowBase
         id: mainWindowSceneStackViewContainerId
         objectName: "mainWindowSceneStackViewContainerId"
 
-        width: 848 * parent.width / 1080
-        height: 732 * parent.height / 768
+        // vuchu: HardCode for TCP window -> Should be changed later
+        width: 720 * parent.width / 920
+        height: 567 * parent.height / 603
 
         anchors.left: parent.left
         anchors.right: parent.right
@@ -91,5 +93,12 @@ WindowBase
                 onLoaded: item.gModBusStack = mainWindowSceneStackViewId
             }
         }
+    }
+
+    // vuchu: HardCode for TCP window -> Should be changed later
+    Component.onCompleted:
+    {
+        width = 920
+        height = 603
     }
 }
