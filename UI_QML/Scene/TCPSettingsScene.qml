@@ -79,8 +79,9 @@ BaseScene
                     objectName: "tcpIPAddressColumnLayout"
 
                     spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
+                    width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
 
-                    // Layout.fillHeight: true
+                    Layout.fillHeight: true
 
                     ModBusLabel
                     {
@@ -105,116 +106,128 @@ BaseScene
                         objectName: "tcpIPAddressTextFieldRowLayout"
 
                         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
+                        width: tcpIPAddressColumnLayoutId.width
 
                         // Layout.fillWidth: true
 
                         ModBusTextField
                         {
                             numberTest: 192
-                            Layout.fillWidth: true
+                            //                            Layout.fillWidth: true
                             Layout.fillHeight: true
                         }
 
                         ModBusTextField
                         {
                             numberTest: 168
-                            Layout.fillWidth: true
+                            //                            Layout.fillWidth: true
                             Layout.fillHeight: true
                         }
 
                         ModBusTextField
                         {
                             numberTest: 0
-                            Layout.fillWidth: true
+                            //                            Layout.fillWidth: true
                             Layout.fillHeight: true
                         }
 
                         ModBusTextField
                         {
                             numberTest: 7
-                            Layout.fillWidth: true
+                            //                            Layout.fillWidth: true
                             Layout.fillHeight: true
                         }
                     }
                 }
 
-                ColumnLayout
+                RowLayout
                 {
-                    id: tcpPortColumnLayoutId
-                    objectName: "tcpPortColumnLayout"
-
+                    id: tcpPortSlaveWrapperRowLayoutId
+                    objectName: "tcpPortSlaveWrapperRowLayout"
                     spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
 
-                    ModBusLabel
+                    ColumnLayout
                     {
-                        id: labelTCPPortId
-                        objectName: "labelTCPPort"
-
-                        color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                        font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                        font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                        font.family: Style.modBusPoppinsFont.name
-                        text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-
+                        id: tcpPortColumnLayoutId
+                        objectName: "tcpPortColumnLayout"
                         width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
 
-                        // Layout.fillHeight: true
-                    }
-
-                    ModBusTextField
-                    {
-                        numberTest: 502
-                        Layout.fillWidth: true
                         Layout.fillHeight: true
-                    }
-                }
-
-                ColumnLayout
-                {
-                    id: tcpSlaveIDColumnLayoutId
-                    objectName: "tcpSlaveIDColumnLayout"
-
-                    spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
-
-                    ModBusLabel
-                    {
-                        id: labelTCPSlaveIDId
-                        objectName: "labelTCPSlaveID"
-
-                        color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                        font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                        font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                        font.family: Style.modBusPoppinsFont.name
-                        text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-
-                        width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
-                        // Layout.fillHeight: true
-                    }
-
-                    RowLayout
-                    {
-                        id: tcpSlaveIDRowLayoutId
-                        objectName: "tcpSlaveIDRowLayout"
-
                         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
-                        ModBusTextField
+                        ModBusLabel
                         {
-                            numberTest: 2
-                            Layout.fillWidth: true
-                            Layout.fillHeight: true
-                        }
+                            id: labelTCPPortId
+                            objectName: "labelTCPPort"
 
-                        ModBusSpinBox
-                        {
-                            id: tcpSlaveSpinBoxId
-                            objectName: "tcpSlaveSpinBox"
+                            color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                            font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                            font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                            font.family: Style.modBusPoppinsFont.name
+                            text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
 
                             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+
+                            // Layout.fillHeight: true
+                        }
+
+                        ModBusTextField
+                        {
+                            numberTest: 502
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                        }
+                    }
+
+                    ColumnLayout
+                    {
+                        id: tcpSlaveIDColumnLayoutId
+                        objectName: "tcpSlaveIDColumnLayout"
+
+                        spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
+
+                        ModBusLabel
+                        {
+                            id: labelTCPSlaveIDId
+                            objectName: "labelTCPSlaveID"
+
+                            color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                            font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                            font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                            font.family: Style.modBusPoppinsFont.name
+                            text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
+
+                            width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                            height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+
+                            // Layout.fillHeight: true
+                        }
+
+                        RowLayout
+                        {
+                            id: tcpSlaveIDRowLayoutId
+                            objectName: "tcpSlaveIDRowLayout"
+
+                            spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
+
+                            ModBusTextField
+                            {
+                                numberTest: 2
+                                Layout.fillWidth: true
+                                Layout.fillHeight: true
+                            }
+
+                            ModBusSpinBox
+                            {
+                                id: tcpSlaveSpinBoxId
+                                objectName: "tcpSlaveSpinBox"
+
+                                width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                                height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                            }
                         }
                     }
                 }
@@ -224,7 +237,7 @@ BaseScene
             {
                 id: tcpConnectHandlerRowLayoutId
                 objectName: "tcpConnectHandlerRowLayout"
-
+                z: 20
                 spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
                 ColumnLayout
@@ -233,7 +246,9 @@ BaseScene
                     objectName: "tcpUpdateModeColumnLayout"
 
                     spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
+                    width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
 
+                    Layout.fillHeight: true
                     ModBusLabel
                     {
                         id: labelTCPUpdateModeId
@@ -253,29 +268,57 @@ BaseScene
 
                     ModBusDropdown
                     {
+                        id: modBusDropDownId
                         sModeUpdate: "Manually"
-                        sIconName: "iconChevronDown"
+                        width: tcpUpdateModeColumnLayoutId.width
+                        Layout.fillHeight: true
+                        MouseArea
+                        {
+                            anchors.fill: parent
+                            onClicked:
+                            {
+                                parent.focus = !parent.focus
+                            }
+                        }
                     }
                 }
 
-                // Rectangle
-                // {
-                //     visible: true
-                //     color: "red"
-                //     Layout.fillWidth: true
-                // }
+                ModBusButton
+                {
+                    id: buttonTCPConnectId
+                    objectName: "buttonTCPConnect"
+
+                    width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                    height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+
+                    color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+
+                    anchors.bottom: parent.bottom
+
+                    // Layout.fillWidth: true
+                    //                     Layout.fillHeight: true
+
+                    radius: 20
+
+                    // Set default properties
+                    // backgroundSource_Default: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
+                    // backgroundColor_Hover: "#D62929"
+                    // bHaveBackground: true
+                    // bHoverEnabled: true
+                }
             }
 
             Rectangle
             {
-                // width: tcpSettingsSceneRectId.width
                 height: 24
 
                 Layout.fillWidth: true
 
                 color: "transparent"
-                Image {
+                Image
+                {
                     id: separatorId
+                    visible: true
                     source: "qrc:/Resource/Image/Icon/Separator.png"
 
                     width: parent.width
@@ -288,6 +331,40 @@ BaseScene
             {
                 id: tcpTableResultColumnLayoutId
                 objectName: "tcpTableResultColumnLayout"
+
+                Rectangle
+                {
+                    id: tcpTitleUpdateExportTableResultRectId
+                    objectName: "tcpTitleUpdateExportTableResultRect"
+
+                    color: "transparent"
+                    width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                    height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+
+                    Layout.fillWidth: true
+
+
+                    ModBusLabel
+                    {
+                        id: labelTCPTitleTableResultId
+                        objectName: "labelTCPTitleTableResult"
+
+                        anchors.left: parent.left
+                        anchors.verticalCenter: parent.verticalCenter
+
+                        color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                        font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                        font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                        font.family: Style.modBusPoppinsFont.name
+                        text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
+
+                        width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+
+                        // Layout.fillHeight: true
+                    }
+
+                }
             }
         }
     }

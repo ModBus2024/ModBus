@@ -1,6 +1,6 @@
 .tcpSettingsScene
 {
-    padding: 36 232 0 0;
+    padding: 36 200 0 0;
 }
 .textFieldRect
 {
@@ -44,12 +44,17 @@
 
 .tcpConfigurationRowLayout
 {
-    spacing: 54;
+    spacing: 68;
 }
 
 .tcpConnectHandlerRowLayout
 {
     spacing: 68;
+}
+
+.tcpPortSlaveWrapperRowLayout
+{
+    spacing: 40;
 }
 
 .tcpTableResultColumnLayout
@@ -73,6 +78,7 @@
 .tcpIPAddressColumnLayout
 {
     spacing: 8;
+    width: 352;
 }
 
 .tcpIPAddressTextFieldRowLayout
@@ -83,6 +89,7 @@
 .tcpPortColumnLayout
 {
     spacing: 8;
+    width: 76;
 }
 
 .labelTCPPort
@@ -146,11 +153,6 @@
     height: 38;
 }
 
-.tcpConnectHandlerRowLayout
-{
-    spacing: 8;
-}
-
 .labelTCPUpdateMode
 {
     color: #292929;
@@ -164,26 +166,26 @@
     text: Update mode;
 }
 
-.selectRowRect
+.selectRowCollapsedRect
 {
     color: #FFF;
     width: 352;
     height: 40;
 }
 
-.dropdownRect
+.dropdownCollapsedRect
 {
     width: 328;
     height: 24;
     padding: 8 12 8 12;
 }
 
-.dropdownRowLayout
+.dropdownCollapsedRowLayout
 {
     spacing: 12;
 }
 
-.labelDropdown
+.labelDropdownCollapsed
 {
     width: 292;
     color: #6D6D6D;
@@ -209,5 +211,66 @@
 
 .tcpUpdateModeColumnLayout
 {
-    spacing: 12;
+    spacing: 8;
+    width: 352;
+}
+
+.selectRowExpandedRect
+{
+    color: #FFF;
+    width: 352;
+    height: 88;
+}
+
+.dropdownExpandedColumnLayout
+{
+    spacing: 6;
+}
+
+.labelDropdownExpandedManually
+{
+    width: 328;
+    height: 24;
+    color: #6D6D6D;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.labelDropdownExpandedAutowithaperiodtime
+{
+    width: 328;
+    height: 24;
+    color: #6D6D6D;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.buttonTCPConnect
+{
+    width: 220;
+    height: 40;
+    color: #005642;
+}
+
+.tcpTitleUpdateExportTableResultRect
+{
+    width: 640;
+    height: 40;
+}
+
+.labelTCPTitleTableResult
+{
+    color: #005642;
+    width: 106;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 18;
+    font-style: normal;
+    font-weight: 500;
+    content: Table result;
+    text: Table result;
 }

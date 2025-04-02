@@ -10,6 +10,13 @@ ApplicationWindow
     height: FormatHelper.getWindowSize(1)
     visible: true
 
+    // vuchu: This mouse area used to change focus property of TCP Scene each time clicked into Window's EmptySpace
+    MouseArea
+    {
+        id: forceFocusSceneId
+        anchors.fill: parent
+        onClicked: forceActiveFocus()
+    }
     // MainBackground Rectangle
     Rectangle
     {

@@ -7,9 +7,9 @@ import Style 1.0
 Rectangle
 {
     id: root
-    objectName: "selectRowRect"
+    objectName: "selectRowCollapsedRect"
 
-    property string sIconName: ""
+    // property string sIconName: ""
     property string sModeUpdate: ""
 
     width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
@@ -22,21 +22,18 @@ Rectangle
     {
         color: "#888888"
         width: 0.5
-        // pixelAligned: true
+        pixelAligned: true
     }
 
-    MouseArea
+    onFocusChanged:
     {
-        id: testMouseAreaId
-        z: 10
-        onClicked: testRectId.visible = !testRectId.visible
-        anchors.fill: parent
+        changeselectRowExpandedRectIdVisible(focus)
     }
 
     Rectangle
     {
-        id: dropdownRectId
-        objectName: "dropdownRect"
+        id: dropdownCollapsedRectId
+        objectName: "dropdownCollapsedRect"
 
         width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
@@ -47,14 +44,12 @@ Rectangle
             left: parent.left
             topMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.TOP_PADDING)
             leftMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.LEFT_PADDING)
-            // bottomMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.BOTTOM_PADDING)
-            // rightMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.RIGHT_PADDING)
         }
 
         RowLayout
         {
-            id: dropdownRowLayoutId
-            objectName: "dropdownRowLayout"
+            id: dropdownCollapsedRowLayoutId
+            objectName: "dropdownCollapsedRowLayout"
 
             spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
@@ -62,24 +57,19 @@ Rectangle
 
             Rectangle
             {
-                width: parseFloat(FormatHelper.getProperty("labelDropdown", ModBusUIFormatHelper.Width))
-                // height: parseFloat(FormatHelper.getProperty("labelDropdown", ModBusUIFormatHelper.Height))
+                width: parseFloat(FormatHelper.getProperty("labelDropdownCollapsed", ModBusUIFormatHelper.Width))
 
-                // color: "red"
                 Layout.fillHeight: true
                 ModBusLabel
                 {
-                    id: labelDropdownId
-                    objectName: "labelDropdown"
+                    id: labelDropdownCollapsedId
+                    objectName: "labelDropdownCollapsed"
 
                     color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
                     font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
                     font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                     font.family: Style.modBusPoppinsFont.name
                     text: sModeUpdate
-
-                    // width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                    // height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
 
                     anchors.fill: parent
                 }
@@ -88,12 +78,13 @@ Rectangle
             ModBusIcon
             {
                 id: chevronIconId
-                objectName: sIconName
+                objectName: "iconChevronDown"
 
                 width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                 // height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
 
                 Layout.fillHeight: true
+                anchors.right: parent.right
 
                 //Layout.fillHeight: true
                 Layout.alignment: Qt.AlignVCenter
@@ -106,36 +97,166 @@ Rectangle
 
     Rectangle
     {
-        id: testRectId
+        id: selectRowExpandedRectId
+        objectName: "selectRowExpandedRect"
+
         visible: false
-        width: parent.width
-        height: 120
+        width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
 
-        color: "red"
-
+        color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
         anchors
         {
             top: parent.bottom
             left: parent.left
             topMargin: 4
         }
-
-        onVisibleChanged:
+        Rectangle
         {
-            if (visible)
+            anchors.fill: parent
+            color: "transparent"
+            radius: 4
+            border
             {
-                testAnimationId.start()
+                color: "#888888"
+                width: 0.5
+                pixelAligned: true
+            }
+
+            Rectangle
+            {
+                anchors
+                {
+                    top: parent.top
+                    left: parent.left
+                    bottom: parent.bottom
+                    right: parent.right
+                    topMargin: FormatHelper.getPadding("dropdownCollapsedRect", ModBusUIFormatHelper.TOP_PADDING)
+                    leftMargin: FormatHelper.getPadding("dropdownCollapsedRect", ModBusUIFormatHelper.LEFT_PADDING)
+                    bottomMargin: FormatHelper.getPadding("dropdownCollapsedRect", ModBusUIFormatHelper.BOTTOM_PADDING)
+                    rightMargin: FormatHelper.getPadding("dropdownCollapsedRect", ModBusUIFormatHelper.RIGHT_PADDING)
+                }
+
+                ColumnLayout
+                {
+                    id: dropdownExpandedColumnLayoutId
+                    objectName: "dropdownExpandedColumnLayout"
+
+                    spacing: parseFloat(FormatHelper.getProperty("dropdownExpandedColumnLayout", ModBusUIFormatHelper.Spacing))
+
+                    anchors.fill: parent
+
+                    Rectangle
+                    {
+                        width: parseFloat(FormatHelper.getProperty("labelDropdownExpandedManually", ModBusUIFormatHelper.Width))
+
+                        Layout.fillHeight: true
+                        ModBusLabel
+                        {
+                            id: labelDropdownExpandedManuallyId
+                            objectName: "labelDropdownExpandedManually"
+
+                            color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                            font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                            font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                            font.family: Style.modBusPoppinsFont.name
+                            text: "Manually"
+
+                            anchors.fill: parent
+                        }
+                    }
+
+                    Rectangle
+                    {
+                        height: 12
+
+                        Layout.fillWidth: true
+
+                        color: "transparent"
+
+                        Image
+                        {
+                            id: separatorId
+                            visible: true
+                            source: "qrc:/Resource/Image/Icon/Separator.png"
+
+                            width: parent.width
+
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+                    }
+
+                    Rectangle
+                    {
+                        width: parseFloat(FormatHelper.getProperty("labelDropdownExpandedAutowithaperiodtime", ModBusUIFormatHelper.Width))
+
+                        Layout.fillHeight: true
+                        ModBusLabel
+                        {
+                            id: labelDropdownExpandedAutowithaperiodtimeId
+                            objectName: "labelDropdownExpandedAutowithaperiodtime"
+
+                            color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                            font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                            font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                            font.family: Style.modBusPoppinsFont.name
+                            text: "Auto with a period time"
+
+                            anchors.fill: parent
+                        }
+                    }
+                }
             }
         }
     }
 
     SequentialAnimation {
-        id: testAnimationId
-        PropertyAction { target: testRectId; property: "visible"; value: true }
-        NumberAnimation { target: testRectId; property: "height"; from: 0; to: 120; duration: 300; easing.type: Easing.OutQuad }
+        id: dropdownExpandedAnimationId
+
+        PropertyAction
+        {
+            target: selectRowExpandedRectId
+            property: "visible"
+            value: true
+        }
+
+        NumberAnimation
+        {
+            target: selectRowExpandedRectId
+            property: "height"
+            from: 0
+            to: parseFloat(FormatHelper.getProperty("selectRowExpandedRect", ModBusUIFormatHelper.Height))
+            duration: 1000
+            easing.type: Easing.OutQuad
+        }
     }
 
+    SequentialAnimation {
+        id: dropdownCollapsedAnimationId
+
+        PropertyAction
+        {
+            target: selectRowExpandedRectId
+            property: "visible"
+            value: true
+        }
+
+        NumberAnimation
+        {
+            target: selectRowExpandedRectId
+            property: "height"
+            from: parseFloat(FormatHelper.getProperty("selectRowExpandedRect", ModBusUIFormatHelper.Height))
+            to: 0
+            duration: 1000
+            easing.type: Easing.OutQuad
+        }
+    }
+
+    // Methods
+    function changeselectRowExpandedRectIdVisible(_visible: bool)
+    {
+        chevronIconId.objectName = _visible ? "iconChevronUp" : "iconChevronDown"
+        var animationRef = _visible ? dropdownExpandedAnimationId : dropdownCollapsedAnimationId
+        animationRef.start()
+    }
 }
-
-
-
