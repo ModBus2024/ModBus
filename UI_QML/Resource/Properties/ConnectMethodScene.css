@@ -30,10 +30,10 @@
 .labelSerialConnect {
 	color: #FFF;
 	font-family: Poppins;
-	font-size: 64px;
+        font-size: 64;
 	font-style: normal;
 	font-weight: 600;
-	line-height: 76px;
+        line-height: 76;
 	text: CONNECT;
 }
 
