@@ -34,8 +34,10 @@
         <file>Resource/Image/Button/buttonTriangle-up-enable.png</file>
         <file>Resource/Image/Icon/IconChevronDown.png</file>
         <file>Resource/Image/Icon/IconChevronUp.png</file>
+        <file>Resource/Image/Icon/IconExport.png</file>
         <file>Resource/Image/Icon/IconOpen.png</file>
         <file>Resource/Image/Icon/IconSerial.png</file>
+        <file>Resource/Image/Icon/IconTCPWifi.png</file>
         <file>Resource/Image/Icon/IconWifi.png</file>
         <file>Resource/Image/Icon/Separator.png</file>
         <file>Resource/Properties/ConnectMethodScene.css</file>
