@@ -45,8 +45,6 @@ BaseScene
 
             spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
-            // Layout.fillWidth: true
-
             ModBusLabel
             {
                 id: labelTCPSettingsId
@@ -60,8 +58,6 @@ BaseScene
 
                 width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                 height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
-                // Layout.fillHeight: true
             }
 
             RowLayout
@@ -70,8 +66,6 @@ BaseScene
                 objectName: "tcpConfigurationRowLayout"
 
                 spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
-
-                // Layout.fillWidth: true
 
                 ColumnLayout
                 {
@@ -96,8 +90,6 @@ BaseScene
 
                         width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
-                        // Layout.fillHeight: true
                     }
 
                     RowLayout
@@ -108,33 +100,27 @@ BaseScene
                         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
                         width: tcpIPAddressColumnLayoutId.width
 
-                        // Layout.fillWidth: true
-
                         ModBusTextField
                         {
                             numberTest: 192
-                            //                            Layout.fillWidth: true
                             Layout.fillHeight: true
                         }
 
                         ModBusTextField
                         {
                             numberTest: 168
-                            //                            Layout.fillWidth: true
                             Layout.fillHeight: true
                         }
 
                         ModBusTextField
                         {
                             numberTest: 0
-                            //                            Layout.fillWidth: true
                             Layout.fillHeight: true
                         }
 
                         ModBusTextField
                         {
                             numberTest: 7
-                            //                            Layout.fillWidth: true
                             Layout.fillHeight: true
                         }
                     }
@@ -170,8 +156,6 @@ BaseScene
 
                             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
-                            // Layout.fillHeight: true
                         }
 
                         ModBusTextField
@@ -202,8 +186,6 @@ BaseScene
 
                             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
-                            // Layout.fillHeight: true
                         }
 
                         RowLayout
@@ -262,8 +244,6 @@ BaseScene
 
                         width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
-                        // Layout.fillHeight: true
                     }
 
                     ModBusDropdown
@@ -295,16 +275,7 @@ BaseScene
 
                     anchors.bottom: parent.bottom
 
-                    // Layout.fillWidth: true
-                    //                     Layout.fillHeight: true
-
                     radius: 20
-
-                    // Set default properties
-                    // backgroundSource_Default: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
-                    // backgroundColor_Hover: "#D62929"
-                    // bHaveBackground: true
-                    // bHoverEnabled: true
 
                     Rectangle
                     {
@@ -347,7 +318,6 @@ BaseScene
                                 width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                                 height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
 
-                                //Layout.fillHeight: true
                                 Layout.alignment: Qt.AlignVCenter
 
                                 // Set default properties
@@ -468,9 +438,6 @@ BaseScene
                             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
 
-                            //Layout.fillHeight: true
-                            // Layout.alignment: Qt.AlignVCenter
-
                             // Set default properties
                             sIconSource: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
                         }
@@ -482,12 +449,10 @@ BaseScene
                     id: containerTableResultRectId
                     objectName: "containerTableResultRect"
 
-                    // visible: true
                     color: "transparent"
 
                     width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                     height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                    // Layout.fillHeight: true
                     Layout.fillWidth: true
 
                     ListModel
@@ -512,11 +477,11 @@ BaseScene
                         objectName: "tableResultColumnLayout"
                         anchors.fill: parent
 
-                        // anchors.fill: parent
                         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
                         Rectangle
                         {
+                            id: headerRowContainerRectId
                             width: 600
                             height: 20
                             Layout.fillWidth: true
@@ -585,25 +550,22 @@ BaseScene
 
                         Rectangle
                         {
-                            // width: 448
-                            // height: 100
+                            id: tableViewIdContainerRectId
                             Layout.fillHeight: true
                             Layout.fillWidth: true
 
                             color: "transparent"
-                            // anchors.left: parent.left
-                            // anchors.bottom: containerTableResultRectId.bottom
-                            // anchors.bottomMargin: 12
 
                             // Table content
                             TableView
                             {
-                                id: tableView
+                                id: tableViewId
                                 anchors.fill: parent
                                 clip: true
                                 model: tableModel
                                 columnSpacing: 100
                                 rowSpacing: 12
+                                flickableDirection: Qt.Vertical // vu.chu: Set tableViewId only Flickable by Vertical direction
                                 rowHeightProvider: function(row)
                                 {
                                     return 20
@@ -611,8 +573,7 @@ BaseScene
 
                                 delegate: Item
                                 {
-                                    width: tableView.width
-
+                                    width: tableViewId.width
                                     ModBusLabel
                                     {
                                         id: labelAddressRowId
@@ -674,75 +635,52 @@ BaseScene
                                     }
                                 }
 
-                                ScrollBar.vertical: ScrollBar
+                                onContentHeightChanged:
                                 {
-                                    policy: ScrollBar.AlwaysOn
-                                    width: 6
-                                    contentItem: Rectangle
-                                    {
-                                        id: contentItemScrollBarId
-                                        objectName: "contentItemScrollBar"
+                                    scrollBarContainerRectId.visible = contentHeight > height
+                                }
+                            }
 
-                                        color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                        // width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                        // height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                                        radius: 3
-                                    }
-                                    background: Rectangle
-                                    {
-                                        id: backgroundScrollBarId
-                                        objectName: "backgroundScrollBar"
+                            /*
+                                vu.chu: External custom ScrollBar
+                                        Target: tableViewId
+                                        Default visibility: false (Only show ScrollBar when content is overflow)
+                            */
+                            Rectangle
+                            {
+                                id: scrollBarContainerRectId
+                                objectName: "backgroundScrollBar"
+                                height: tableViewId.height
+                                clip: true // Make sure this property was set to bound scroll behavior
+                                visible: false
+                                width: 6
+                                color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                                radius: 3
+                                anchors
+                                {
+                                    top: tableViewId.top
+                                    right: tableViewId.right
+                                    bottom: tableViewId.bottom
+                                }
 
-                                        color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                        // width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                        // height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                                        radius: 3
-                                    }
+                                // ScrollBar cursor
+                                Rectangle
+                                {
+                                    id: scrollBarRectId
+                                    objectName: "contentItemScrollBar"
+                                    y: tableViewId.visibleArea.yPosition * tableViewId.height
+                                    color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                                    radius: 3
+                                    height: tableViewId.visibleArea.heightRatio * tableViewId.height
+                                    width: parent.width
                                 }
                             }
                         }
+
                         Item {
                             id: testSpacing12
                         }
                     }
-
-                    // Rectangle
-                    // {
-                    //     id: testScrollBarId
-                    //     width: 6
-                    //     height: 215
-                    //     color: "transparent"
-                    //     anchors.right: parent.right
-                    //     anchors.top: parent.top
-                    //     anchors.rightMargin: 9
-                    //     anchors.bottomMargin: 12
-
-                    //     ScrollBar.vertical: ScrollBar
-                    //     {
-                    //         policy: ScrollBar.AlwaysOn
-                    //         width: 6
-                    //         contentItem: Rectangle
-                    //         {
-                    //             id: contentItemScrollBarId
-                    //             objectName: "contentItemScrollBar"
-
-                    //             color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                    //             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                    //             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                    //             radius: 3
-                    //         }
-                    //         background: Rectangle
-                    //         {
-                    //             id: backgroundScrollBarId
-                    //             objectName: "backgroundScrollBar"
-
-                    //             color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                    //             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                    //             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                    //             radius: 3
-                    //         }
-                    //     }
-                    // }
                 }
             }
         }
