@@ -18,14 +18,13 @@ Page
     MouseArea
     {
         id: forceFocusSceneId
+
         anchors.fill: parent
         onClicked: forceActiveFocus()
     }
 
     Rectangle
     {
-        // id: backgroundContainerRectId
-
         visible: true
         anchors.fill: parent
         color: Style.background_bar
@@ -34,6 +33,7 @@ Page
     Image
     {
         id: backgroundImageId
+
         visible: false
         anchors.fill: parent
         source: backgroundSource
@@ -54,7 +54,6 @@ Page
 
         width: root.width + root.nRadius
         height: root.height + root.nRadius
-
         source: (root.backgroundSource == "") ? backgroundContainerRectId : backgroundImageId
         maskSource: Rectangle
         {

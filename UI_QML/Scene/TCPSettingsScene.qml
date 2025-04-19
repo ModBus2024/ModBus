@@ -17,14 +17,12 @@ BaseScene
         objectName: "tcpSettingsRect"
 
         color: Style.background_mainScreen
-
         anchors
         {
             top: parent.top
             left: parent.left
             bottom: parent.bottom
             right: parent.right
-
             topMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.TOP_PADDING)
             leftMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.LEFT_PADDING)
             bottomMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.BOTTOM_PADDING)
@@ -42,7 +40,6 @@ BaseScene
                 left: parent.left
                 right: parent.right
             }
-
             spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
             ModBusLabel
@@ -55,7 +52,6 @@ BaseScene
                 font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                 font.family: Style.modBusPoppinsFont.name
                 text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-
                 width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                 height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
             }
@@ -74,7 +70,6 @@ BaseScene
 
                     spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
                     width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-
                     Layout.fillHeight: true
 
                     ModBusLabel
@@ -87,7 +82,6 @@ BaseScene
                         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                         font.family: Style.modBusPoppinsFont.name
                         text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-
                         width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
                     }
@@ -130,6 +124,7 @@ BaseScene
                 {
                     id: tcpPortSlaveWrapperRowLayoutId
                     objectName: "tcpPortSlaveWrapperRowLayout"
+
                     spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
                     Layout.fillWidth: true
                     Layout.fillHeight: true
@@ -138,8 +133,8 @@ BaseScene
                     {
                         id: tcpPortColumnLayoutId
                         objectName: "tcpPortColumnLayout"
-                        width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
 
+                        width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                         Layout.fillHeight: true
                         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
@@ -153,7 +148,6 @@ BaseScene
                             font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                             font.family: Style.modBusPoppinsFont.name
                             text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-
                             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
                         }
@@ -183,7 +177,6 @@ BaseScene
                             font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                             font.family: Style.modBusPoppinsFont.name
                             text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-
                             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
                         }
@@ -219,6 +212,7 @@ BaseScene
             {
                 id: tcpConnectHandlerRowLayoutId
                 objectName: "tcpConnectHandlerRowLayout"
+
                 z: 20
                 spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
@@ -229,8 +223,8 @@ BaseScene
 
                     spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
                     width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-
                     Layout.fillHeight: true
+
                     ModBusLabel
                     {
                         id: labelTCPUpdateModeId
@@ -241,7 +235,6 @@ BaseScene
                         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                         font.family: Style.modBusPoppinsFont.name
                         text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-
                         width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
                     }
@@ -250,8 +243,10 @@ BaseScene
                     {
                         id: modBusDropDownId
                         sModeUpdate: "Manually"
+
                         width: tcpUpdateModeColumnLayoutId.width
                         Layout.fillHeight: true
+
                         MouseArea
                         {
                             anchors.fill: parent
@@ -263,83 +258,21 @@ BaseScene
                     }
                 }
 
-                ModBusButton
+                Item
                 {
-                    id: buttonTCPConnectId
-                    objectName: "buttonTCPConnect"
+                    id: buttonContainer
 
-                    width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                    height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                    width: 220
+                    height: 40
 
-                    color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-
-                    anchors.bottom: parent.bottom
-
-                    radius: 20
-
-                    Rectangle
+                    ConnectButton
                     {
-                        id: testContentButtonRectId
-                        objectName: "testContentButtonRect"
 
-                        width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                        color: "transparent"
+                    }
 
-                        anchors
-                        {
-                            top: parent.top
-                            left: parent.left
-                            bottom: parent.bottom
-                            right: parent.right
+                    LoadingButton
+                    {
 
-                            topMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.TOP_PADDING)
-                            leftMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.LEFT_PADDING)
-                            bottomMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.BOTTOM_PADDING)
-                            rightMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.RIGHT_PADDING)
-                        }
-
-                        RowLayout
-                        {
-                            id: testContentButtonRowLayoutId
-                            objectName: "testContentButtonRowLayout"
-
-                            spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
-
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            anchors.verticalCenter: parent.verticalCenter
-
-                            // Icon
-                            ModBusIcon
-                            {
-                                id: wifiIconId
-                                objectName: "iconTCPWifi"
-
-                                width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
-                                Layout.alignment: Qt.AlignVCenter
-
-                                // Set default properties
-                                sIconSource: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
-                            }
-
-                            // Label Connect
-                            ModBusLabel
-                            {
-                                id: labelConnectId
-                                objectName: "labelTCPConnect"
-
-                                width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
-                                color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                                font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                                font.family: Style.modBusPoppinsFont.name
-                                text: "CONNECT"
-                            }
-                        }
                     }
                 }
             }
@@ -347,18 +280,16 @@ BaseScene
             Rectangle
             {
                 height: 24
-
                 Layout.fillWidth: true
-
                 color: "transparent"
+
                 Image
                 {
                     id: separatorId
                     visible: true
+
                     source: "qrc:/Resource/Image/Icon/Separator.png"
-
                     width: parent.width
-
                     anchors.verticalCenter: parent.verticalCenter
                 }
             }
@@ -378,7 +309,6 @@ BaseScene
                     color: "transparent"
                     width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                     height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
                     Layout.fillWidth: true
 
                     ModBusLabel
@@ -388,7 +318,6 @@ BaseScene
 
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
-
                         color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
                         font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
                         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
@@ -402,7 +331,6 @@ BaseScene
                         objectName: "tcpUpdateExportRowLayout"
 
                         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
-
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
 
@@ -413,7 +341,6 @@ BaseScene
 
                             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
                             color: "transparent"
 
                             ModBusLabel
@@ -450,7 +377,6 @@ BaseScene
                     objectName: "containerTableResultRect"
 
                     color: "transparent"
-
                     width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                     height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
                     Layout.fillWidth: true
@@ -475,8 +401,8 @@ BaseScene
                     {
                         id: tableResultColumnLayoutId
                         objectName: "tableResultColumnLayout"
-                        anchors.fill: parent
 
+                        anchors.fill: parent
                         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
                         Rectangle
@@ -505,11 +431,8 @@ BaseScene
                                     font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                                     font.family: Style.modBusPoppinsFont.name
                                     text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-
                                     width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                                     height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
-                                    // Layout.fillHeight: true
                                 }
 
                                 ModBusLabel
@@ -522,11 +445,8 @@ BaseScene
                                     font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                                     font.family: Style.modBusPoppinsFont.name
                                     text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-
                                     width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                                     height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
-                                    // Layout.fillHeight: true
                                 }
 
                                 ModBusLabel
@@ -539,11 +459,8 @@ BaseScene
                                     font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                                     font.family: Style.modBusPoppinsFont.name
                                     text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-
                                     width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                                     height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
-                                    // Layout.fillHeight: true
                                 }
                             }
                         }
@@ -579,19 +496,14 @@ BaseScene
                                         id: labelAddressRowId
                                         objectName: "labelcontentTableResult"
 
-                                        // anchors.left: labeltitleAddressId.left
                                         x: labeltitleAddressId.x
-
                                         color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
                                         font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
                                         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                                         font.family: Style.modBusPoppinsFont.name
                                         text: model.address
-
                                         Layout.preferredWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                                         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
-                                        // Layout.fillHeight: true
                                     }
 
                                     ModBusLabel
@@ -599,19 +511,14 @@ BaseScene
                                         id: labelNameRowId
                                         objectName: "labelcontentTableResult"
 
-                                        // anchors.left: labeltitleNameId.left
                                         x: labeltitleNameId.x
-
                                         color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
                                         font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
                                         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                                         font.family: Style.modBusPoppinsFont.name
                                         text: model.name
-
                                         Layout.preferredWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                                         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
-                                        // Layout.fillHeight: true
                                     }
 
                                     ModBusLabel
@@ -619,19 +526,14 @@ BaseScene
                                         id: labelValueRowId
                                         objectName: "labelcontentTableResult"
 
-                                        // anchors.left: labeltitleValueId.left
                                         x: labeltitleValueId.x
-
                                         color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
                                         font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
                                         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                                         font.family: Style.modBusPoppinsFont.name
                                         text: model.value
-
                                         Layout.preferredWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                                         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
-                                        // Layout.fillHeight: true
                                     }
                                 }
 

@@ -14,7 +14,6 @@ Rectangle
         objectName: "spinBoxColumnLayout"
 
         anchors.fill: parent
-
         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
         // Up Button

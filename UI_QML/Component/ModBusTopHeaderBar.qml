@@ -4,9 +4,11 @@ import Style 1.0
 Rectangle
 {
     id: root
+
+    property var sourceWindow: NULL
+
     visible: true
     color: Style.background_bar
-    property var sourceWindow: NULL
 
     MouseArea
     {

@@ -43,7 +43,6 @@ WindowBase
         objectName: "mainWindowTopHeaderBar"
 
         sourceWindow: root
-
         width: parent.width
         // vuchu: HardCode for TCP window -> Should be changed later (603 val)
         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height)) * parent.height / 603
@@ -61,34 +60,35 @@ WindowBase
         id: mainWindowSceneStackViewContainerId
         objectName: "mainWindowSceneStackViewContainerId"
 
+        property var paddingArr: [anchors.topMargin, anchors.leftMargin, anchors.bottomMargin, anchors.rightMargin]
+
         // vuchu: HardCode for TCP window -> Should be changed later
         width: 720 * parent.width / 920
         height: 567 * parent.height / 603
-
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.top: mainWindowTopHeaderBarId.bottom
-        anchors.bottom: parent.bottom
         anchors
         {
+            left: parent.left
+            right: parent.right
+            top: mainWindowTopHeaderBarId.bottom
+            bottom: parent.bottom
             leftMargin: FormatHelper.getPadding("tcpSettingsScene", ModBusUIFormatHelper.LEFT_PADDING)
             bottomMargin: FormatHelper.getPadding("tcpSettingsScene", ModBusUIFormatHelper.BOTTOM_PADDING)
             rightMargin: FormatHelper.getPadding("tcpSettingsScene", ModBusUIFormatHelper.RIGHT_PADDING)
         }
 
-        property var paddingArr: [anchors.topMargin, anchors.leftMargin, anchors.bottomMargin, anchors.rightMargin]
-
         StackView
         {
             id: mainWindowSceneStackViewId
             objectName: "mainWindowSceneStackViewId"
+
             width: parent.width
             height: parent.height
             anchors.centerIn: parent
             initialItem: Loader
             {
-                anchors.fill: parent
                 id: sceneLoaderId
+
+                anchors.fill: parent
                 sourceComponent: tcpSettingsSceneContainerId
                 onLoaded: item.gModBusStack = mainWindowSceneStackViewId
             }
