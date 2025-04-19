@@ -249,7 +249,7 @@
     font-weight: 400;
 }
 
-.buttonTCPConnect
+.buttonConnect
 {
     width: 220;
     height: 40;
@@ -275,14 +275,14 @@
     text: Table result;
 }
 
-.testContentButtonRect
+.contentButtonContainerRect
 {
     width: 220;
     height: 40;
     padding: 8 24 8 24;
 }
 
-.testContentButtonRowLayout
+.contentButtonRowLayout
 {
     width: 101;
     height: 24;
@@ -417,4 +417,42 @@
     color: #6D6D6D;
     width: 6;
     height: 52;
+}
+
+.labelTCPLoading
+{
+    color: #FFF;
+    width: 77;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 500;
+    text: Loading...;
+}
+
+.buttonLoading
+{
+    width: 220;
+    height: 40;
+    color: #02C78C;
+}
+
+.buttonDisconnect
+{
+    width: 220;
+    height: 40;
+    color: #A14040;
+}
+
+.labelTCPDisconnect
+{
+    color: #FFF;
+    width: 91;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 500;
+    text: Loading...;
 }

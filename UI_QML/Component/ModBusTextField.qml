@@ -13,7 +13,6 @@ Rectangle
 
     width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
     height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
     visible: true
     color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
     radius: 4
@@ -30,7 +29,6 @@ Rectangle
         objectName: "textField"
 
         placeholderText: numberTest
-
         anchors
         {
             top: parent.top
@@ -55,7 +53,6 @@ Rectangle
         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
         font.family: Style.modBusPoppinsFont.name
         font.styleName: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontStyle)
-
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
     }

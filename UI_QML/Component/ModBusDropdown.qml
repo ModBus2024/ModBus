@@ -14,7 +14,6 @@ Rectangle
 
     width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
     height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
     visible: true
     color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
     radius: 4
@@ -37,7 +36,6 @@ Rectangle
 
         width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
         anchors
         {
             top: parent.top
@@ -52,14 +50,13 @@ Rectangle
             objectName: "dropdownCollapsedRowLayout"
 
             spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
-
             anchors.fill: parent
 
             Rectangle
             {
                 width: parseFloat(FormatHelper.getProperty("labelDropdownCollapsed", ModBusUIFormatHelper.Width))
-
                 Layout.fillHeight: true
+
                 ModBusLabel
                 {
                     id: labelDropdownCollapsedId
@@ -70,7 +67,6 @@ Rectangle
                     font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                     font.family: Style.modBusPoppinsFont.name
                     text: sModeUpdate
-
                     anchors.fill: parent
                 }
             }
@@ -81,12 +77,8 @@ Rectangle
                 objectName: "iconChevronDown"
 
                 width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                // height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
                 Layout.fillHeight: true
                 anchors.right: parent.right
-
-                //Layout.fillHeight: true
                 Layout.alignment: Qt.AlignVCenter
 
                 // Set default properties
@@ -103,7 +95,6 @@ Rectangle
         visible: false
         width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
         color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
         anchors
         {
@@ -111,6 +102,7 @@ Rectangle
             left: parent.left
             topMargin: 4
         }
+
         Rectangle
         {
             anchors.fill: parent
@@ -143,14 +135,13 @@ Rectangle
                     objectName: "dropdownExpandedColumnLayout"
 
                     spacing: parseFloat(FormatHelper.getProperty("dropdownExpandedColumnLayout", ModBusUIFormatHelper.Spacing))
-
                     anchors.fill: parent
 
                     Rectangle
                     {
                         width: parseFloat(FormatHelper.getProperty("labelDropdownExpandedManually", ModBusUIFormatHelper.Width))
-
                         Layout.fillHeight: true
+
                         ModBusLabel
                         {
                             id: labelDropdownExpandedManuallyId
@@ -161,7 +152,6 @@ Rectangle
                             font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                             font.family: Style.modBusPoppinsFont.name
                             text: "Manually"
-
                             anchors.fill: parent
                         }
                     }
@@ -169,19 +159,16 @@ Rectangle
                     Rectangle
                     {
                         height: 12
-
                         Layout.fillWidth: true
-
                         color: "transparent"
 
                         Image
                         {
                             id: separatorId
+
                             visible: true
                             source: "qrc:/Resource/Image/Icon/Separator.png"
-
                             width: parent.width
-
                             anchors.verticalCenter: parent.verticalCenter
                         }
                     }
@@ -189,8 +176,8 @@ Rectangle
                     Rectangle
                     {
                         width: parseFloat(FormatHelper.getProperty("labelDropdownExpandedAutowithaperiodtime", ModBusUIFormatHelper.Width))
-
                         Layout.fillHeight: true
+
                         ModBusLabel
                         {
                             id: labelDropdownExpandedAutowithaperiodtimeId
@@ -201,7 +188,6 @@ Rectangle
                             font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                             font.family: Style.modBusPoppinsFont.name
                             text: "Auto with a period time"
-
                             anchors.fill: parent
                         }
                     }

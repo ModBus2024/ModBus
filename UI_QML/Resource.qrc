@@ -1,7 +1,10 @@
 <RCC>
     <qresource prefix="/">
         <file>Common.qml</file>
+        <file>Component/ConnectButton.qml</file>
         <file>Component/ConnectMethodButton.qml</file>
+        <file>Component/DisconnectButton.qml</file>
+        <file>Component/LoadingButton.qml</file>
         <file>Component/MainWindowTopHeaderBar.qml</file>
         <file>Component/ModBusButton.qml</file>
         <file>Component/ModBusDropdown.qml</file>
@@ -40,6 +43,10 @@
         <file>Resource/Image/Icon/IconTCPWifi.png</file>
         <file>Resource/Image/Icon/IconWifi.png</file>
         <file>Resource/Image/Icon/Separator.png</file>
+        <file>Resource/Image/Icon/quarter1.png</file>
+        <file>Resource/Image/Icon/quarter2.png</file>
+        <file>Resource/Image/Icon/quarter3.png</file>
+        <file>Resource/Image/Icon/quarter4.png</file>
         <file>Resource/Properties/ConnectMethodScene.css</file>
         <file>Resource/Properties/MainWindowTopHeaderBar.css</file>
         <file>Resource/Properties/TCPSettingsScene.css</file>

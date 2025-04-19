@@ -6,6 +6,7 @@ import ModBus.FormatHelper 1.0
 Rectangle
 {
     id: root
+
     property string backgroundSource_Default: ""
     property string backgroundSource_Hover: ""
     property string backgroundColor_Default: "transparent"
@@ -13,8 +14,13 @@ Rectangle
     property bool bHaveBackground: false
     property bool bHoverEnabled: false
     property bool bClickEnabled: true
+    property int currentState: ModBusUIFormatHelper.DEFAULT
+    property int mouseAreaZ: 3
+    property bool bIsVisible: true
 
-    visible: true
+    signal testStateChanged(newState: int)
+
+    visible: bIsVisible
     color: "transparent"
 
     // ModBus Button's background (Default)
@@ -29,13 +35,25 @@ Rectangle
     // Mouse Area
     MouseArea
     {
+        z: root.mouseAreaZ
         anchors.fill: parent
         hoverEnabled: bHoverEnabled
-        onEntered: handleHovered(true)
-        onExited: handleHovered(false)
+        onEntered:
+        {
+            updateState(ModBusUIFormatHelper.HOVER)
+            handleHovered(true)
+        }
+
+        onExited:
+        {
+            updateState(ModBusUIFormatHelper.DEFAULT)
+            handleHovered(false)
+        }
 
         onClicked:
         {
+            updateState(ModBusUIFormatHelper.PRESSED)
+
             if (bClickEnabled == true)
             {
                 // Handle click button here
@@ -46,6 +64,17 @@ Rectangle
             {
                 console.log("Clicked is not enabled for button: %s", objectName)
             }
+        }
+
+        onReleased: updateState(ModBusUIFormatHelper.HOVER)
+    }
+
+    function updateState(newState: int)
+    {
+        if (root.currentState !== newState)
+        {
+            root.currentState = newState
+            root.testStateChanged(newState)
         }
     }
 
@@ -64,7 +93,10 @@ Rectangle
             if (backgroundSource_Hover != "")
             {
                 root.color = backgroundColor_Hover
-                backgroundButtonImageId.source = backgroundSource_Hover
+                if (bHaveBackground)
+                {
+                    backgroundButtonImageId.source = backgroundSource_Hover
+                }
             }
             else
             {
@@ -76,7 +108,10 @@ Rectangle
             if (backgroundSource_Default != "")
             {
                 root.color = backgroundColor_Default
-                backgroundButtonImageId.source = backgroundSource_Default
+                if (bHaveBackground)
+                {
+                    backgroundButtonImageId.source = backgroundSource_Default
+                }
             }
             else
             {
