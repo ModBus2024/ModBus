@@ -44,6 +44,13 @@ bool createService()
 				bRtn = false;
 			}
 			break;
+		case ecServiceType::Connect:
+			if (!addServicePtr(new ConnectService()))
+			{
+				MODBUSLOG_ERROR("Failed to add ConnectService");
+				bRtn = false;
+			}
+			break;
 		default:
 			break;
 		}
