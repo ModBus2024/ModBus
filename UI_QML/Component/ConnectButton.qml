@@ -8,6 +8,10 @@ ModBusButton
     id: buttonConnectId
     objectName: "buttonConnect"
 
+    property string sIconName: ""
+    property string sLabelText: ""
+    property bool bIsLoadingState: false
+
     bHaveBackground: false
     bHoverEnabled: true
     mouseAreaZ: 100
@@ -50,22 +54,61 @@ ModBusButton
             // Icon
             ModBusIcon
             {
-                id: wifiIconId
-                objectName: "iconTCPWifi"
+                id: iconId
+                objectName: sIconName
 
                 width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                 height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+
                 Layout.alignment: Qt.AlignVCenter
 
                 // Set default properties
                 sIconSource: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
+
+                // Animation loading
+                Rectangle
+                {
+                    id: spinerLoadingContainerRectId
+
+                    width: parent.width
+                    height: parent.height
+                    color: "#02C78C"
+                    visible: bIsLoadingState
+
+                    // Spinner: chỉ xoay 1 hình
+                    Rectangle
+                    {
+                        id: spinnerLoadingRectId
+
+                        anchors.centerIn: parent
+                        width: parent.width
+                        height: parent.height
+                        color: "#02C78C"
+
+                        Image
+                        {
+                            id: quarterArc
+                            source: "qrc:/Resource/Image/Icon/quarter1.png" // ảnh 1/4 hình tròn
+                            anchors.centerIn: parent
+                        }
+
+                        RotationAnimator on rotation
+                        {
+                            from: 0
+                            to: 360
+                            duration: 1000
+                            loops: Animation.Infinite
+                            easing.type: Easing.Linear
+                        }
+                    }
+                }
             }
 
             // Label Connect
             ModBusLabel
             {
-                id: labelConnectId
-                objectName: "labelTCPConnect"
+                id: labelTCPConnectId
+                objectName: sLabelText
 
                 width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                 height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
@@ -73,7 +116,7 @@ ModBusButton
                 font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
                 font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                 font.family: Style.modBusPoppinsFont.name
-                text: "CONNECT"
+                text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
             }
         }
     }
@@ -82,32 +125,49 @@ ModBusButton
                         {
                             switch(_newState)
                             {
-                                case ModBusUIFormatHelper.DEFAULT:
+                                case ModBusUIFormatHelper.CONNECT_DEFAULT:
                                 {
                                     backgroundColor_Default = "#005642"
+                                    sIconName = "iconTCPWifi"
+                                    sLabelText = "labelTCPConnect"
+                                    bIsLoadingState = false
                                     break
                                 }
 
-                                case ModBusUIFormatHelper.HOVER:
+                                case ModBusUIFormatHelper.CONNECT_HOVER:
                                 {
                                     backgroundColor_Hover = "#02C78C"
-                                    break
-                                }
-
-                                case ModBusUIFormatHelper.PRESSED:
-                                {
-                                    bIsVisible = false
-                                    updateState(ModBusUIFormatHelper.LOADING)
+                                    sIconName = "iconTCPWifi"
+                                    sLabelText = "labelTCPConnect"
+                                    bIsLoadingState = false
                                     break
                                 }
 
                                 case ModBusUIFormatHelper.LOADING:
                                 {
+                                    backgroundColor_Default = "#02C78C"
+                                    backgroundColor_Hover = "#02C78C"
+                                    sIconName = ""
+                                    sLabelText = "labelTCPLoading"
+                                    bIsLoadingState = true
                                     break
                                 }
 
-                                case ModBusUIFormatHelper.DISABLE:
+                                case ModBusUIFormatHelper.DISCONNECT_DEFAULT:
                                 {
+                                    backgroundColor_Hover = "#A14040"
+                                    sIconName = "iconTCPWifi"
+                                    sLabelText = "labelTCPDisconnect"
+                                    bIsLoadingState = false
+                                    break
+                                }
+
+                                case ModBusUIFormatHelper.DISCONNECT_HOVER:
+                                {
+                                    backgroundColor_Hover = "#CE7575"
+                                    sIconName = "iconTCPWifi"
+                                    sLabelText = "labelTCPDisconnect"
+                                    bIsLoadingState = false
                                     break
                                 }
 

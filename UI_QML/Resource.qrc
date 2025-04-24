@@ -3,8 +3,6 @@
         <file>Common.qml</file>
         <file>Component/ConnectButton.qml</file>
         <file>Component/ConnectMethodButton.qml</file>
-        <file>Component/DisconnectButton.qml</file>
-        <file>Component/LoadingButton.qml</file>
         <file>Component/MainWindowTopHeaderBar.qml</file>
         <file>Component/ModBusButton.qml</file>
         <file>Component/ModBusDropdown.qml</file>

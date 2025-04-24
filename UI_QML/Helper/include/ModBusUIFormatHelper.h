@@ -30,11 +30,11 @@ public:
 
     enum State
     {
-        DEFAULT,
-        HOVER,
-        PRESSED,
+        CONNECT_DEFAULT,
+        CONNECT_HOVER,
         LOADING,
-        DISABLE
+        DISCONNECT_DEFAULT,
+        DISCONNECT_HOVER
     };
 
     enum ePadding

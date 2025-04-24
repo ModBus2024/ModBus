@@ -258,22 +258,12 @@ BaseScene
                     }
                 }
 
-                Item
+                ConnectButton
                 {
-                    id: buttonContainer
-
-                    width: 220
-                    height: 40
-
-                    ConnectButton
-                    {
-
-                    }
-
-                    LoadingButton
-                    {
-
-                    }
+                    // currentState: ModBusUIFormatHelper.CONNECT_DEFAULT
+                    backgroundColor_Default: "#005642"
+                    sIconName: "iconTCPWifi"
+                    sLabelText: "labelTCPConnect"
                 }
             }
 
@@ -383,16 +373,27 @@ BaseScene
 
                     ListModel
                     {
-                        id: tableModel
+                        id: tableModelId
+
                         Component.onCompleted:
                         {
+                            // Thêm dòng tiêu đề
+                            append
+                                    ({
+                                         address: "Address",
+                                         name: "Name",
+                                         value: "Value"
+                                     })
+
+                            // Thêm các dòng dữ liệu
                             for (let i = 1; i <= 20; i++)
                             {
-                                append({
-                                           address: "0x" + i.toString(16).padStart(2, "0").toUpperCase(),
-                                           name: "Device " + i,
-                                           value: (Math.random() * 100).toFixed(1)
-                                       })
+                                append
+                                        ({
+                                             address: "0x" + i.toString(16).padStart(2, "0").toUpperCase(),
+                                             name: "Device " + i,
+                                             value: (Math.random() * 100).toFixed(1)
+                                         })
                             }
                         }
                     }
@@ -405,65 +406,65 @@ BaseScene
                         anchors.fill: parent
                         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
-                        Rectangle
-                        {
-                            id: headerRowContainerRectId
-                            width: 600
-                            height: 20
-                            Layout.fillWidth: true
-                            color: "transparent"
+                        // Rectangle
+                        // {
+                        //     id: headerRowContainerRectId
+                        //     width: 600
+                        //     height: 20
+                        //     Layout.fillWidth: true
+                        //     color: "transparent"
 
-                            // Header Row
-                            RowLayout
-                            {
-                                id: titletableResultRowLayoutId
-                                objectName: "titletableResultRowLayout"
+                        //     // Header Row
+                        //     RowLayout
+                        //     {
+                        //         id: titletableResultRowLayoutId
+                        //         objectName: "titletableResultRowLayout"
 
-                                spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
+                        //         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
-                                ModBusLabel
-                                {
-                                    id: labeltitleAddressId
-                                    objectName: "labeltitleAddress"
+                        //         ModBusLabel
+                        //         {
+                        //             id: labeltitleAddressId
+                        //             objectName: "labeltitleAddress"
 
-                                    color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                    font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                                    font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                                    font.family: Style.modBusPoppinsFont.name
-                                    text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-                                    width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                    height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                                }
+                        //             color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                        //             font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                        //             font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                        //             font.family: Style.modBusPoppinsFont.name
+                        //             text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
+                        //             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                        //             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                        //         }
 
-                                ModBusLabel
-                                {
-                                    id: labeltitleNameId
-                                    objectName: "labeltitleName"
+                        //         ModBusLabel
+                        //         {
+                        //             id: labeltitleNameId
+                        //             objectName: "labeltitleName"
 
-                                    color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                    font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                                    font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                                    font.family: Style.modBusPoppinsFont.name
-                                    text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-                                    width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                    height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                                }
+                        //             color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                        //             font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                        //             font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                        //             font.family: Style.modBusPoppinsFont.name
+                        //             text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
+                        //             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                        //             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                        //         }
 
-                                ModBusLabel
-                                {
-                                    id: labeltitleValueId
-                                    objectName: "labeltitleValue"
+                        //         ModBusLabel
+                        //         {
+                        //             id: labeltitleValueId
+                        //             objectName: "labeltitleValue"
 
-                                    color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                    font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                                    font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                                    font.family: Style.modBusPoppinsFont.name
-                                    text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-                                    width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                    height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                                }
-                            }
-                        }
+                        //             color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                        //             font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                        //             font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                        //             font.family: Style.modBusPoppinsFont.name
+                        //             text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
+                        //             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                        //             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                        //         }
+                        //     }
+                        // }
 
                         Rectangle
                         {
@@ -479,7 +480,7 @@ BaseScene
                                 id: tableViewId
                                 anchors.fill: parent
                                 clip: true
-                                model: tableModel
+                                model: tableModelId
                                 columnSpacing: 100
                                 rowSpacing: 12
                                 flickableDirection: Qt.Vertical // vu.chu: Set tableViewId only Flickable by Vertical direction
@@ -488,54 +489,55 @@ BaseScene
                                     return 20
                                 }
 
-                                delegate: Item
-                                {
-                                    width: tableViewId.width
-                                    ModBusLabel
-                                    {
-                                        id: labelAddressRowId
-                                        objectName: "labelcontentTableResult"
+                                // delegate: Item
+                                // {
+                                //     // width: tableViewId.width
+                                //     width: 107
+                                //     ModBusLabel
+                                //     {
+                                //         id: labelAddressRowId
+                                //         objectName: "labelcontentTableResult"
 
-                                        x: labeltitleAddressId.x
-                                        color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                        font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                                        font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                                        font.family: Style.modBusPoppinsFont.name
-                                        text: model.address
-                                        Layout.preferredWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                                    }
+                                //         x: labeltitleAddressId.x
+                                //         color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                                //         font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                                //         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                                //         font.family: Style.modBusPoppinsFont.name
+                                //         text: model.address
+                                //         Layout.preferredWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                                //         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                                //     }
 
-                                    ModBusLabel
-                                    {
-                                        id: labelNameRowId
-                                        objectName: "labelcontentTableResult"
+                                //     ModBusLabel
+                                //     {
+                                //         id: labelNameRowId
+                                //         objectName: "labelcontentTableResult"
 
-                                        x: labeltitleNameId.x
-                                        color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                        font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                                        font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                                        font.family: Style.modBusPoppinsFont.name
-                                        text: model.name
-                                        Layout.preferredWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                                    }
+                                //         x: labeltitleNameId.x
+                                //         color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                                //         font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                                //         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                                //         font.family: Style.modBusPoppinsFont.name
+                                //         text: model.name
+                                //         Layout.preferredWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                                //         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                                //     }
 
-                                    ModBusLabel
-                                    {
-                                        id: labelValueRowId
-                                        objectName: "labelcontentTableResult"
+                                //     ModBusLabel
+                                //     {
+                                //         id: labelValueRowId
+                                //         objectName: "labelcontentTableResult"
 
-                                        x: labeltitleValueId.x
-                                        color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                        font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                                        font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                                        font.family: Style.modBusPoppinsFont.name
-                                        text: model.value
-                                        Layout.preferredWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                                    }
-                                }
+                                //         x: labeltitleValueId.x
+                                //         color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                                //         font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                                //         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                                //         font.family: Style.modBusPoppinsFont.name
+                                //         text: model.value
+                                //         Layout.preferredWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                                //         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                                //     }
+                                // }
 
                                 onContentHeightChanged:
                                 {
