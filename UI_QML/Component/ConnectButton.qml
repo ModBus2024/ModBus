@@ -11,6 +11,8 @@ ModBusButton
     property string sIconName: ""
     property string sLabelText: ""
     property bool bIsLoadingState: false
+    property string sDots: ""
+    property int nDotCount: 0
 
     bHaveBackground: false
     bHoverEnabled: true
@@ -55,7 +57,7 @@ ModBusButton
             ModBusIcon
             {
                 id: iconId
-                objectName: sIconName
+                objectName: "iconTCPWifi"
 
                 width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                 height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
@@ -64,42 +66,69 @@ ModBusButton
 
                 // Set default properties
                 sIconSource: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
+            }
 
-                // Animation loading
+            // Animation loading
+            Rectangle
+            {
+                id: spinerLoadingContainerRectId
+
+                width: iconId.width
+                height: iconId.height
+                x: iconId.x
+                y: iconId.y
+                color: "#02C78C"
+                visible: bIsLoadingState
+
+                // Spinner: chỉ xoay 1 hình
                 Rectangle
                 {
-                    id: spinerLoadingContainerRectId
+                    id: spinnerLoadingRectId
 
+                    anchors.centerIn: parent
                     width: parent.width
                     height: parent.height
                     color: "#02C78C"
-                    visible: bIsLoadingState
 
-                    // Spinner: chỉ xoay 1 hình
-                    Rectangle
+                    Image
                     {
-                        id: spinnerLoadingRectId
-
+                        id: quarterArc
+                        source: "qrc:/Resource/Image/Icon/quarter1.png" // ảnh 1/4 hình tròn
                         anchors.centerIn: parent
-                        width: parent.width
-                        height: parent.height
-                        color: "#02C78C"
+                    }
 
-                        Image
-                        {
-                            id: quarterArc
-                            source: "qrc:/Resource/Image/Icon/quarter1.png" // ảnh 1/4 hình tròn
-                            anchors.centerIn: parent
-                        }
+                    RotationAnimator on rotation
+                    {
+                        from: 0
+                        to: 360
+                        duration: 1000
+                        loops: Animation.Infinite
+                        easing.type: Easing.Linear
+                    }
+                }
+            }
 
-                        RotationAnimator on rotation
-                        {
-                            from: 0
-                            to: 360
-                            duration: 1000
-                            loops: Animation.Infinite
-                            easing.type: Easing.Linear
-                        }
+            Timer
+            {
+                id: dotTimerId
+
+                interval: 400
+                repeat: true
+                running: bIsLoadingState
+                onTriggered:
+                {
+                    nDotCount = (nDotCount + 1) % 4
+                    sDots = ".".repeat(nDotCount)
+                    labelTCPConnectId.text = "Loading" + buttonConnectId.sDots
+                }
+
+                // Khi timer ngừng, reset dấu chấm
+                onRunningChanged:
+                {
+                    if (!running)
+                    {
+                        sDots = ""
+                        nDotCount = 0
                     }
                 }
             }
@@ -108,7 +137,7 @@ ModBusButton
             ModBusLabel
             {
                 id: labelTCPConnectId
-                objectName: sLabelText
+                objectName: "labelTCPConnect"
 
                 width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                 height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
@@ -128,8 +157,8 @@ ModBusButton
                                 case ModBusUIFormatHelper.CONNECT_DEFAULT:
                                 {
                                     backgroundColor_Default = "#005642"
-                                    sIconName = "iconTCPWifi"
-                                    sLabelText = "labelTCPConnect"
+                                    iconId.visible = true
+                                    labelTCPConnectId.text = "Connect"
                                     bIsLoadingState = false
                                     break
                                 }
@@ -137,8 +166,6 @@ ModBusButton
                                 case ModBusUIFormatHelper.CONNECT_HOVER:
                                 {
                                     backgroundColor_Hover = "#02C78C"
-                                    sIconName = "iconTCPWifi"
-                                    sLabelText = "labelTCPConnect"
                                     bIsLoadingState = false
                                     break
                                 }
@@ -147,8 +174,7 @@ ModBusButton
                                 {
                                     backgroundColor_Default = "#02C78C"
                                     backgroundColor_Hover = "#02C78C"
-                                    sIconName = ""
-                                    sLabelText = "labelTCPLoading"
+                                    iconId.visible = false
                                     bIsLoadingState = true
                                     break
                                 }
@@ -175,4 +201,14 @@ ModBusButton
                                 break
                             }
                         }
+
+    //Override methods
+    function updateState(_newState)
+    {
+        if (currentState !== _newState)
+        {
+            currentState = _newState
+            testStateChanged(_newState)
+        }
+    }
 }

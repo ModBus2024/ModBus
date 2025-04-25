@@ -66,16 +66,7 @@ Rectangle
             }
         }
 
-        onReleased: updateState(ModBusUIFormatHelper.CONNECT_HOVER)
-    }
-
-    function updateState(newState: int)
-    {
-        if (root.currentState !== newState)
-        {
-            root.currentState = newState
-            root.testStateChanged(newState)
-        }
+        // onReleased: updateState(ModBusUIFormatHelper.CONNECT_HOVER)
     }
 
     // Virtual functions. Override these function when use in inherrited component
@@ -118,5 +109,10 @@ Rectangle
                 root.color = backgroundColor_Default
             }
         }
+    }
+
+    function updateState(_newState: int)
+    {
+
     }
 }
