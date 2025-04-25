@@ -324,39 +324,32 @@ BaseScene
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
 
-                        ModBusButton
+                        UpdateValueButton
                         {
-                            id: buttonTCPUpdateTableResultId
-                            objectName: "buttonTCPUpdateTableResult"
-
-                            width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                            height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                            color: "transparent"
-
-                            ModBusLabel
-                            {
-                                id: labelTCPUpdateTableResultId
-                                objectName: "labelTCPUpdateTableResult"
-
-                                color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                                font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                                font.family: Style.modBusPoppinsFont.name
-                                text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-                            }
+                            sLabelText: "labelTCPUpdateTableResult"
                         }
 
-                        // Icon
-                        ModBusIcon
+                        // Export Button
+                        ModBusButton
                         {
-                            id: tcpExportIconId
-                            objectName: "tcpExportIcon"
+                            id: tcpExportButtonId
+                            objectName: "tcpExportButton"
 
                             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                            anchors
+                            {
+                                top: parent.top
+                                bottom: parent.bottom
+                            }
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
 
                             // Set default properties
-                            sIconSource: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
+                            backgroundSource_Default: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
+                            bHaveBackground: true
+                            bHoverEnabled: false
+                            mouseAreaZ: 100
                         }
                     }
                 }
@@ -373,210 +366,66 @@ BaseScene
 
                     ListModel
                     {
-                        id: tableModelId
+                        id: resultModel
 
                         Component.onCompleted:
                         {
-                            // Thêm dòng tiêu đề
                             append
                                     ({
                                          address: "Address",
-                                         name: "Name",
-                                         value: "Value"
+                                         name: "Name",  // Chỉnh lại đúng yêu cầu
+                                         value: "Value",
+                                         isHeader: true
                                      })
 
-                            // Thêm các dòng dữ liệu
                             for (let i = 1; i <= 20; i++)
                             {
                                 append
                                         ({
                                              address: "0x" + i.toString(16).padStart(2, "0").toUpperCase(),
-                                             name: "Device " + i,
-                                             value: (Math.random() * 100).toFixed(1)
+                                             name: "Device_" + i,
+                                             value: (Math.random() * 100).toFixed(1),
+                                             isHeader: false
                                          })
                             }
                         }
                     }
 
-                    ColumnLayout
+                    ListView
                     {
-                        id: tableResultColumnLayoutId
-                        objectName: "tableResultColumnLayout"
-
                         anchors.fill: parent
-                        spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
+                        model: resultModel
+                        spacing: 12
+                        clip: true
 
-                        // Rectangle
-                        // {
-                        //     id: headerRowContainerRectId
-                        //     width: 600
-                        //     height: 20
-                        //     Layout.fillWidth: true
-                        //     color: "transparent"
-
-                        //     // Header Row
-                        //     RowLayout
-                        //     {
-                        //         id: titletableResultRowLayoutId
-                        //         objectName: "titletableResultRowLayout"
-
-                        //         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
-
-                        //         ModBusLabel
-                        //         {
-                        //             id: labeltitleAddressId
-                        //             objectName: "labeltitleAddress"
-
-                        //             color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                        //             font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                        //             font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                        //             font.family: Style.modBusPoppinsFont.name
-                        //             text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-                        //             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                        //             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                        //         }
-
-                        //         ModBusLabel
-                        //         {
-                        //             id: labeltitleNameId
-                        //             objectName: "labeltitleName"
-
-                        //             color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                        //             font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                        //             font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                        //             font.family: Style.modBusPoppinsFont.name
-                        //             text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-                        //             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                        //             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                        //         }
-
-                        //         ModBusLabel
-                        //         {
-                        //             id: labeltitleValueId
-                        //             objectName: "labeltitleValue"
-
-                        //             color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                        //             font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                        //             font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                        //             font.family: Style.modBusPoppinsFont.name
-                        //             text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
-                        //             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                        //             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                        //         }
-                        //     }
-                        // }
-
-                        Rectangle
+                        delegate: Rectangle
                         {
-                            id: tableViewIdContainerRectId
-                            Layout.fillHeight: true
-                            Layout.fillWidth: true
-
+                            width: parent.width
+                            height: 20
                             color: "transparent"
 
-                            // Table content
-                            TableView
+                            ModBusLabel
                             {
-                                id: tableViewId
+                                objectName: "labeltitleAddress"
+
                                 anchors.fill: parent
-                                clip: true
-                                model: tableModelId
-                                columnSpacing: 100
-                                rowSpacing: 12
-                                flickableDirection: Qt.Vertical // vu.chu: Set tableViewId only Flickable by Vertical direction
-                                rowHeightProvider: function(row)
-                                {
-                                    return 20
-                                }
 
-                                // delegate: Item
-                                // {
-                                //     // width: tableViewId.width
-                                //     width: 107
-                                //     ModBusLabel
-                                //     {
-                                //         id: labelAddressRowId
-                                //         objectName: "labelcontentTableResult"
-
-                                //         x: labeltitleAddressId.x
-                                //         color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                //         font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                                //         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                                //         font.family: Style.modBusPoppinsFont.name
-                                //         text: model.address
-                                //         Layout.preferredWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                //         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                                //     }
-
-                                //     ModBusLabel
-                                //     {
-                                //         id: labelNameRowId
-                                //         objectName: "labelcontentTableResult"
-
-                                //         x: labeltitleNameId.x
-                                //         color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                //         font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                                //         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                                //         font.family: Style.modBusPoppinsFont.name
-                                //         text: model.name
-                                //         Layout.preferredWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                //         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                                //     }
-
-                                //     ModBusLabel
-                                //     {
-                                //         id: labelValueRowId
-                                //         objectName: "labelcontentTableResult"
-
-                                //         x: labeltitleValueId.x
-                                //         color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                //         font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                                //         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                                //         font.family: Style.modBusPoppinsFont.name
-                                //         text: model.value
-                                //         Layout.preferredWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                //         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                                //     }
-                                // }
-
-                                onContentHeightChanged:
-                                {
-                                    scrollBarContainerRectId.visible = contentHeight > height
-                                }
-                            }
-
-                            /*
-                                vu.chu: External custom ScrollBar
-                                        Target: tableViewId
-                                        Default visibility: false (Only show ScrollBar when content is overflow)
-                            */
-                            Rectangle
-                            {
-                                id: scrollBarContainerRectId
-                                objectName: "backgroundScrollBar"
-                                height: tableViewId.height
-                                clip: true // Make sure this property was set to bound scroll behavior
-                                visible: false
-                                width: 6
                                 color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                radius: 3
-                                anchors
+                                font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                                font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                                font.family: Style.modBusPoppinsFont.name
+                                width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                                height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                                wrapMode: Text.WordWrap
+                                elide: Text.ElideRight
+                                // textFormat: Text.PlainText
+                                text:
                                 {
-                                    top: tableViewId.top
-                                    right: tableViewId.right
-                                    bottom: tableViewId.bottom
-                                }
-
-                                // ScrollBar cursor
-                                Rectangle
-                                {
-                                    id: scrollBarRectId
-                                    objectName: "contentItemScrollBar"
-                                    y: tableViewId.visibleArea.yPosition * tableViewId.height
-                                    color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                    radius: 3
-                                    height: tableViewId.visibleArea.heightRatio * tableViewId.height
-                                    width: parent.width
+                                    // Tạo chuỗi thẳng hàng nhờ font chữ cố định độ rộng
+                                    let col1 = model.address.toString().padEnd(10, " ");
+                                    let col2 = model.name.toString().padEnd(16, " ");
+                                    let col3 = model.value.toString().padEnd(6, " ");
+                                    return `${col1}${col2}${col3}`;
                                 }
                             }
                         }
