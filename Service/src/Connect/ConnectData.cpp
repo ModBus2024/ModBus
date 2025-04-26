@@ -13,6 +13,11 @@ void ConnectData::onFinalize()
 
 }
 
+void ConnectData::onUpdate()
+{
+	// Nothing to do at this momment
+}
+
 ModBusDeviceInfo ConnectData::getDeviceInfo()
 {
 	return m_deviceInfo;

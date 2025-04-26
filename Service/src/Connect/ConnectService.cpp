@@ -61,6 +61,7 @@ bool ConnectService::onInitialize()
 
 void ConnectService::onFinalize()
 {
+	m_pControl->onFinalize();
 	if (m_pControl)
 	{
 		MOD_FREE_MEMORY(m_pControl)

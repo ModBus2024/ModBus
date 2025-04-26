@@ -12,6 +12,11 @@ void ConnectEngine::onFinalize()
 
 }
 
+void ConnectEngine::onUpdate()
+{
+	// Nothing to do at this momment
+}
+
 bool ConnectEngine::registerListener(IConnectEngineListener* listener)
 {
 	if (listener) {
