@@ -5,17 +5,12 @@
 
 ConnectService::ConnectService() : ModBusService()
 {
-	m_pControl = nullptr;
 	m_serviceId = ecServiceType::Connect;
 }
 
 ConnectService::~ConnectService()
 {
-	if (m_pControl)
-	{
-		delete m_pControl;
-		m_pControl = nullptr;
-	}
+	MOD_FREE_MEMORY(m_pControl);
 }
 
 bool ConnectService::action(const int& _actionID, const int& _arg1)
@@ -62,10 +57,6 @@ bool ConnectService::onInitialize()
 void ConnectService::onFinalize()
 {
 	m_pControl->onFinalize();
-	if (m_pControl)
-	{
-		MOD_FREE_MEMORY(m_pControl)
-	}
 }
 
 void ConnectService::update()

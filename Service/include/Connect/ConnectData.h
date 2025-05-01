@@ -1,7 +1,6 @@
 #pragma once
 #include<Core/pch.h>
 #include<ModBusConnectType.h>
-#include<Connect/ConnectData.h>
 
 class ConnectData
 {

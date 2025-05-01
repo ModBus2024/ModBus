@@ -3,7 +3,6 @@
 #include<Interface/ModBusDeviceListener.h>
 #include<Interface/ConnectEngineListener.h>
 
-
 class ConnectEngine : public IModBusDeviceListener
 {
 public:

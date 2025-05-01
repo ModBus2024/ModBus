@@ -9,7 +9,7 @@ class ConnectControl : public IConnectEngineListener
 {
 public:
 	ConnectControl() = default;
-	virtual ~ConnectControl() = default;
+	virtual ~ConnectControl();
 
 	virtual bool onInitialize();
 	virtual void onFinalize();
@@ -19,6 +19,6 @@ public:
 	void onCreateConnectionResponse(const ModBusConnectionInfo&) override;
 
 private:
-	ConnectEngine* m_pEngine;
-	ConnectData* m_pData;
+	ConnectEngine* m_pEngine = nullptr;
+	ConnectData* m_pData = nullptr;
 };

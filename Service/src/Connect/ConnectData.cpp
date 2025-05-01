@@ -2,7 +2,6 @@
 #include<Event/ModBusEventHandler.h>
 #include<Common/SharedData.h>
 
-
 bool ConnectData::onInitialize()
 {
 	return true;

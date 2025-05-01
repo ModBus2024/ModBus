@@ -5,6 +5,11 @@
 #include <Common/ModBusLoggerDef.h>
 #include<Common/SharedData.h>
 
+ConnectControl::~ConnectControl()
+{
+	MOD_FREE_MEMORY(m_pEngine);
+	MOD_FREE_MEMORY(m_pData);
+}
 
 bool ConnectControl::onInitialize()
 {
