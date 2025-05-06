@@ -12,6 +12,7 @@
         <file>Component/ModBusSpinBox.qml</file>
         <file>Component/ModBusTextField.qml</file>
         <file>Component/ModBusTopHeaderBar.qml</file>
+        <file>Component/TextFieldTime.qml</file>
         <file>Component/UpdateValueButton.qml</file>
         <file>ModBusMain.qml</file>
         <file>Scene/BaseScene.qml</file>

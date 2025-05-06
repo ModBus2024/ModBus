@@ -166,24 +166,27 @@ ModBusButton
                                 case ModBusUIFormatHelper.CONNECT_HOVER:
                                 {
                                     backgroundColor_Hover = "#02C78C"
+                                    iconId.visible = true
+                                    labelTCPConnectId.text = "Connect"
                                     bIsLoadingState = false
                                     break
                                 }
 
-                                case ModBusUIFormatHelper.LOADING:
+                                case ModBusUIFormatHelper.CONNECT_LOADING:
                                 {
                                     backgroundColor_Default = "#02C78C"
                                     backgroundColor_Hover = "#02C78C"
                                     iconId.visible = false
+                                    labelTCPConnectId.text = "Loading"
                                     bIsLoadingState = true
                                     break
                                 }
 
                                 case ModBusUIFormatHelper.DISCONNECT_DEFAULT:
                                 {
-                                    backgroundColor_Hover = "#A14040"
-                                    sIconName = "iconTCPWifi"
-                                    sLabelText = "labelTCPDisconnect"
+                                    backgroundColor_Default = "#A14040"
+                                    iconId.visible = true
+                                    labelTCPConnectId.text = "Disconnect"
                                     bIsLoadingState = false
                                     break
                                 }
@@ -191,8 +194,8 @@ ModBusButton
                                 case ModBusUIFormatHelper.DISCONNECT_HOVER:
                                 {
                                     backgroundColor_Hover = "#CE7575"
-                                    sIconName = "iconTCPWifi"
-                                    sLabelText = "labelTCPDisconnect"
+                                    iconId.visible = true
+                                    labelTCPConnectId.text = "Disconnect"
                                     bIsLoadingState = false
                                     break
                                 }
@@ -201,14 +204,4 @@ ModBusButton
                                 break
                             }
                         }
-
-    //Override methods
-    function updateState(_newState)
-    {
-        if (currentState !== _newState)
-        {
-            currentState = _newState
-            testStateChanged(_newState)
-        }
-    }
 }

@@ -323,7 +323,7 @@
 
 .labelTCPUpdateTableResult
 {
-    color: #888;
+    color: #292929;
     width: 59;
     height: 24;
     font-family: Resource/Fonts/Poppins-Regular.ttf;
@@ -331,6 +331,30 @@
     font-style: normal;
     font-weight: 400;
     text: Update;
+}
+
+.labelTCPStartTableResult
+{
+    color: #005642;
+    width: 38;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+    text: Start;
+}
+
+.labelTCPStopTableResult
+{
+    color: #A14040;
+    width: 37;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+    text: Stop;
 }
 
 .tcpExportButton
@@ -417,4 +441,23 @@
     color: #6D6D6D;
     width: 6;
     height: 52;
+}
+
+.textFieldContainerRect
+{
+    color: #FFF;
+    width: 240;
+    height: 40;
+}
+
+.textFieldUpdateModeRowLayout
+{
+    spacing: 12
+}
+
+textFieldUpdateModeContainerRect
+{
+    width: 216;
+    height: 24;
+    padding: 8 12 8 12;
 }
