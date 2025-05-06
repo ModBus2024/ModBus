@@ -14,7 +14,7 @@ Rectangle
     property bool bHaveBackground: false
     property bool bHoverEnabled: false
     property bool bClickEnabled: true
-    property int currentState: ModBusUIFormatHelper.CONNECT_DEFAULT
+    property int currentState: 0
     property int mouseAreaZ: 3
     property bool bIsVisible: true
 
@@ -40,19 +40,19 @@ Rectangle
         hoverEnabled: bHoverEnabled
         onEntered:
         {
-            updateState(ModBusUIFormatHelper.CONNECT_HOVER)
+            // updateState(ModBusUIFormatHelper.CONNECT_HOVER)
             handleHovered(true)
         }
 
         onExited:
         {
-            updateState(ModBusUIFormatHelper.CONNECT_DEFAULT)
+            // updateState(ModBusUIFormatHelper.CONNECT_DEFAULT)
             handleHovered(false)
         }
 
         onClicked:
         {
-            updateState(ModBusUIFormatHelper.LOADING)
+            // updateState(ModBusUIFormatHelper.CONNECT_LOADING)
 
             if (bClickEnabled == true)
             {
@@ -113,6 +113,10 @@ Rectangle
 
     function updateState(_newState: int)
     {
-
+        if (currentState !== _newState)
+        {
+            currentState = _newState
+            testStateChanged(_newState)
+        }
     }
 }

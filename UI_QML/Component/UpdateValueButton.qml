@@ -9,6 +9,7 @@ ModBusButton
     objectName: "buttonTCPUpdateTableResult"
 
     property string sLabelText: ""
+    property string sLabelColor: "transparent"
 
     bHaveBackground: false
     bHoverEnabled: false
@@ -22,11 +23,12 @@ ModBusButton
 
     ModBusLabel
     {
-        id: labelTCPUpdateTableResultId
+        id: labelTCPUpdateModeTableResultId
         // objectName: "labelTCPUpdateTableResult"
         objectName: sLabelText
 
-        color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+        // color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+        color: sLabelColor
         font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
         font.family: Style.modBusPoppinsFont.name
@@ -37,49 +39,27 @@ ModBusButton
                         {
                             switch(_newState)
                             {
-                                case ModBusUIFormatHelper.CONNECT_DEFAULT:
+                                case ModBusUIFormatHelper.UPDATEMODE_DEFAULT:
                                 {
-                                    backgroundColor_Default = "#005642"
-                                    sIconName = "iconTCPWifi"
-                                    sLabelText = "labelTCPConnect"
-                                    bIsLoadingState = false
+                                    // sLabelText = "labelTCPStartTableResult"
+                                    labelTCPUpdateModeTableResultId.text = "Start"
+                                    sLabelColor = "#005642"
                                     break
                                 }
 
-                                case ModBusUIFormatHelper.CONNECT_HOVER:
+                                case ModBusUIFormatHelper.UPDATEMODE_STARTED:
                                 {
-                                    backgroundColor_Hover = "#02C78C"
-                                    sIconName = "iconTCPWifi"
-                                    sLabelText = "labelTCPConnect"
-                                    bIsLoadingState = false
+                                    // sLabelText = "labelTCPStopTableResult"
+                                    labelTCPUpdateModeTableResultId.text = "Stop"
+                                    sLabelColor = "#A14040"
                                     break
                                 }
 
-                                case ModBusUIFormatHelper.LOADING:
+                                case ModBusUIFormatHelper.UPDATEMODE_DISABLED:
                                 {
-                                    backgroundColor_Default = "#02C78C"
-                                    backgroundColor_Hover = "#02C78C"
-                                    sIconName = ""
-                                    sLabelText = "labelTCPLoading"
-                                    bIsLoadingState = true
-                                    break
-                                }
-
-                                case ModBusUIFormatHelper.DISCONNECT_DEFAULT:
-                                {
-                                    backgroundColor_Hover = "#A14040"
-                                    sIconName = "iconTCPWifi"
-                                    sLabelText = "labelTCPDisconnect"
-                                    bIsLoadingState = false
-                                    break
-                                }
-
-                                case ModBusUIFormatHelper.DISCONNECT_HOVER:
-                                {
-                                    backgroundColor_Hover = "#CE7575"
-                                    sIconName = "iconTCPWifi"
-                                    sLabelText = "labelTCPDisconnect"
-                                    bIsLoadingState = false
+                                    // sLabelText = "labelTCPStartTableResult"
+                                    labelTCPUpdateModeTableResultId.text = "Start"
+                                    sLabelColor = "#888"
                                     break
                                 }
 
@@ -87,14 +67,4 @@ ModBusButton
                                 break
                             }
                         }
-
-    //Override methods
-    function updateState(_newState)
-    {
-        if (currentState !== _newState)
-        {
-            currentState = _newState
-            testStateChanged(_newState)
-        }
-    }
 }

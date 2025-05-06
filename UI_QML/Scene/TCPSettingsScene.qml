@@ -260,10 +260,10 @@ BaseScene
 
                 ConnectButton
                 {
-                    // currentState: ModBusUIFormatHelper.CONNECT_DEFAULT
-                    backgroundColor_Default: "#005642"
-                    sIconName: "iconTCPWifi"
-                    sLabelText: "labelTCPConnect"
+                    currentState: ModBusUIFormatHelper.CONNECT_DEFAULT
+                    // backgroundColor_Default: "#005642"
+                    // sIconName: "iconTCPWifi"
+                    // sLabelText: "labelTCPConnect"
                 }
             }
 
@@ -324,9 +324,24 @@ BaseScene
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
 
-                        UpdateValueButton
+                        // Item
+                        // {
+                        //     TextFieldTime
+                        //     {
+
+                        //     }
+
+                        //     ModBusButton
+                        //     {
+
+                        //     }
+                        // }
+
+                        Rectangle
                         {
-                            sLabelText: "labelTCPUpdateTableResult"
+                            width: 20
+                            height: 20
+                            color: "red"
                         }
 
                         // Export Button
@@ -342,14 +357,15 @@ BaseScene
                                 top: parent.top
                                 bottom: parent.bottom
                             }
-                            Layout.fillWidth: true
-                            Layout.fillHeight: true
+                            // Layout.fillWidth: true
+                            // Layout.fillHeight: true
 
                             // Set default properties
                             backgroundSource_Default: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
                             bHaveBackground: true
                             bHoverEnabled: false
                             mouseAreaZ: 100
+                            // color: "red"
                         }
                     }
                 }
@@ -366,66 +382,202 @@ BaseScene
 
                     ListModel
                     {
-                        id: resultModel
-
+                        id: tableModel
                         Component.onCompleted:
                         {
-                            append
-                                    ({
-                                         address: "Address",
-                                         name: "Name",  // Chỉnh lại đúng yêu cầu
-                                         value: "Value",
-                                         isHeader: true
-                                     })
-
                             for (let i = 1; i <= 20; i++)
                             {
-                                append
-                                        ({
-                                             address: "0x" + i.toString(16).padStart(2, "0").toUpperCase(),
-                                             name: "Device_" + i,
-                                             value: (Math.random() * 100).toFixed(1),
-                                             isHeader: false
-                                         })
+                                append({
+                                           address: "0x" + i.toString(16).padStart(2, "0").toUpperCase(),
+                                           name: "Device " + i,
+                                           value: (Math.random() * 100).toFixed(1)
+                                       })
                             }
                         }
                     }
 
-                    ListView
+                    ColumnLayout
                     {
-                        anchors.fill: parent
-                        model: resultModel
-                        spacing: 12
-                        clip: true
+                        id: tableResultColumnLayoutId
+                        objectName: "tableResultColumnLayout"
 
-                        delegate: Rectangle
+                        anchors.fill: parent
+                        spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
+
+                        Rectangle
                         {
-                            width: parent.width
+                            id: headerRowContainerRectId
+                            width: 600
                             height: 20
+                            Layout.fillWidth: true
                             color: "transparent"
 
-                            ModBusLabel
+                            // Header Row
+                            RowLayout
                             {
-                                objectName: "labeltitleAddress"
+                                id: titletableResultRowLayoutId
+                                objectName: "titletableResultRowLayout"
 
-                                anchors.fill: parent
+                                spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
-                                color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-                                font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                                font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                                font.family: Style.modBusPoppinsFont.name
-                                width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                                wrapMode: Text.WordWrap
-                                elide: Text.ElideRight
-                                // textFormat: Text.PlainText
-                                text:
+                                ModBusLabel
                                 {
-                                    // Tạo chuỗi thẳng hàng nhờ font chữ cố định độ rộng
-                                    let col1 = model.address.toString().padEnd(10, " ");
-                                    let col2 = model.name.toString().padEnd(16, " ");
-                                    let col3 = model.value.toString().padEnd(6, " ");
-                                    return `${col1}${col2}${col3}`;
+                                    id: labeltitleAddressId
+                                    objectName: "labeltitleAddress"
+
+                                    color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                                    font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                                    font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                                    font.family: Style.modBusPoppinsFont.name
+                                    text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
+                                    width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                                    height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                                }
+
+                                ModBusLabel
+                                {
+                                    id: labeltitleNameId
+                                    objectName: "labeltitleName"
+
+                                    color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                                    font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                                    font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                                    font.family: Style.modBusPoppinsFont.name
+                                    text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
+                                    width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                                    height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                                }
+
+                                ModBusLabel
+                                {
+                                    id: labeltitleValueId
+                                    objectName: "labeltitleValue"
+
+                                    color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                                    font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                                    font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                                    font.family: Style.modBusPoppinsFont.name
+                                    text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
+                                    width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                                    height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                                }
+                            }
+                        }
+
+                        Rectangle
+                        {
+                            id: tableViewIdContainerRectId
+                            Layout.fillHeight: true
+                            Layout.fillWidth: true
+
+                            color: "transparent"
+
+                            // Table content
+                            ListView
+                            {
+                                id: tableViewId
+                                anchors.fill: parent
+                                clip: true
+                                model: tableModel
+                                // columnSpacing: 100
+                                // rowSpacing: 12
+                                spacing: 12
+                                flickableDirection: Qt.Vertical // vu.chu: Set tableViewId only Flickable by Vertical direction
+                                // rowHeightProvider: function(row)
+                                // {
+                                //     return 20
+                                // }
+
+                                delegate: Rectangle
+                                {
+                                    width: tableViewId.width
+                                    height: 20
+                                    color: "transparent"
+                                    // spacing: 100
+                                    ModBusLabel
+                                    {
+                                        id: labelAddressRowId
+                                        objectName: "labelcontentTableResult"
+
+                                        x: labeltitleAddressId.x
+                                        color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                                        font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                                        font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                                        font.family: Style.modBusPoppinsFont.name
+                                        text: model.address
+                                        Layout.preferredWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                                        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                                    }
+
+                                    ModBusLabel
+                                    {
+                                        id: labelNameRowId
+                                        objectName: "labelcontentTableResult"
+
+                                        x: labeltitleNameId.x
+                                        // color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                                        font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                                        font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                                        font.family: Style.modBusPoppinsFont.name
+                                        text: model.name
+                                        Layout.preferredWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                                        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                                    }
+
+                                    ModBusLabel
+                                    {
+                                        id: labelValueRowId
+                                        objectName: "labelcontentTableResult"
+
+                                        x: labeltitleValueId.x
+                                        color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                                        font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                                        font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                                        font.family: Style.modBusPoppinsFont.name
+                                        text: model.value
+                                        Layout.preferredWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                                        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                                    }
+                                }
+
+                                onContentHeightChanged:
+                                {
+                                    scrollBarContainerRectId.visible = contentHeight > height
+                                }
+                            }
+
+                            /*
+                                                vu.chu: External custom ScrollBar
+                                                        Target: tableViewId
+                                                        Default visibility: false (Only show ScrollBar when content is overflow)
+                                            */
+                            Rectangle
+                            {
+                                id: scrollBarContainerRectId
+                                objectName: "backgroundScrollBar"
+                                height: tableViewId.height
+                                clip: true // Make sure this property was set to bound scroll behavior
+                                visible: false
+                                width: 6
+                                color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                                radius: 3
+                                anchors
+                                {
+                                    top: tableViewId.top
+                                    right: tableViewId.right
+                                    bottom: tableViewId.bottom
+                                }
+
+                                // ScrollBar cursor
+                                Rectangle
+                                {
+                                    id: scrollBarRectId
+                                    objectName: "contentItemScrollBar"
+                                    y: tableViewId.visibleArea.yPosition * tableViewId.height
+                                    color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                                    radius: 3
+                                    height: tableViewId.visibleArea.heightRatio * tableViewId.height
+                                    width: parent.width
                                 }
                             }
                         }
