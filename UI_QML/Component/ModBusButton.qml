@@ -10,7 +10,7 @@ Rectangle
     property string backgroundSource_Default: ""
     property string backgroundSource_Hover: ""
     property string backgroundColor_Default: "transparent"
-    property string backgroundColor_Hover:  "transparent"
+    property string backgroundColor_Hover: "transparent"
     property bool bHaveBackground: false
     property bool bHoverEnabled: false
     property bool bClickEnabled: true
@@ -18,7 +18,7 @@ Rectangle
     property int mouseAreaZ: 3
     property bool bIsVisible: true
 
-    signal testStateChanged(newState: int)
+    signal testStateChanged(int newState)
 
     visible: bIsVisible
     color: "transparent"
@@ -41,13 +41,13 @@ Rectangle
         onEntered:
         {
             // updateState(ModBusUIFormatHelper.CONNECT_HOVER)
-            handleHovered(true)
+            handleHovered(true);
         }
 
         onExited:
         {
             // updateState(ModBusUIFormatHelper.CONNECT_DEFAULT)
-            handleHovered(false)
+            handleHovered(false);
         }
 
         onClicked:
@@ -58,7 +58,6 @@ Rectangle
             {
                 // Handle click button here
                 handleClicked()
-
             }
             else
             {
@@ -79,35 +78,10 @@ Rectangle
     {
         console.log("Hovered on buton: Call Base handling method...")
         // Default behavior
-        if (_bIsEntered)
+        root.color = (_bIsEntered) ? backgroundColor_Hover : backgroundColor_Default;
+        if (bHaveBackground)
         {
-            if (backgroundSource_Hover != "")
-            {
-                root.color = backgroundColor_Hover
-                if (bHaveBackground)
-                {
-                    backgroundButtonImageId.source = backgroundSource_Hover
-                }
-            }
-            else
-            {
-                root.color = backgroundColor_Hover
-            }
-        }
-        else
-        {
-            if (backgroundSource_Default != "")
-            {
-                root.color = backgroundColor_Default
-                if (bHaveBackground)
-                {
-                    backgroundButtonImageId.source = backgroundSource_Default
-                }
-            }
-            else
-            {
-                root.color = backgroundColor_Default
-            }
+            backgroundButtonImageId.source = (_bIsEntered) ? backgroundSource_Hover : backgroundSource_Default;
         }
     }
 
@@ -118,5 +92,10 @@ Rectangle
             currentState = _newState
             testStateChanged(_newState)
         }
+    }
+
+    function setBackgroundColor(_newColor: string)
+    {
+        root.color = _newColor;
     }
 }

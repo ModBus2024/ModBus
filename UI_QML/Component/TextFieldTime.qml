@@ -6,12 +6,12 @@ import Style 1.0
 Rectangle
 {
     id: root
-    objectName: "textFieldContainerRect"
+    // objectName: "textFieldContainerRect"
 
     property string sColorBackground: "transparent"
 
-    width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-    height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+    // width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+    // height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
     color: sColorBackground
     radius: 4
     border
@@ -26,9 +26,10 @@ Rectangle
         id: textFieldUpdateModeContainerRectId
         objectName: "textFieldUpdateModeContainerRect"
 
-        width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-        color: "transparent"
+        // width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+        // height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+
+        color: "blue"
         anchors
         {
             top: parent.top
@@ -48,14 +49,32 @@ Rectangle
 
             spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
             anchors.fill: parent
+            // Rectangle
+            // {
+            //     // width: Layout.width
+            //     height: Layout.height
+            //     width: 166
+            //     // height: 24
+            //     color: "green"
+            // }
 
             ModBusTextField
             {
+                width: 166
+                // height: 24
+                Layout.fillHeight: true
+                // Layout.fillWidth: true
+
                 numberTest: 500
             }
 
             UpdateValueButton
             {
+                width: 38
+                // height: 24
+
+                Layout.fillHeight: true
+                // Layout.fillWidth: true
                 sLabelText: "labelTCPStartTableResult"
                 color: "red"
             }

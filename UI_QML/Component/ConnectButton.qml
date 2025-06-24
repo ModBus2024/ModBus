@@ -156,7 +156,8 @@ ModBusButton
                             {
                                 case ModBusUIFormatHelper.CONNECT_DEFAULT:
                                 {
-                                    backgroundColor_Default = "#005642"
+                                    // backgroundColor_Default = "#005642"
+                                    setBackgroundColor("#005642")
                                     iconId.visible = true
                                     labelTCPConnectId.text = "Connect"
                                     bIsLoadingState = false
@@ -165,17 +166,19 @@ ModBusButton
 
                                 case ModBusUIFormatHelper.CONNECT_HOVER:
                                 {
-                                    backgroundColor_Hover = "#02C78C"
-                                    iconId.visible = true
-                                    labelTCPConnectId.text = "Connect"
-                                    bIsLoadingState = false
+                                    // backgroundColor_Hover = "#02C78C"
+                                    // iconId.visible = true
+                                    // labelTCPConnectId.text = "Connect"
+                                    // bIsLoadingState = false
+                                    setBackgroundColor("#02C78C")
                                     break
                                 }
 
                                 case ModBusUIFormatHelper.CONNECT_LOADING:
                                 {
-                                    backgroundColor_Default = "#02C78C"
-                                    backgroundColor_Hover = "#02C78C"
+                                    // backgroundColor_Default = "#02C78C"
+                                    // backgroundColor_Hover = "#02C78C"
+                                    setBackgroundColor("#02C78C")
                                     iconId.visible = false
                                     labelTCPConnectId.text = "Loading"
                                     bIsLoadingState = true
@@ -184,7 +187,8 @@ ModBusButton
 
                                 case ModBusUIFormatHelper.DISCONNECT_DEFAULT:
                                 {
-                                    backgroundColor_Default = "#A14040"
+                                    // backgroundColor_Default = "#A14040"
+                                    setBackgroundColor("#A14040")
                                     iconId.visible = true
                                     labelTCPConnectId.text = "Disconnect"
                                     bIsLoadingState = false
@@ -193,10 +197,11 @@ ModBusButton
 
                                 case ModBusUIFormatHelper.DISCONNECT_HOVER:
                                 {
-                                    backgroundColor_Hover = "#CE7575"
-                                    iconId.visible = true
-                                    labelTCPConnectId.text = "Disconnect"
-                                    bIsLoadingState = false
+                                    // backgroundColor_Hover = "#CE7575"
+                                    // iconId.visible = true
+                                    // labelTCPConnectId.text = "Disconnect"
+                                    // bIsLoadingState = false
+                                    setBackgroundColor("#CE7575")
                                     break
                                 }
 
@@ -204,4 +209,22 @@ ModBusButton
                                 break
                             }
                         }
+
+    // Override
+    function handleHovered(_bIsEntered: Boolean)
+    {
+        if (currentState != ModBusUIFormatHelper.CONNECT_LOADING)
+        {
+            console.log("Hovered on button: %s, Entered: %s", objectName, (_bIsEntered) ? "Enterd" : "Exited");
+            console.log("Current State: %d", currentState);
+            var state = (_bIsEntered) ? ModBusUIFormatHelper.CONNECT_HOVER : ModBusUIFormatHelper.CONNECT_DEFAULT;
+            updateState(state);
+        }
+    }
+
+    function handleClicked() {
+        console.log("Clicked on button: %s", objectName);
+        var state = (currentState == ModBusUIFormatHelper.CONNECT_LOADING) ? ModBusUIFormatHelper.CONNECT_DEFAULT : ModBusUIFormatHelper.CONNECT_LOADING;
+        updateState(state);
+    }
 }

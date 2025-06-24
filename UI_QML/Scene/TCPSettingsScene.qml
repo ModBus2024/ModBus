@@ -299,7 +299,7 @@ BaseScene
                     color: "transparent"
                     width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                     height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                    Layout.fillWidth: true
+                    // Layout.fillWidth: true
 
                     ModBusLabel
                     {
@@ -315,59 +315,81 @@ BaseScene
                         text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
                     }
 
-                    RowLayout
+                    Rectangle
                     {
-                        id: tcpUpdateExportRowLayoutId
-                        objectName: "tcpUpdateExportRowLayout"
-
-                        spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
+                        anchors.left: labelTCPTitleTableResultId.right
+                        anchors.top: parent.top
+                        anchors.bottom: parent.bottom
                         anchors.right: parent.right
-                        anchors.verticalCenter: parent.verticalCenter
+                        color: "transparent"
 
-                        // Item
-                        // {
-                        //     TextFieldTime
-                        //     {
-
-                        //     }
-
-                        //     ModBusButton
-                        //     {
-
-                        //     }
-                        // }
-
-                        Rectangle
+                        RowLayout
                         {
-                            width: 20
-                            height: 20
-                            color: "red"
-                        }
+                            id: tcpUpdateExportRowLayoutId
+                            objectName: "tcpUpdateExportRowLayout"
 
-                        // Export Button
-                        ModBusButton
-                        {
-                            id: tcpExportButtonId
-                            objectName: "tcpExportButton"
+                            spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
+                            anchors.right: parent.right
+                            width: 115
+                            height: 24
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            layoutDirection: Qt.RightToLeft
+                            anchors.verticalCenter: parent.verticalCenter
 
-                            width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                            height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                            anchors
+                            Rectangle
                             {
-                                top: parent.top
-                                bottom: parent.bottom
-                            }
-                            // Layout.fillWidth: true
-                            // Layout.fillHeight: true
+                                color: "red"
 
-                            // Set default properties
-                            backgroundSource_Default: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
-                            bHaveBackground: true
-                            bHoverEnabled: false
-                            mouseAreaZ: 100
-                            // color: "red"
-                        }
-                    }
+                                TextFieldTime
+                                {
+                                    id: textFieldContainerRectId
+                                    objectName: "textFieldContainerRect"
+
+                                    width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                                    height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                                }
+
+                                // ModBusButton
+                                // {
+
+                                // }
+                            }
+
+                            // Rectangle
+                            // {
+                            //     // width: 20
+                            //     // height: 20
+                            //     Layout.fillWidth: true
+                            //     Layout.fillHeight: true
+                            //     color: "red"
+                            // }
+
+                            // Export Button
+                            ModBusButton
+                            {
+                                id: tcpExportButtonId
+                                objectName: "tcpExportButton"
+
+                                width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                                // height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+                                // anchors
+                                // {
+                                //     top: parent.top
+                                //     bottom: parent.bottom
+                                // }
+                                // anchors.right: parent.right
+                                // Layout.fillWidth: true
+                                Layout.fillHeight: true
+
+                                // Set default properties
+                                backgroundSource_Default: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
+                                bHaveBackground: true
+                                bHoverEnabled: false
+                                mouseAreaZ: 100
+                                // color: "red"
+                            }
+                        }}
                 }
 
                 Rectangle
