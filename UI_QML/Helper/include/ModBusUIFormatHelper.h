@@ -45,18 +45,18 @@ public:
         RIGHT_PADDING
     };
 
-    enum eUpdateMode
+    enum eUpdateValueButtonState
     {
-        UPDATEMODE_DEFAULT,
-        UPDATEMODE_STARTED,
-        UPDATEMODE_DISABLE
+        PERIOD_UPDATE_STATE_DEFAULT,
+        PERIOD_UPDATE_STATE_STARTED,
+        PERIOD_UPDATE_STATE_DISABLED,
     };
 
     Q_ENUM(ePropertyIndex)
     Q_ENUM(eState)
     Q_ENUM(eStateConnectButton)
     Q_ENUM(ePadding)
-    Q_ENUM(eUpdateMode)
+    Q_ENUM(eUpdateValueButtonState)
 
     ModBusUIFormatHelper(QObject* parent = nullptr);
 	virtual ~ModBusUIFormatHelper() = default;

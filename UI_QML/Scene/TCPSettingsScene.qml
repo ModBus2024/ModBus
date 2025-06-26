@@ -10,7 +10,7 @@ BaseScene
 {
     id: root
     objectName: "tcpSettingsScene"
-
+    property string sCommonTextFieldName: "textFieldRect"
     Rectangle
     {
         id: tcpSettingsSceneRectId
@@ -93,27 +93,34 @@ BaseScene
 
                         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
                         width: tcpIPAddressColumnLayoutId.width
-
                         ModBusTextField
                         {
+                            id: ipTextFieldPrefix1Id
+                            objectName: sCommonTextFieldName
                             numberTest: 192
                             Layout.fillHeight: true
                         }
 
                         ModBusTextField
                         {
+                            id: ipTextFieldPrefix2Id
+                            objectName: sCommonTextFieldName
                             numberTest: 168
                             Layout.fillHeight: true
                         }
 
                         ModBusTextField
                         {
+                            id: ipTextFieldPrefix3Id
+                            objectName: sCommonTextFieldName
                             numberTest: 0
                             Layout.fillHeight: true
                         }
 
                         ModBusTextField
                         {
+                            id: ipTextFieldPrefix4Id
+                            objectName: sCommonTextFieldName
                             numberTest: 7
                             Layout.fillHeight: true
                         }
@@ -155,6 +162,7 @@ BaseScene
                         ModBusTextField
                         {
                             numberTest: 502
+                            objectName: sCommonTextFieldName
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                         }
@@ -191,6 +199,7 @@ BaseScene
                             ModBusTextField
                             {
                                 numberTest: 2
+                                objectName: sCommonTextFieldName
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
                             }
@@ -208,6 +217,7 @@ BaseScene
                 }
             }
 
+            /* This RowLayout (tcpConnectHandlerRowLayout) is Connect Handler Block */
             RowLayout
             {
                 id: tcpConnectHandlerRowLayoutId
@@ -216,6 +226,7 @@ BaseScene
                 z: 20
                 spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
+                /* Update Mode Configuration block */
                 ColumnLayout
                 {
                     id: tcpUpdateModeColumnLayoutId
@@ -258,6 +269,7 @@ BaseScene
                     }
                 }
 
+                /* Request Connect Button */
                 ConnectButton
                 {
                     currentState: ModBusUIFormatHelper.CONNECT_DEFAULT
@@ -291,6 +303,7 @@ BaseScene
 
                 spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
 
+                /* Title Block */
                 Rectangle
                 {
                     id: tcpTitleUpdateExportTableResultRectId
@@ -301,6 +314,7 @@ BaseScene
                     height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
                     // Layout.fillWidth: true
 
+                    /* Table's Title */
                     ModBusLabel
                     {
                         id: labelTCPTitleTableResultId
@@ -315,83 +329,59 @@ BaseScene
                         text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
                     }
 
+                    /* Update/Export Data Block */
                     Rectangle
                     {
                         anchors.left: labelTCPTitleTableResultId.right
                         anchors.top: parent.top
                         anchors.bottom: parent.bottom
                         anchors.right: parent.right
+                        anchors.leftMargin: 238
                         color: "transparent"
 
-                        RowLayout
+                        // Period Time/Update Field
+                        ModBusReadValueHandler
                         {
-                            id: tcpUpdateExportRowLayoutId
-                            objectName: "tcpUpdateExportRowLayout"
-
-                            spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
-                            anchors.right: parent.right
-                            width: 115
-                            height: 24
-                            Layout.fillWidth: true
-                            Layout.fillHeight: true
-                            layoutDirection: Qt.RightToLeft
-                            anchors.verticalCenter: parent.verticalCenter
-
-                            Rectangle
+                            id: readValueHandlerId
+                            objectName: "textFieldContainerRect"
+                            anchors
                             {
-                                color: "red"
-
-                                TextFieldTime
-                                {
-                                    id: textFieldContainerRectId
-                                    objectName: "textFieldContainerRect"
-
-                                    width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                    height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                                }
-
-                                // ModBusButton
-                                // {
-
-                                // }
+                                top: parent.top
+                                left: parent.left
+                                bottom: parent.bottom
                             }
 
-                            // Rectangle
-                            // {
-                            //     // width: 20
-                            //     // height: 20
-                            //     Layout.fillWidth: true
-                            //     Layout.fillHeight: true
-                            //     color: "red"
-                            // }
+                            width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+                        }
 
-                            // Export Button
-                            ModBusButton
+                        // Export Button
+                        ModBusButton
+                        {
+                            id: tcpExportButtonId
+                            objectName: "tcpExportButton"
+
+                            anchors
                             {
-                                id: tcpExportButtonId
-                                objectName: "tcpExportButton"
+                                top: parent.top
+                                bottom: parent.bottom
+                                right: parent.right
+                                left: readValueHandlerId.right
 
-                                width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                                // height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-                                // anchors
-                                // {
-                                //     top: parent.top
-                                //     bottom: parent.bottom
-                                // }
-                                // anchors.right: parent.right
-                                // Layout.fillWidth: true
-                                Layout.fillHeight: true
-
-                                // Set default properties
-                                backgroundSource_Default: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
-                                bHaveBackground: true
-                                bHoverEnabled: false
-                                mouseAreaZ: 100
-                                // color: "red"
+                                topMargin: 8
+                                bottomMargin: 8
+                                leftMargin: 32
                             }
-                        }}
+
+                            // Set default properties
+                            backgroundSource_Default: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
+                            bHaveBackground: true
+                            bHoverEnabled: false
+                            mouseAreaZ: 100
+                        }
+                    }
                 }
 
+                /* Table Block */
                 Rectangle
                 {
                     id: containerTableResultRectId

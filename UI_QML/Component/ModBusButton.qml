@@ -15,13 +15,13 @@ Rectangle
     property bool bHoverEnabled: false
     property bool bClickEnabled: true
     property int currentState: 0
-    property int mouseAreaZ: 3
+    property int mouseAreaZ: 100
     property bool bIsVisible: true
 
     signal testStateChanged(int newState)
 
     visible: bIsVisible
-    color: "transparent"
+    color: backgroundColor_Default
 
     // ModBus Button's background (Default)
     Image
@@ -40,20 +40,16 @@ Rectangle
         hoverEnabled: bHoverEnabled
         onEntered:
         {
-            // updateState(ModBusUIFormatHelper.CONNECT_HOVER)
-            handleHovered(true);
+            if (bHoverEnabled) handleHovered(true);
         }
 
         onExited:
         {
-            // updateState(ModBusUIFormatHelper.CONNECT_DEFAULT)
-            handleHovered(false);
+            if (bHoverEnabled) handleHovered(false);
         }
 
         onClicked:
         {
-            // updateState(ModBusUIFormatHelper.CONNECT_LOADING)
-
             if (bClickEnabled == true)
             {
                 // Handle click button here
@@ -64,8 +60,6 @@ Rectangle
                 console.log("Clicked is not enabled for button: %s", objectName)
             }
         }
-
-        // onReleased: updateState(ModBusUIFormatHelper.CONNECT_HOVER)
     }
 
     // Virtual functions. Override these function when use in inherrited component
