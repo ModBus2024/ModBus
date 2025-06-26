@@ -19,6 +19,16 @@
     font-weight: 400;
 }
 
+.textFieldPeriodTime
+{
+    padding: 8 12 8 12;
+    color: #D1D1D1;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+}
+
 .tcpSettingsRect
 {
     padding: 24 40 24 40;
@@ -317,7 +327,7 @@
 
 .buttonTCPUpdateTableResult
 {
-    width: 59;
+    width: 38;
     height: 24;
 }
 

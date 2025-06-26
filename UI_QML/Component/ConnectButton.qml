@@ -215,15 +215,15 @@ ModBusButton
     {
         if (currentState != ModBusUIFormatHelper.CONNECT_LOADING)
         {
-            console.log("Hovered on button: %s, Entered: %s", objectName, (_bIsEntered) ? "Enterd" : "Exited");
-            console.log("Current State: %d", currentState);
+            console.log("Hovered on button: ", objectName, (_bIsEntered) ? "Enterd" : "Exited");
             var state = (_bIsEntered) ? ModBusUIFormatHelper.CONNECT_HOVER : ModBusUIFormatHelper.CONNECT_DEFAULT;
+            console.log("Change to State: ", state);
             updateState(state);
         }
     }
 
     function handleClicked() {
-        console.log("Clicked on button: %s", objectName);
+        console.log("Clicked on button: ", objectName);
         var state = (currentState == ModBusUIFormatHelper.CONNECT_LOADING) ? ModBusUIFormatHelper.CONNECT_DEFAULT : ModBusUIFormatHelper.CONNECT_LOADING;
         updateState(state);
     }

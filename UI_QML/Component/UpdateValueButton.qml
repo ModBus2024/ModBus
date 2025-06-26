@@ -5,29 +5,19 @@ import Style 1.0
 
 ModBusButton
 {
-    id: buttonTCPUpdateTableResultId
-    objectName: "buttonTCPUpdateTableResult"
+    id: root
 
-    property string sLabelText: ""
-    property string sLabelColor: "transparent"
-
+    property string sLabelObjectName: ""
     bHaveBackground: false
-    bHoverEnabled: false
     mouseAreaZ: 100
-
-    width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-    height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-    color: "transparent"
-    anchors.horizontalCenter: parent.horizontalCenter
-    anchors.verticalCenter: parent.verticalCenter
 
     ModBusLabel
     {
         id: labelTCPUpdateModeTableResultId
-        objectName: sLabelText
+        objectName: sLabelObjectName
+        anchors.centerIn: parent
 
-        // color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-        color: sLabelColor
+        color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
         font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
         font.family: Style.modBusPoppinsFont.name
@@ -35,49 +25,43 @@ ModBusButton
     }
 
     onTestStateChanged: (_newState) =>
-                        {
+    {
+                            console.log(root.objectName, ":: onTestStateChanged: Changed to state (", _newState, ")")
                             switch(_newState)
                             {
-                                case ModBusUIFormatHelper.UPDATEMODE_DEFAULT:
+                                case ModBusUIFormatHelper.PERIOD_UPDATE_STATE_DEFAULT:
                                 {
-                                    sLabelText = "labelTCPStartTableResult"
-                                    // labelTCPUpdateModeTableResultId.text = "Start"
-                                    // labelTCPUpdateModeTableResultId.color = "#005642"
-                                    sLabelColor = "#005642"
+                                    labelTCPUpdateModeTableResultId.text = "Start"
+                                    labelTCPUpdateModeTableResultId.color = "#005642"
+                                    bClickEnabled = true
                                     break
                                 }
-
-                                case ModBusUIFormatHelper.UPDATEMODE_STARTED:
+                                case ModBusUIFormatHelper.PERIOD_UPDATE_STATE_STARTED:
                                 {
-                                    sLabelText = "labelTCPStopTableResult"
-                                    // labelTCPUpdateModeTableResultId.text = "Stop"
-                                    // labelTCPUpdateModeTableResultId.color = "#A14040"
-                                    sLabelColor = "#A14040"
+                                    labelTCPUpdateModeTableResultId.text = "Stop"
+                                    labelTCPUpdateModeTableResultId.color = "#A14040"
                                     break
                                 }
-
-                                case ModBusUIFormatHelper.UPDATEMODE_DISABLED:
+                                case ModBusUIFormatHelper.PERIOD_UPDATE_STATE_DISABLED:
                                 {
-                                    sLabelText = "labelTCPStartTableResult"
-                                    // labelTCPUpdateModeTableResultId.text = "Start"
-                                    // labelTCPUpdateModeTableResultId.color = "#888"
-                                    sLabelColor = "#888"
+                                    labelTCPUpdateModeTableResultId.text = "Start"
+                                    labelTCPUpdateModeTableResultId.color = "#D1D1D1"
+                                    bClickEnabled = false;
                                     break
                                 }
-
                                 default:
-                                break
-                            }
-                        }
+                                {
+                                    console.log(root.objectName, ":: onTestStateChanged: Changed to UNKNOWN state (", _newState, ") --> Skipped!!")
+                                    break;
+                                }
+        }
+    }
 
     // Override
-    function handleClicked(_bIsEntered: Boolean)
+    function handleClicked()
     {
-        if (currentState != ModBusUIFormatHelper.UPDATEMODE_DEFAULT)
-        {
-            console.log("Clicked on button: %d", currentState);
-            var state = (currentState == ModBusUIFormatHelper.UPDATEMODE_DEFAULT) ? ModBusUIFormatHelper.UPDATEMODE_STARTED : ModBusUIFormatHelper.UPDATEMODE_DISABLED;
-            updateState(state);
-        }
+        console.log("Clicked on button: ", root.objectName);
+        var state = (currentState === ModBusUIFormatHelper.PERIOD_UPDATE_STATE_DEFAULT) ? ModBusUIFormatHelper.PERIOD_UPDATE_STATE_STARTED : ModBusUIFormatHelper.PERIOD_UPDATE_STATE_DEFAULT;
+        updateState(state);
     }
 }

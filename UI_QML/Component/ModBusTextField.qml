@@ -7,7 +7,6 @@ import Style 1.0
 Rectangle
 {
     id: root
-    objectName: "textFieldRect"
 
     property int numberTest: 0
 
