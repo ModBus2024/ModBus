@@ -340,7 +340,7 @@ BaseScene
                         color: "transparent"
 
                         // Period Time/Update Field
-                        ModBusReadValueHandler
+                        ModBusReadValueController
                         {
                             id: readValueHandlerId
                             objectName: "textFieldContainerRect"
@@ -491,14 +491,8 @@ BaseScene
                                 anchors.fill: parent
                                 clip: true
                                 model: tableModel
-                                // columnSpacing: 100
-                                // rowSpacing: 12
                                 spacing: 12
                                 flickableDirection: Qt.Vertical // vu.chu: Set tableViewId only Flickable by Vertical direction
-                                // rowHeightProvider: function(row)
-                                // {
-                                //     return 20
-                                // }
 
                                 delegate: Rectangle
                                 {
@@ -527,7 +521,6 @@ BaseScene
                                         objectName: "labelcontentTableResult"
 
                                         x: labeltitleNameId.x
-                                        // color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
                                         font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
                                         font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
                                         font.family: Style.modBusPoppinsFont.name
@@ -559,10 +552,10 @@ BaseScene
                             }
 
                             /*
-                                                vu.chu: External custom ScrollBar
-                                                        Target: tableViewId
-                                                        Default visibility: false (Only show ScrollBar when content is overflow)
-                                            */
+                            vu.chu: External custom ScrollBar
+                            Target: tableViewId
+                            Default visibility: false (Only show ScrollBar when content is overflow)
+                            */
                             Rectangle
                             {
                                 id: scrollBarContainerRectId

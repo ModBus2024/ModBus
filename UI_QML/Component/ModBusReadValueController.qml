@@ -8,8 +8,8 @@ Rectangle
 {
     id: root
 
-    // vu.chu: #FFF
-    color: Style.fontColor
+    property bool periodFieldVisible: false
+    color: Style.background_mainScreen
     radius: 4
     border
     {
@@ -51,6 +51,8 @@ Rectangle
             // Center vertical by 8 pixels
             Layout.topMargin: 8
             Layout.bottomMargin: 8
+            opacity: periodFieldVisible
+            enabled: periodFieldVisible
         }
 
         UpdateValueButton
@@ -65,11 +67,6 @@ Rectangle
 
             Layout.fillWidth: true
             Layout.fillHeight: true
-
-            Component.onCompleted:
-            {
-                this.updateState(ModBusUIFormatHelper.PERIOD_UPDATE_STATE_DEFAULT)
-            }
         }
     }
 }

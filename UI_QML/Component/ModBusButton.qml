@@ -9,8 +9,8 @@ Rectangle
 
     property string backgroundSource_Default: ""
     property string backgroundSource_Hover: ""
-    property string backgroundColor_Default: "transparent"
-    property string backgroundColor_Hover: "transparent"
+    property color backgroundColor_Default: "transparent"
+    property color backgroundColor_Hover: "transparent"
     property bool bHaveBackground: false
     property bool bHoverEnabled: false
     property bool bClickEnabled: true
