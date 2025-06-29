@@ -3,11 +3,14 @@ import QtQuick.Layouts 1.3
 import ModBus.FormatHelper 1.0
 import Style 1.0
 
+import "../Handler"
+
 ModBusButton
 {
     id: root
 
     property string sLabelObjectName: ""
+    property string sDefaultLabelContext: "Update"
     bHaveBackground: false
     mouseAreaZ: 100
 
@@ -24,44 +27,22 @@ ModBusButton
         text: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Text)
     }
 
-    onTestStateChanged: (_newState) =>
+    ModBusReadModeHandler
     {
-                            console.log(root.objectName, ":: onTestStateChanged: Changed to state (", _newState, ")")
-                            switch(_newState)
-                            {
-                                case ModBusUIFormatHelper.PERIOD_UPDATE_STATE_DEFAULT:
-                                {
-                                    labelTCPUpdateModeTableResultId.text = "Start"
-                                    labelTCPUpdateModeTableResultId.color = "#005642"
-                                    bClickEnabled = true
-                                    break
-                                }
-                                case ModBusUIFormatHelper.PERIOD_UPDATE_STATE_STARTED:
-                                {
-                                    labelTCPUpdateModeTableResultId.text = "Stop"
-                                    labelTCPUpdateModeTableResultId.color = "#A14040"
-                                    break
-                                }
-                                case ModBusUIFormatHelper.PERIOD_UPDATE_STATE_DISABLED:
-                                {
-                                    labelTCPUpdateModeTableResultId.text = "Start"
-                                    labelTCPUpdateModeTableResultId.color = "#D1D1D1"
-                                    bClickEnabled = false;
-                                    break
-                                }
-                                default:
-                                {
-                                    console.log(root.objectName, ":: onTestStateChanged: Changed to UNKNOWN state (", _newState, ") --> Skipped!!")
-                                    break;
-                                }
-        }
+        id: modBusReadModeHandlerId
+        targetComponent: root
     }
 
     // Override
     function handleClicked()
     {
         console.log("Clicked on button: ", root.objectName);
-        var state = (currentState === ModBusUIFormatHelper.PERIOD_UPDATE_STATE_DEFAULT) ? ModBusUIFormatHelper.PERIOD_UPDATE_STATE_STARTED : ModBusUIFormatHelper.PERIOD_UPDATE_STATE_DEFAULT;
-        updateState(state);
+        // Called HandleClicked through ReadModeHandler
+        modBusReadModeHandlerId.handleClicked()
+    }
+
+    function getButtonLabel()
+    {
+        return labelTCPUpdateModeTableResultId
     }
 }

@@ -37,6 +37,12 @@ public:
         DISCONNECT_HOVER
     };
 
+    enum eReadMode
+    {
+        READMODE_MANUALLY,
+        READMODE_PERIOD
+    };
+
     enum ePadding
     {
         TOP_PADDING,
@@ -47,9 +53,11 @@ public:
 
     enum eUpdateValueButtonState
     {
-        PERIOD_UPDATE_STATE_DEFAULT,
-        PERIOD_UPDATE_STATE_STARTED,
-        PERIOD_UPDATE_STATE_DISABLED,
+        UPDATE_STATE_CONNECTED,
+        UPDATE_STATE_CONNECTED_PERIOD,
+        UPDATE_STATE_STARTED,
+        UPDATE_STATE_DISABLED_PERIOD,
+        UPDATE_STATE_DISABLED
     };
 
     Q_ENUM(ePropertyIndex)
@@ -57,6 +65,7 @@ public:
     Q_ENUM(eStateConnectButton)
     Q_ENUM(ePadding)
     Q_ENUM(eUpdateValueButtonState)
+    Q_ENUM(eReadMode)
 
     ModBusUIFormatHelper(QObject* parent = nullptr);
 	virtual ~ModBusUIFormatHelper() = default;
