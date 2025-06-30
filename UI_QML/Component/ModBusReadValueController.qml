@@ -9,6 +9,7 @@ Rectangle
     id: root
 
     property bool periodFieldVisible: false
+    property int nCurrentReadMode: ModBusUIFormatHelper.READMODE_MANUALLY
     color: Style.background_mainScreen
     radius: 4
     border
@@ -68,5 +69,14 @@ Rectangle
             Layout.fillWidth: true
             Layout.fillHeight: true
         }
+    }
+
+    /* Functions */
+    function handleReadModeChanged(_mode : int)
+    {
+        console.log("Read Mode Changed received in ModBusReadValueController! Change from ", nCurrentReadMode, " to ", _mode)
+        periodFieldVisible = (_mode === ModBusUIFormatHelper.READMODE_PERIOD)
+        root.color = (periodFieldVisible) ? Style.fontColor : Style.background_mainScreen
+        startReadDataButtonId.handleReadModeChanged(_mode)
     }
 }

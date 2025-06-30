@@ -55,8 +55,9 @@ ModBusHandler
     function onInit()
     {
         console.log("Init ReadModeHandler!");
-//        var defaultState = ModBusUIFormatHelper.UPDATE_STATE_DISABLED
-        var defaultState = ModBusUIFormatHelper.UPDATE_STATE_CONNECTED
+        var defaultState = ModBusUIFormatHelper.UPDATE_STATE_DISABLED
+        /* vu.chu: Enable below comment line to test default readmode in while ModBus was connected*/
+//        var defaultState = ModBusUIFormatHelper.UPDATE_STATE_CONNECTED
         var defaultReadMode = ModBusUIFormatHelper.READMODE_MANUALLY
         console.log("Default ReadMode is ", defaultReadMode)
         currentReadMode = defaultReadMode
@@ -97,6 +98,6 @@ ModBusHandler
         console.log("Read mode Changed received in: ", root.objectName);
         currentReadMode = _mode
         // Emit read-mode changed
-        currentState.onReadModeChanged()
+        currentState.onReadModeChange()
     }
 }

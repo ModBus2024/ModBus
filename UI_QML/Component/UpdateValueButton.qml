@@ -41,6 +41,13 @@ ModBusButton
         modBusReadModeHandlerId.handleClicked()
     }
 
+    // Handle ReadModeChange notify
+    function handleReadModeChanged(_mode : int)
+    {
+        console.log("Read Mode Changed received in UpdateValueButton! Change to mode ", _mode)
+        modBusReadModeHandlerId.onReadModeChanged(_mode)
+    }
+
     function getButtonLabel()
     {
         return labelTCPUpdateModeTableResultId
