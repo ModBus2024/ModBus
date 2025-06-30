@@ -9,8 +9,10 @@ Rectangle
     id: root
     objectName: "selectRowCollapsedRect"
 
-    // property string sIconName: ""
     property string sModeUpdate: ""
+    // vu.chu: Default read mode is manually
+    property int nCurrentReadMode: ModBusUIFormatHelper.READMODE_MANUALLY
+    signal readModeChange(_readMode : int)
 
     width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
     height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
@@ -26,7 +28,7 @@ Rectangle
 
     onFocusChanged:
     {
-        changeselectRowExpandedRectIdVisible(focus)
+        changeSelectRowExpandedRectIdVisible(focus)
     }
 
     Rectangle
@@ -139,6 +141,7 @@ Rectangle
 
                     Rectangle
                     {
+                        id: dropDownExpandedManuallyContainerId
                         width: parseFloat(FormatHelper.getProperty("labelDropdownExpandedManually", ModBusUIFormatHelper.Width))
                         Layout.fillHeight: true
 
@@ -153,6 +156,11 @@ Rectangle
                             font.family: Style.modBusPoppinsFont.name
                             text: "Manually"
                             anchors.fill: parent
+                        }
+                        MouseArea
+                        {
+                            anchors.fill: parent
+                            onClicked: changeReadMode(labelDropdownExpandedManuallyId.text)
                         }
                     }
 
@@ -175,12 +183,13 @@ Rectangle
 
                     Rectangle
                     {
+                        id: dropDownExpandedAutoContainerId
                         width: parseFloat(FormatHelper.getProperty("labelDropdownExpandedAutowithaperiodtime", ModBusUIFormatHelper.Width))
                         Layout.fillHeight: true
 
                         ModBusLabel
                         {
-                            id: labelDropdownExpandedAutowithaperiodtimeId
+                            id: labelDropdownExpandedAutoId
                             objectName: "labelDropdownExpandedAutowithaperiodtime"
 
                             color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
@@ -189,6 +198,11 @@ Rectangle
                             font.family: Style.modBusPoppinsFont.name
                             text: "Auto with a period time"
                             anchors.fill: parent
+                        }
+                        MouseArea
+                        {
+                            anchors.fill: parent
+                            onClicked: changeReadMode(labelDropdownExpandedAutoId.text)
                         }
                     }
                 }
@@ -239,10 +253,25 @@ Rectangle
     }
 
     // Methods
-    function changeselectRowExpandedRectIdVisible(_visible: bool)
+    function changeSelectRowExpandedRectIdVisible(_visible: bool)
     {
         chevronIconId.objectName = _visible ? "iconChevronUp" : "iconChevronDown"
         var animationRef = _visible ? dropdownExpandedAnimationId : dropdownCollapsedAnimationId
         animationRef.start()
+    }
+
+    // Function called when choose read mode
+    function changeReadMode(_sText : string)
+    {
+        var newMode = (_sText === labelDropdownExpandedManuallyId.text) ? ModBusUIFormatHelper.READMODE_MANUALLY : ModBusUIFormatHelper.READMODE_PERIOD
+        // Collapse dropdown rect & update sModeText to _sText
+        root.focus = !root.focus
+        sModeUpdate = _sText
+        if (nCurrentReadMode !== newMode)
+        {
+            // If new mode is difference from current -> Notify readModeChange(_newMode)
+            nCurrentReadMode = newMode
+            readModeChange(newMode)
+        }
     }
 }

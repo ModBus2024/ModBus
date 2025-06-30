@@ -266,6 +266,12 @@ BaseScene
                                 parent.focus = !parent.focus
                             }
                         }
+
+                        // ReadModeChange slots
+                        onReadModeChange: (_mode) =>
+                        {
+                            readValueHandlerId.handleReadModeChanged(_mode)
+                        }
                     }
                 }
 
@@ -273,9 +279,6 @@ BaseScene
                 ConnectButton
                 {
                     currentState: ModBusUIFormatHelper.CONNECT_DEFAULT
-                    // backgroundColor_Default: "#005642"
-                    // sIconName: "iconTCPWifi"
-                    // sLabelText: "labelTCPConnect"
                 }
             }
 
