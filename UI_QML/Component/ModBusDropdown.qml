@@ -12,7 +12,7 @@ Rectangle
     property string sModeUpdate: ""
     // vu.chu: Default read mode is manually
     property int nCurrentReadMode: ModBusUIFormatHelper.READMODE_MANUALLY
-    signal readModeChange(_readMode : int)
+    signal requestChangeReadMode(_readMode : int)
 
     width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
     height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
@@ -160,7 +160,7 @@ Rectangle
                         MouseArea
                         {
                             anchors.fill: parent
-                            onClicked: changeReadMode(labelDropdownExpandedManuallyId.text)
+                            onClicked: changeReadMode(ModBusUIFormatHelper.READMODE_MANUALLY)
                         }
                     }
 
@@ -202,7 +202,7 @@ Rectangle
                         MouseArea
                         {
                             anchors.fill: parent
-                            onClicked: changeReadMode(labelDropdownExpandedAutoId.text)
+                            onClicked: changeReadMode(ModBusUIFormatHelper.READMODE_PERIOD)
                         }
                     }
                 }
@@ -261,17 +261,31 @@ Rectangle
     }
 
     // Function called when choose read mode
-    function changeReadMode(_sText : string)
+    function changeReadMode(_newMode : int)
     {
-        var newMode = (_sText === labelDropdownExpandedManuallyId.text) ? ModBusUIFormatHelper.READMODE_MANUALLY : ModBusUIFormatHelper.READMODE_PERIOD
         // Collapse dropdown rect & update sModeText to _sText
         root.focus = !root.focus
-        sModeUpdate = _sText
-        if (nCurrentReadMode !== newMode)
+        if (nCurrentReadMode !== _newMode)
         {
-            // If new mode is difference from current -> Notify readModeChange(_newMode)
-            nCurrentReadMode = newMode
-            readModeChange(newMode)
+            // If new mode is difference from current -> Request readValueControllerId to change readMode
+            requestChangeReadMode(_newMode)
+        }
+    }
+
+    // Function callback on readModeChange event
+    function onReadModeChanged(_mode, _status)
+    {
+        if (_status)
+        {
+            // Read mode change successfully
+            console.log("Change ReadMode to ", _mode, " successfully in ModBusDropDown")
+            sModeUpdate = (_mode === ModBusUIFormatHelper.READMODE_MANUALLY) ? labelDropdownExpandedManuallyId.text : labelDropdownExpandedAutoId.text
+            nCurrentReadMode = _mode
+        }
+        else
+        {
+            // Read mode change failed
+            console.log("Change ReadMode to ", _mode, " failed in ModBusDropDown!")
         }
     }
 }

@@ -75,8 +75,15 @@ Rectangle
     function handleReadModeChanged(_mode : int)
     {
         console.log("Read Mode Changed received in ModBusReadValueController! Change from ", nCurrentReadMode, " to ", _mode)
+        var bChangeResult = false
         periodFieldVisible = (_mode === ModBusUIFormatHelper.READMODE_PERIOD)
         root.color = (periodFieldVisible) ? Style.fontColor : Style.background_mainScreen
         startReadDataButtonId.handleReadModeChanged(_mode)
+    }
+
+    // API get State Changing available Status
+    function checkStateChangingStatus()
+    {
+        return startReadDataButtonId.checkStateChangingStatus()
     }
 }
