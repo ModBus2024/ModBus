@@ -250,9 +250,10 @@ BaseScene
                         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
                     }
 
+                    // Drop down to config Read Mode (MANUALY - PERIODICALY)
                     ModBusDropdown
                     {
-                        id: modBusDropDownId
+                        id: readModeConfigurationDropDownId
                         sModeUpdate: "Manually"
 
                         width: tcpUpdateModeColumnLayoutId.width
@@ -268,10 +269,16 @@ BaseScene
                         }
 
                         // ReadModeChange slots
-                        onReadModeChange: (_mode) =>
-                        {
-                            readValueHandlerId.handleReadModeChanged(_mode)
-                        }
+                        onRequestChangeReadMode:
+                            (_mode) =>
+                            {
+                                // Check State Changing avaiable status
+                                var status = readValueControllerId.checkStateChangingStatus()
+                                // Only handleReadModeChange mechanism when status is true
+                                if (status) readValueControllerId.handleReadModeChanged(_mode)
+                                // CallBack State Changing status to readModeConfigurationDropDownId
+                                onReadModeChanged(_mode, status)
+                            }
                     }
                 }
 
@@ -345,7 +352,7 @@ BaseScene
                         // Period Time/Update Field
                         ModBusReadValueController
                         {
-                            id: readValueHandlerId
+                            id: readValueControllerId
                             objectName: "textFieldContainerRect"
                             anchors
                             {
@@ -368,7 +375,7 @@ BaseScene
                                 top: parent.top
                                 bottom: parent.bottom
                                 right: parent.right
-                                left: readValueHandlerId.right
+                                left: readValueControllerId.right
 
                                 topMargin: 8
                                 bottomMargin: 8

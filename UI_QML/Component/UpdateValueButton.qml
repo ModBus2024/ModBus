@@ -52,4 +52,10 @@ ModBusButton
     {
         return labelTCPUpdateModeTableResultId
     }
+
+    // API get State Changing available Status
+    function checkStateChangingStatus()
+    {
+        return modBusReadModeHandlerId.currentState.isAvailableToChange()
+    }
 }
