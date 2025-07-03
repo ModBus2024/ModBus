@@ -7,7 +7,7 @@ class MOD_API ModBusUIFormatHelper : public ModBusUIHelper
     Q_OBJECT
 
 public:
-    enum PropertyIndex
+    enum ePropertyIndex
     {
         X,
         Y,
@@ -24,13 +24,19 @@ public:
         Spacing
     };
 
-    enum State
+    enum eStateConnectButton
     {
-        DEFAULT,
-        HOVER,
-        PRESSED,
-        LOADING,
-        DISABLE
+        CONNECT_DEFAULT,
+        CONNECT_HOVER,
+        CONNECT_LOADING,
+        DISCONNECT_DEFAULT,
+        DISCONNECT_HOVER
+    };
+
+    enum eReadMode
+    {
+        READMODE_MANUALLY,
+        READMODE_PERIOD
     };
 
     enum ePadding
@@ -41,9 +47,21 @@ public:
         RIGHT_PADDING
     };
 
-    Q_ENUM(PropertyIndex)
-    Q_ENUM(State)
+    enum eUpdateValueButtonState
+    {
+        UPDATE_STATE_CONNECTED,
+        UPDATE_STATE_CONNECTED_PERIOD,
+        UPDATE_STATE_STARTED,
+        UPDATE_STATE_DISABLED_PERIOD,
+        UPDATE_STATE_DISABLED
+    };
+
+    Q_ENUM(ePropertyIndex)
+    Q_ENUM(eState)
+    Q_ENUM(eStateConnectButton)
     Q_ENUM(ePadding)
+    Q_ENUM(eUpdateValueButtonState)
+    Q_ENUM(eReadMode)
 
     ModBusUIFormatHelper(QObject* parent = nullptr);
 	virtual ~ModBusUIFormatHelper() = default;

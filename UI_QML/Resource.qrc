@@ -1,18 +1,27 @@
 <RCC>
     <qresource prefix="/">
         <file>Common.qml</file>
+        <file>Component/ConnectButton.qml</file>
         <file>Component/ConnectMethodButton.qml</file>
         <file>Component/MainWindowTopHeaderBar.qml</file>
         <file>Component/ModBusButton.qml</file>
+        <file>Component/ModBusDropdown.qml</file>
         <file>Component/ModBusIcon.qml</file>
         <file>Component/ModBusLabel.qml</file>
         <file>Component/ModBusResizer.qml</file>
+        <file>Component/ModBusSpinBox.qml</file>
+        <file>Component/ModBusTextField.qml</file>
         <file>Component/ModBusTopHeaderBar.qml</file>
+        <file>Component/TextFieldTime.qml</file>
+        <file>Component/UpdateValueButton.qml</file>
         <file>ModBusMain.qml</file>
         <file>Scene/BaseScene.qml</file>
         <file>Scene/ConnectMethodScene.qml</file>
+        <file>Scene/MainWindowScene.qml</file>
+        <file>Scene/TCPSettingsScene.qml</file>
         <file>Style.qml</file>
         <file>Window/MainWindow.qml</file>
+        <file>Window/TCPWindow.qml</file>
         <file>Window/WindowBase.qml</file>
         <file>Resource/Fonts/Poppins-Bold.ttf</file>
         <file>Resource/Fonts/Poppins-Italic.ttf</file>
@@ -22,10 +31,24 @@
         <file>Resource/Image/Button/buttonConnect-default.png</file>
         <file>Resource/Image/Button/buttonConnect-hover.png</file>
         <file>Resource/Image/Button/buttonMinimize-default.png</file>
+        <file>Resource/Image/Button/buttonTriangle-down-disable.png</file>
+        <file>Resource/Image/Button/buttonTriangle-down-enable.png</file>
+        <file>Resource/Image/Button/buttonTriangle-up-disable.png</file>
+        <file>Resource/Image/Button/buttonTriangle-up-enable.png</file>
+        <file>Resource/Image/Icon/IconChevronDown.png</file>
+        <file>Resource/Image/Icon/IconChevronUp.png</file>
+        <file>Resource/Image/Icon/IconExport.png</file>
         <file>Resource/Image/Icon/IconOpen.png</file>
         <file>Resource/Image/Icon/IconSerial.png</file>
+        <file>Resource/Image/Icon/IconTCPWifi.png</file>
         <file>Resource/Image/Icon/IconWifi.png</file>
+        <file>Resource/Image/Icon/Separator.png</file>
+        <file>Resource/Image/Icon/quarter1.png</file>
+        <file>Resource/Image/Icon/quarter2.png</file>
+        <file>Resource/Image/Icon/quarter3.png</file>
+        <file>Resource/Image/Icon/quarter4.png</file>
         <file>Resource/Properties/ConnectMethodScene.css</file>
         <file>Resource/Properties/MainWindowTopHeaderBar.css</file>
+        <file>Resource/Properties/TCPSettingsScene.css</file>
     </qresource>
 </RCC>

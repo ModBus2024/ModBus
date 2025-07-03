@@ -3,6 +3,7 @@ import QtQuick 2.15
 Repeater
 {
     property var sourceWindow: NULL
+
     model:
     [
         { edge: Qt.LeftEdge,   x: 0, y: 0, w: 5, h: sourceWindow.height, cursor: Qt.SizeHorCursor },

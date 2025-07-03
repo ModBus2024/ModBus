@@ -6,16 +6,22 @@ import ModBus.FormatHelper 1.0
 Rectangle
 {
     id: root
+
     property string backgroundSource_Default: ""
     property string backgroundSource_Hover: ""
-    property string backgroundColor_Default: "transparent"
-    property string backgroundColor_Hover:  "transparent"
+    property color backgroundColor_Default: "transparent"
+    property color backgroundColor_Hover: "transparent"
     property bool bHaveBackground: false
     property bool bHoverEnabled: false
     property bool bClickEnabled: true
+    property int currentState: 0
+    property int mouseAreaZ: 100
+    property bool bIsVisible: true
 
-    visible: true
-    color: "transparent"
+    signal testStateChanged(int newState)
+
+    visible: bIsVisible
+    color: backgroundColor_Default
 
     // ModBus Button's background (Default)
     Image
@@ -29,10 +35,18 @@ Rectangle
     // Mouse Area
     MouseArea
     {
+        z: root.mouseAreaZ
         anchors.fill: parent
         hoverEnabled: bHoverEnabled
-        onEntered: handleHovered(true)
-        onExited: handleHovered(false)
+        onEntered:
+        {
+            if (bHoverEnabled) handleHovered(true);
+        }
+
+        onExited:
+        {
+            if (bHoverEnabled) handleHovered(false);
+        }
 
         onClicked:
         {
@@ -40,7 +54,6 @@ Rectangle
             {
                 // Handle click button here
                 handleClicked()
-
             }
             else
             {
@@ -59,29 +72,24 @@ Rectangle
     {
         console.log("Hovered on buton: Call Base handling method...")
         // Default behavior
-        if (_bIsEntered)
+        root.color = (_bIsEntered) ? backgroundColor_Hover : backgroundColor_Default;
+        if (bHaveBackground)
         {
-            if (backgroundSource_Hover != "")
-            {
-                root.color = backgroundColor_Hover
-                backgroundButtonImageId.source = backgroundSource_Hover
-            }
-            else
-            {
-                root.color = backgroundColor_Hover
-            }
+            backgroundButtonImageId.source = (_bIsEntered) ? backgroundSource_Hover : backgroundSource_Default;
         }
-        else
+    }
+
+    function updateState(_newState: int)
+    {
+        if (currentState !== _newState)
         {
-            if (backgroundSource_Default != "")
-            {
-                root.color = backgroundColor_Default
-                backgroundButtonImageId.source = backgroundSource_Default
-            }
-            else
-            {
-                root.color = backgroundColor_Default
-            }
+            currentState = _newState
+            testStateChanged(_newState)
         }
+    }
+
+    function setBackgroundColor(_newColor: string)
+    {
+        root.color = _newColor;
     }
 }

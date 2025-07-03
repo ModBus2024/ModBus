@@ -26,4 +26,8 @@ QtObject {
     readonly property int fontsizeDefault : 16
 
     readonly property var systemPalette: SystemPalette { colorGroup: SystemPalette.Active }
+
+    readonly property var modBusPoppinsFont: FontLoader {
+        source: "qrc:/Resource/Fonts/Poppins-Regular.ttf"
+    }
 }

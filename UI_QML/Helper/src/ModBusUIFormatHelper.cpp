@@ -280,67 +280,67 @@ QString ModBusUIFormatHelper::getProperty(const QString& _componentId, const int
         format = pIter->second;
 
         switch (_propId) {
-        case PropertyIndex::X:
+        case ePropertyIndex::X:
         {
             sResult = format.mMoveX;
             break;
         }
-        case PropertyIndex::Y:
+        case ePropertyIndex::Y:
         {
             sResult = format.mMoveY;
             break;
         }
-        case PropertyIndex::Width:
+        case ePropertyIndex::Width:
         {
             sResult = format.mWidth;
             break;
         }
-        case PropertyIndex::Height:
+        case ePropertyIndex::Height:
         {
             sResult = format.mHeight;
             break;
         }
-        case PropertyIndex::Source:
+        case ePropertyIndex::Source:
         {
             sResult = format.mSource[static_cast<int>(_state)];
             break;
         }
-        case PropertyIndex::FontFamily:
+        case ePropertyIndex::FontFamily:
         {
             sResult = format.mFontFamily;
             break;
         }
-        case PropertyIndex::FontSize:
+        case ePropertyIndex::FontSize:
         {
             sResult = format.mFontSize;
             break;
         }
-        case PropertyIndex::FontStyle:
+        case ePropertyIndex::FontStyle:
         {
             sResult = format.mFontStyle;
             break;
         }
-        case PropertyIndex::FontWeight:
+        case ePropertyIndex::FontWeight:
         {
             sResult = format.mFontWeight;
             break;
         }
-        case PropertyIndex::LineHeight:
+        case ePropertyIndex::LineHeight:
         {
             sResult = format.mLineHeight;
             break;
         }
-        case PropertyIndex::Text:
+        case ePropertyIndex::Text:
         {
             sResult = format.mText;
             break;
         }
-        case PropertyIndex::Color:
+        case ePropertyIndex::Color:
         {
             sResult = format.mColor;
             break;
         }
-        case PropertyIndex::Spacing:
+        case ePropertyIndex::Spacing:
         {
             sResult = format.mSpacing;
             break;
