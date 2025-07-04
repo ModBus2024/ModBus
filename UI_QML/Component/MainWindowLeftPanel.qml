@@ -7,14 +7,12 @@ import Style 1.0
 ModBusLeftPanel
 {
     id: root
-    // property string sMethodText: ""
 
-    ModBusLabel
+    // Main Title
+    RowLayout
     {
-        id: modBusLabelLeftPanelId
-        objectName: "labelModbus"
-
-
+        id: modBusTitleContainerRowLayoutId
+        objectName: "mainTitleContainerRowLayout"
         anchors
         {
             top: parent.top
@@ -26,46 +24,35 @@ ModBusLeftPanel
             bottomMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.BOTTOM_PADDING)
             rightMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.RIGHT_PADDING)
         }
-        // z: 100
-        // width: implicitWidth
-        width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-        height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+        spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
+        Layout.fillWidth: true
+        Layout.fillHeight: true
 
-        color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
-        font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-//        font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-        font.weight: Font.Normal
-        font.family: Style.modBusPoppinsFont.name
-        wrapMode: Text.Normal
-        text: "Modbus"
-
-    }
-
-    // Icon
-    ModBusIcon
-    {
-        id: mainLeftIconPanel
-        objectName: "logoIconModbus"
-
-        anchors
+        // Elements in RowLayout
+        ModBusIcon
         {
-            top: parent.top
-            left: parent.left
-            bottom: parent.bottom
-            right: parent.right
-            topMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.TOP_PADDING)
-            leftMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.LEFT_PADDING)
-            bottomMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.BOTTOM_PADDING)
-            rightMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.RIGHT_PADDING)
+            id: mainLeftIconPanel
+            objectName: "logoIconModbus"
+            implicitWidth: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
+            implicitHeight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
+            sIconSource: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
         }
 
+        ModBusLabel
+        {
+            id: modBusLabelLeftPanelId
+            objectName: "labelModbus"
 
-        //Layout.fillHeight: true
-        Layout.alignment: Qt.AlignVCenter
-
-        // Set default properties
-        sIconSource: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
+            color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+            font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+            //        font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+            font.weight: Font.Normal
+            font.family: Style.modBusPoppinsFont.name
+            wrapMode: Text.Normal
+            text: "Modbus"
+        }
     }
+
 
     function changeFontSource(_fontSource: string)
     {

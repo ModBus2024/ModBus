@@ -24,6 +24,11 @@
 	text: Modbus;
 }
 
+.mainTitleContainerRowLayout {
+	padding: 20 28 676 66;
+	spacing: 4;
+}
+
 /* .connectMethodSceneColumnLayout {
 	padding: 28 40 108 40;
 	spacing: 32;
