@@ -3,22 +3,36 @@
         <file>Common.qml</file>
         <file>Component/ConnectButton.qml</file>
         <file>Component/ConnectMethodButton.qml</file>
+        <file>Component/ConnectWindowLeftPanel.qml</file>
+        <file>Component/List/Delegate/DeviceDelegate.qml</file>
+        <file>Component/List/Delegate/ModBusDelegate.qml</file>
+        <file>Component/List/ListView/DeviceList.qml</file>
+        <file>Component/List/ListView/ModBusList.qml</file>
         <file>Component/MainWindowTopHeaderBar.qml</file>
         <file>Component/ModBusButton.qml</file>
         <file>Component/ModBusDropdown.qml</file>
         <file>Component/ModBusIcon.qml</file>
         <file>Component/ModBusLabel.qml</file>
+        <file>Component/ModBusReadValueController.qml</file>
         <file>Component/ModBusResizer.qml</file>
         <file>Component/ModBusSpinBox.qml</file>
         <file>Component/ModBusTextField.qml</file>
         <file>Component/ModBusTopHeaderBar.qml</file>
-        <file>Component/TextFieldTime.qml</file>
         <file>Component/UpdateValueButton.qml</file>
+        <file>Handler/ModBusHandler.qml</file>
+        <file>Handler/ModBusReadModeHandler.qml</file>
         <file>ModBusMain.qml</file>
         <file>Scene/BaseScene.qml</file>
         <file>Scene/ConnectMethodScene.qml</file>
         <file>Scene/MainWindowScene.qml</file>
         <file>Scene/TCPSettingsScene.qml</file>
+        <file>State/ModBusState.qml</file>
+        <file>State/ReadValueState/ReadBaseState.qml</file>
+        <file>State/ReadValueState/ReadConnectedPeriodState.qml</file>
+        <file>State/ReadValueState/ReadConnectedState.qml</file>
+        <file>State/ReadValueState/ReadDisconnectedPeriodState.qml</file>
+        <file>State/ReadValueState/ReadDisconnectedState.qml</file>
+        <file>State/ReadValueState/ReadStartState.qml</file>
         <file>Style.qml</file>
         <file>Window/MainWindow.qml</file>
         <file>Window/TCPWindow.qml</file>
@@ -40,8 +54,10 @@
         <file>Resource/Image/Icon/IconExport.png</file>
         <file>Resource/Image/Icon/IconOpen.png</file>
         <file>Resource/Image/Icon/IconSerial.png</file>
+        <file>Resource/Image/Icon/IconSerialLeftPanel.png</file>
         <file>Resource/Image/Icon/IconTCPWifi.png</file>
         <file>Resource/Image/Icon/IconWifi.png</file>
+        <file>Resource/Image/Icon/IconWifiLeftPanel.png</file>
         <file>Resource/Image/Icon/Separator.png</file>
         <file>Resource/Image/Icon/quarter1.png</file>
         <file>Resource/Image/Icon/quarter2.png</file>
