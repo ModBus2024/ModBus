@@ -471,3 +471,40 @@ textFieldUpdateModeContainerRect
     height: 24;
     padding: 8 12 8 12;
 }
+
+.labelDevice
+{
+    padding: 12 32 12 32;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 500;
+}
+
+.titleTCPWindowLeftPanelRect
+{
+    padding: 12 32 531 45;
+}
+
+.titleTCPWindowLeftPanelRowLayout
+{
+    spacing: 8;
+}
+
+.labelConnectWindowLeftPanel
+{
+    color: #FFF;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 14;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.labelConnectMethod
+{
+    color: #02C78C;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 14;
+    font-style: normal;
+    font-weight: 400;
+}
