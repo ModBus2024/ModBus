@@ -5,9 +5,9 @@
         <file>Component/ConnectMethodButton.qml</file>
         <file>Component/ConnectWindowLeftPanel.qml</file>
         <file>Component/List/Delegate/DeviceDelegate.qml</file>
-        <file>Component/List/Delegate/ModBusDelegate.qml</file>
+        <file>Component/List/Delegate/ModBusDelegateBase.qml</file>
         <file>Component/List/ListView/DeviceList.qml</file>
-        <file>Component/List/ListView/ModBusList.qml</file>
+        <file>Component/List/ListView/ModBusListBase.qml</file>
         <file>Component/MainWindowTopHeaderBar.qml</file>
         <file>Component/ModBusButton.qml</file>
         <file>Component/ModBusDropdown.qml</file>
