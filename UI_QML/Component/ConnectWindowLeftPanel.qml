@@ -1,5 +1,9 @@
 import QtQuick 2.15
+import QtQuick.Controls 2.9
 import QtQuick.Layouts 1.3
+import ModBus.FormatHelper 1.0
+import Style 1.0
+import "./List/ListView"
 
 Rectangle
 {
@@ -32,7 +36,7 @@ Rectangle
             bottomMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.BOTTOM_PADDING)
             rightMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.RIGHT_PADDING)
         }
-        color: "red"
+        color: "transparent"
 
         RowLayout
         {
@@ -66,10 +70,10 @@ Rectangle
                 // width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
                 // height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
 
-                color: FormatHelper.getProperty(sMainMethodLabel, ModBusUIFormatHelper.Color)
-                font.pixelSize: parseFloat(FormatHelper.getProperty(sMainMethodLabel, ModBusUIFormatHelper.FontSize))
-                font.weight: parseFloat(FormatHelper.getProperty(sMainMethodLabel, ModBusUIFormatHelper.FontWeight))
-                font.family: FormatHelper.getProperty(sMainMethodLabel, ModBusUIFormatHelper.FontFamily)
+                color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
+                font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
+                font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                font.family: Style.modBusPoppinsFont.name
                 text: sConnectMethodText
             }
 
@@ -85,9 +89,14 @@ Rectangle
                 color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
                 font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
                 font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                font.family: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontFamily)
+                font.family: Style.modBusPoppinsFont.name
                 text: "Connect"
             }
         }
     }
+
+    // DeviceList
+    // {
+
+    // }
 }

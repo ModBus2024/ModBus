@@ -1,7 +1,7 @@
 import QtQuick 2.15
-import "../../ModBusLabel.qml"
+import "../../"
 
-ModBusDelegate
+ModBusDelegateBase
 {
     id: root
 
@@ -29,7 +29,7 @@ ModBusDelegate
         color: "transparent"
         font.pixelSize: parseFloat(FormatHelper.getProperty(objectname, ModBusUIFormatHelper.FontSize))
         font.weight: parseFloat(FormatHelper.getProperty(objectname, ModBusUIFormatHelper.FontWeight))
-        font.family: FormatHelper.getProperty(objectname, ModBusUIFormatHelper.FontFamily)
+        font.family: Style.modBusPoppinsFont.name
         text: sDeviceText
     }
 
