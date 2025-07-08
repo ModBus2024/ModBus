@@ -9,11 +9,13 @@ class MOD_API ModBusUIFormatHelper : public ModBusUIHelper
 public:
     enum PropertyIndex
     {
+        Move,
         X,
         Y,
         Width,
         Height,
         Source,
+        Source_Hover, // Only used to setFormat (Not used to get)
         FontFamily,
         FontSize,
         FontStyle,
@@ -21,7 +23,9 @@ public:
         LineHeight,
         Text,
         Color,
-        Spacing
+        Spacing,
+        Padding,
+        Type
     };
 
     enum State

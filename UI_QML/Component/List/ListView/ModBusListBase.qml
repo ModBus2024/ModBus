@@ -17,6 +17,8 @@ ListView
     property int nCurrentIndex: 0
     // ScrollBar used for ListView (null -> No Scroll Bar)
     property var currentScrollBar: null
+    // Flick Direction
+    property int nFlickableDir: 0
 
     clip: true
 

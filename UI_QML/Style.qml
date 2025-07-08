@@ -3,8 +3,10 @@ pragma Singleton
 import QtQuick 2.15
 QtObject {
     readonly property color background_bar: "#121212"
+    readonly property color background_bar_hoverColor: "#292929"
     readonly property color background_mainScreen: "#F6F6F6"
     readonly property color fontColor: "#FFFFFF"
+    readonly property color fontColor_UnFocus: "#D1D1D1"
     readonly property color baseColor: systemPalette.windowText
     readonly property color styleColor: "#005642"
     readonly property color grayColor: "#7C7C7C"

@@ -177,7 +177,7 @@ ModBusButton
     function handleHovered(_bIsEntered)
     {
         console.log("Hovered on buton: Call ConnectMethodButton handling method...")
-        console.log("Hovered on buton: Visible: %d", _bIsEntered)
+        console.log("Hovered on buton: Visible: ", _bIsEntered)
         // Changed shadow box visible status
         bIsVisibleShadow = _bIsEntered
     }
