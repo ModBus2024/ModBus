@@ -101,7 +101,7 @@ void printModBusLog(ecModBusLevelType _level, const char* _file, const char* _fu
     std::string currentTime = getCurrentTime();
     std::stringstream ss;
     ss << std::this_thread::get_id();
-	if (_level >= ecModBusLevelType::LOG_LEVEL_WARNING)
+    if (_level >= ecModBusLevelType::LOG_LEVEL_FATAL)
 	{
 		spdlog::set_pattern("%^[%H:%M:%S] [%!:%#] [Thread id: %t] %v%$");
 	}
@@ -127,7 +127,7 @@ void printModBusLog(ecModBusLevelType _level, const char* _file, const char* _fu
     std::string currentTime = getCurrentTime();
     std::stringstream ss;
     ss << std::this_thread::get_id();
-	if (_level >= ecModBusLevelType::LOG_LEVEL_WARNING)
+    if (_level >= ecModBusLevelType::LOG_LEVEL_FATAL)
 	{
 		spdlog::set_pattern("%^[%H:%M:%S] [%!:%#] [Thread id: %t] %v%$");
 	}
@@ -196,7 +196,7 @@ bool ModBusLogger::initialize()
 
 void ModBusLogger::printLog(ecModBusLevelType _level, const char* _file, const char* _function, uint32_t _line, const wchar_t* _message, ...)
 {
-	if (_level >= ecModBusLevelType::LOG_LEVEL_WARNING)
+    if (_level >= ecModBusLevelType::LOG_LEVEL_FATAL)
 	{
 		if (nullptr != m_pspdExternalLogger)
 		{
@@ -217,7 +217,7 @@ void ModBusLogger::printLog(ecModBusLevelType _level, const char* _file, const c
 
 void ModBusLogger::printLog(ecModBusLevelType _level, const char* _file, const char* _function, uint32_t _line, const char* _message, ...)
 {
-	if (_level >= ecModBusLevelType::LOG_LEVEL_WARNING)
+    if (_level >= ecModBusLevelType::LOG_LEVEL_FATAL)
 	{
 		if (nullptr != m_pspdExternalLogger)
 		{

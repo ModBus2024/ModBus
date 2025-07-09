@@ -56,16 +56,16 @@ WindowBase
 
     ConnectWindowLeftPanel
     {
-        sIconConnectMethod: "IconWifiLeftPanel"
+        sIconConnectMethod: "iconWifiLeftPanel"
         sConnectMethodText: "TCP"
 
         color: "transparent"
-        width: 200 * parent.width / 920
-        height: 567 * parent.height / 603
+        // width: 200 * parent.width / 920
+        // height: 567 * parent.height / 603
         anchors
         {
             left: parent.left
-            right: parent.right
+            right: mainWindowSceneStackViewContainerId.right
             top: mainWindowTopHeaderBarId.bottom
             bottom: parent.bottom
         }
