@@ -41,9 +41,11 @@
         <file>Resource/Fonts/Poppins-Italic.ttf</file>
         <file>Resource/Fonts/Poppins-Regular.ttf</file>
         <file>Resource/Image/Background/MainSceneBackground.png</file>
+        <file>Resource/Image/Button/buttonAddDevice.png</file>
         <file>Resource/Image/Button/buttonClose-default.png</file>
         <file>Resource/Image/Button/buttonConnect-default.png</file>
         <file>Resource/Image/Button/buttonConnect-hover.png</file>
+        <file>Resource/Image/Button/buttonDeleteDevice.png</file>
         <file>Resource/Image/Button/buttonMinimize-default.png</file>
         <file>Resource/Image/Button/buttonTriangle-down-disable.png</file>
         <file>Resource/Image/Button/buttonTriangle-down-enable.png</file>

@@ -5,13 +5,38 @@ ModBusListBase
 {
     id: root
 
-    delegate: DeviceDelegate {}
+    ListModel
+    {
+        id: deviceModelId
+
+        ListElement
+        {
+            content: "Device 01"
+        }
+        ListElement
+        {
+            content: "Device 02"
+        }
+        ListElement
+        {
+            content: "Device 03"
+        }
+    }
+
+    spacing: 5
+    clip: true
+    model: deviceModelId
+    delegate: DeviceDelegate
+    {
+        parentFlickable: root
+        sDeviceText: model.content
+    }
 
     // Override
-    function handleFunction() {}
+    // function handleFunction() {}
 
-    function setDelegate(_delegate)
-    {
-        root.delegate = _delegate
-    }
+    // function setDelegate(_delegate)
+    // {
+    //     root.delegate = _delegate
+    // }
 }
