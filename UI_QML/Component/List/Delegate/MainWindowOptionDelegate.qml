@@ -12,6 +12,7 @@ ModBusDelegateBase
 
     property color backgroundColor_Default: "transparent"
     property color backgroundColor_Hover: Style.background_bar_hoverColor
+    property color backgroundColor_Focus: Style.styleColor
     property bool bHoverEnabled: true
     property bool bClickEnabled: true
     property int mouseAreaZ: 100
@@ -19,6 +20,10 @@ ModBusDelegateBase
     property string sOptionIconSource: ""
     property string sOptionIconSourceFocus: ""
     property string sOptionContent: ""
+    property bool bIsFocus: false
+
+    // Signal that handle whenever delegate was choosed
+    signal focusChange(_focus:bool)
 
     visible: bIsVisible
     color: backgroundColor_Default
@@ -43,8 +48,6 @@ ModBusDelegateBase
             rightMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.RIGHT_PADDING)
         }
         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
-        Layout.fillWidth: true
-        Layout.fillHeight: true
 
         ModBusIcon
         {
@@ -66,6 +69,8 @@ ModBusDelegateBase
             wrapMode: Text.Normal
             text: sOptionContent
             horizontalAlignment: Text.AlignLeft
+            Layout.fillWidth: true
+            Layout.fillHeight: true
         }
     }
 
@@ -122,11 +127,14 @@ ModBusDelegateBase
     function handleClicked()
     {
         console.log("Clicked on Delegate MainWindowOptionDelegate Index: ", nIndex)
+        if (parentFlickable) parentFlickable.handleClicked(nIndex) // callback
+        else console.log("Parent Flickable is null! Skipped!")
     }
 
     function handleHovered(_bIsEntered: Boolean)
     {
         console.log("Hovered on Delegate MainWindowOptionDelegate Index: ", nIndex)
+        if (bIsFocus) return // Do not perform handleHovered when delegate is focusing
         // Default behavior
         root.color = (_bIsEntered) ? backgroundColor_Hover : backgroundColor_Default;
     }
@@ -134,6 +142,15 @@ ModBusDelegateBase
     function setBackgroundColor(_newColor: string)
     {
         root.color = _newColor;
+    }
+
+    // Function change focus status of delegate
+    function changeFocus(_focus)
+    {
+        bIsFocus = _focus
+        root.color = _focus ? backgroundColor_Focus : backgroundColor_Default
+        optionIconId.sIconSource = _focus ? sOptionIconSourceFocus : sOptionIconSource
+        optionContentId.color = _focus ? Style.fontColor_UnFocus : Style.fontColor
     }
 
     Component.onCompleted: onInit() // Call Initialization function when component loaded completely

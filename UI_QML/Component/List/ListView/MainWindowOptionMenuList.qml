@@ -59,4 +59,36 @@ ModBusListBase
         }
     }
     /*-------------------------------------------------------------------------------------------------------*/
+
+    // Override function
+    function onInit()
+    {
+        console.log("Init MainWindowOptionMenuList: ", root.objectName)
+        var initDelegate = root.itemAtIndex(nCurrentIndex) // Init index is 0 as default
+        if (initDelegate) initDelegate.changeFocus(true)
+        else console.log("Init Delegate as index 0 is null! Init Failed!!!")
+    }
+
+    function handleClicked(_index)
+    {
+        console.log("Handle Clicked received in MainWindowOptionMenuList, Index: ", _index)
+        if (_index !== nCurrentIndex)
+        {
+            console.log("Change focus from index ", nCurrentIndex, " to index ", _index)
+            var currentDelegate = root.itemAtIndex(nCurrentIndex)
+            var nextDelegate = root.itemAtIndex(_index)
+            if (currentDelegate && nextDelegate)
+            {
+                currentDelegate.changeFocus(false)
+                nextDelegate.changeFocus(true)
+                nCurrentIndex = _index
+            }
+            else
+            {
+                console.log("One of 2 delegate is InValid! Skip handle Clicked!!")
+            }
+        }
+    }
+
+    Component.onCompleted: onInit()
 }
