@@ -1,0 +1,30 @@
+.mainWindowTopHeaderBar
+{
+    width: 1080;
+    height: 36;
+    padding: 0 0 732 0;
+}
+
+.buttonMinimizeWindow
+{
+    width: 48;
+    height: 36;
+/*    padding: 0 984 0 48;*/
+    padding: 0 0 0 0;
+    source: Resource/Image/Button/buttonMinimize-default.png;
+}
+
+.buttonCloseWindow
+{
+    width: 48;
+    height: 36;
+/*    padding: 0 1032 0 0;*/
+    padding: 0 0 0 0;
+    source: Resource/Image/Button/buttonClose-default.png;
+}
+
+.topHeaderBarButtonRowLayout
+{
+    padding: 0 984 0 0;
+    spacing: 0;
+}
