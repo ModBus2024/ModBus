@@ -177,66 +177,77 @@ CSS_MAP ModBusUIFormatHelper::getCSSMap() const
 
 void ModBusUIFormatHelper::setTargetFormat(const std::vector<std::string>& _properties)
 {
-    // General
-	if (_properties.at(0).compare("width") == 0)
+    // Get Property index
+    std::string style = _properties[0];
+    int propertyIndex = StyleToIndexMap[style];
+
+    // Set Format base on property index
+    switch (propertyIndex) {
+    case PropertyIndex::Width:
     {
         m_format.mWidth = QString::fromStdString(_properties.at(1));
-	}
-	else if (_properties.at(0).compare("height") == 0)
-	{
+        break;
+    }
+    case PropertyIndex::Height:
+    {
         m_format.mHeight = QString::fromStdString(_properties.at(1));
-	}
-	else if (_properties.at(0).compare("move") == 0)
-	{
-		std::vector<std::string> token = splitStringFunc(_properties.at(1), ' ');
+        break;
+    }
+    case PropertyIndex::Move:
+    {
+        std::vector<std::string> token = splitStringFunc(_properties.at(1), ' ');
         m_format.mMoveX = QString::fromStdString(token.at(0));
         m_format.mMoveY = QString::fromStdString(token.at(1));
+        break;
     }
-    // Lable
-    else if (_properties.at(0).compare("color") == 0)
+    case PropertyIndex::Color:
     {
         m_format.mColor = QString::fromStdString(_properties.at(1));
+        m_format.mHeight = QString::fromStdString(_properties.at(1));
+        break;
     }
-    else if (_properties.at(0).compare("font-family") == 0)
+    case PropertyIndex::FontFamily:
     {
         // Add Prefix into Fonts Path
         std::string sFullSourcePath = "qrc:/" + _properties.at(1);
         m_format.mFontFamily = QString::fromStdString(sFullSourcePath);
+        break;
     }
-    else if (_properties.at(0).compare("font-size") == 0)
+    case PropertyIndex::FontSize:
     {
         m_format.mFontSize = QString::fromStdString(_properties.at(1));
+        break;
     }
-    else if (_properties.at(0).compare("font-style") == 0)
-    {
-        m_format.mFontStyle = QString::fromStdString(_properties.at(1));
-    }
-    else if (_properties.at(0).compare("font-weight") == 0)
+    case PropertyIndex::FontWeight:
     {
         m_format.mFontWeight = QString::fromStdString(_properties.at(1));
+        break;
     }
-    else if (_properties.at(0).compare("line-height") == 0)
+    case PropertyIndex::LineHeight:
     {
         m_format.mLineHeight = QString::fromStdString(_properties.at(1));
+        break;
     }
-    else if (_properties.at(0).compare("text") == 0)
+    case PropertyIndex::Text:
     {
         m_format.mText = QString::fromStdString(_properties.at(1));
+        break;
     }
-    // Image, Icon
-    else if (_properties.at(0).compare("source") == 0)
+    case PropertyIndex::Source:
     {
         // Add Prefix into Image Source Path
         std::string sFullSourcePath = "qrc:/" + _properties.at(1);
         m_format.mSource[eState::DEFAULT] = QString::fromStdString(sFullSourcePath);
+        break;
     }
-    else if (_properties.at(0).compare("source-hover") == 0)
+    case PropertyIndex::Source_Hover:
     {
         // Add Prefix into Image Source Path
         std::string sFullSourcePath = "qrc:/" + _properties.at(1);
         m_format.mSource[eState::HOVER] = QString::fromStdString(sFullSourcePath);
+        break;
     }
-    else if (_properties.at(0).compare("padding") == 0)
+    case PropertyIndex::Padding:
     {
         // Split raw data to token vector: 0 0 0 0 -> std::vector : {0, 0, 0, 0}
         std::vector<std::string> vToken = splitStringFunc(_properties.at(1), ' ');
@@ -245,8 +256,9 @@ void ModBusUIFormatHelper::setTargetFormat(const std::vector<std::string>& _prop
         m_format.mLeftPadding = std::stod(vToken.at(ePadding::LEFT_PADDING));
         m_format.mBottomPadding = std::stod(vToken.at(ePadding::BOTTOM_PADDING));
         m_format.mRightPadding = std::stod(vToken.at(ePadding::RIGHT_PADDING));
+        break;
     }
-    else if (_properties.at(0).compare("type") == 0)
+    case PropertyIndex::Type:
     {
         // Get component type form string
         m_format.mType = ModBusEnumDeclare::getInstance()->convertToComponentType(_properties.at(1));
@@ -255,15 +267,17 @@ void ModBusUIFormatHelper::setTargetFormat(const std::vector<std::string>& _prop
         {
             MODBUSLOG_WARNING("--setTargetFormat-- ComponentType: %s is Invalid!", _properties.at(1).c_str());
         }
+        break;
     }
-    else if (_properties.at(0).compare("spacing") == 0)
+    case PropertyIndex::Spacing:
     {
         m_format.mSpacing = QString::fromStdString(_properties.at(1));
+        break;
     }
-	else
-	{
+    default:
         MODBUSLOG_WARNING("Invalid property: %s! Skipped!", _properties.at(0).c_str());
-	}
+        break;
+    }
 }
 
 QString ModBusUIFormatHelper::getProperty(const QString& _componentId, const int& _propId, const int& _state)

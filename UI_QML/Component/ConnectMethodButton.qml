@@ -1,8 +1,9 @@
 import QtQuick 2.15
-import QtQuick.Controls 2.9
+import QtQuick.Controls 2.5
 import QtQuick.Layouts 1.3
 import Qt5Compat.GraphicalEffects
 import ModBus.FormatHelper 1.0
+import Style 1.0
 
 /*
     Component: ConnectMethodButton
@@ -30,7 +31,7 @@ ModBusButton
         color: "transparent"
         clip: true
 
-        /* 
+        /*
             Shadow Effect: Angle 42 degrees
             Figma property:
                 + Default: background: linear-gradient(42deg, rgba(255, 255, 255, 0.05) 30.24%, rgba(255, 255, 255, 0.15) 45.99%, rgba(255, 255, 255, 0.05) 60.44%);
@@ -48,7 +49,7 @@ ModBusButton
                 GradientStop { position: 0.6044; color: bIsVisibleShadow ? Qt.rgba(1, 1, 1, 0.2) : Qt.rgba(1, 1, 1, 0.05) }
             }
         }
-        
+
         RowLayout
         {
             id: buttonConnectMethodRowLayout
@@ -94,11 +95,12 @@ ModBusButton
 
                     color: FormatHelper.getProperty(sMainMethodLabel, ModBusUIFormatHelper.Color)
                     font.pixelSize: parseFloat(FormatHelper.getProperty(sMainMethodLabel, ModBusUIFormatHelper.FontSize))
-                    font.weight: parseFloat(FormatHelper.getProperty(sMainMethodLabel, ModBusUIFormatHelper.FontWeight))
-                    font.family: FormatHelper.getProperty(sMainMethodLabel, ModBusUIFormatHelper.FontFamily)
+                    font.family: Style.modBusPoppinsFont.name
+                    isBold: true
+                    font.weight: Font.ExtraBold
                     text: sMethodText
                 }
-                
+
                 // Label Connect
                 ModBusLabel
                 {
@@ -110,8 +112,10 @@ ModBusButton
 
                     color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
                     font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
-                    font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
-                    font.family: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontFamily)
+                    //font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
+                    font.weight: Font.ExtraBold
+                    font.family: Style.modBusPoppinsFont.name
+                    isBold: true
                     text: "CONNECT"
                 }
             }
@@ -173,8 +177,8 @@ ModBusButton
     function handleHovered(_bIsEntered)
     {
         console.log("Hovered on buton: Call ConnectMethodButton handling method...")
-        console.log("Hovered on buton: Visible: %d", _bIsEntered)
-        // Changed shadow box visible status 
+        console.log("Hovered on buton: Visible: ", _bIsEntered)
+        // Changed shadow box visible status
         bIsVisibleShadow = _bIsEntered
     }
 }

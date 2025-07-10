@@ -4,3 +4,4 @@ out/
 CMakePresets.json
 CMakeUserPresets.json
 build/
+UI_QML/Resource.qrc

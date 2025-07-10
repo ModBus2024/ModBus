@@ -1,0 +1,63 @@
+.leftOptionPanel {
+	padding: 36 0 0 848;
+	width: 232;
+	height: 732;
+}
+
+.logoIconModbus {
+	width: 36;
+	height: 36;
+	padding: 20 28 676 168;
+	source: Resource/Image/Icon/logoIconModbus.png;
+}
+
+.labelModbus {
+	color: #02C78C;
+	width: 98;
+	height: 36;
+	padding: 20 68 676 66;
+	font-family: Resource/Fonts/Poppins-Regular.ttf;
+	font-size: 24;
+	font-style: normal;
+	font-weight: 200;
+	line-height: 36;
+	text: Modbus;
+}
+
+.mainTitleContainerRowLayout {
+	padding: 20 28 676 66;
+	spacing: 4;
+}
+
+.contentRowLayout
+{
+	padding: 12 12 12 12;
+	spacing: 10;
+}
+
+.mainWindowOptionIcon
+{
+	width: 24;
+	height: 24;
+}
+
+.mainWindowOptionContent
+{
+	color: #FFF;
+	font-family: Resource/Fonts/Poppins-Regular.ttf;
+	font-size: 16;
+	font-style: normal;
+	font-weight: 200;
+	line-height: 24;
+}
+
+.listOptionMenu
+{
+	padding: 88 16 404 16;
+	spacing: 16;
+}
+
+.listOptionMenuDelegate
+{
+	height: 48
+}

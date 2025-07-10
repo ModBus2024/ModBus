@@ -9,11 +9,13 @@ class MOD_API ModBusUIFormatHelper : public ModBusUIHelper
 public:
     enum PropertyIndex
     {
+        Move,
         X,
         Y,
         Width,
         Height,
         Source,
+        Source_Hover, // Only used to setFormat (Not used to get)
         FontFamily,
         FontSize,
         FontStyle,
@@ -21,7 +23,9 @@ public:
         LineHeight,
         Text,
         Color,
-        Spacing
+        Spacing,
+        Padding,
+        Type
     };
 
     enum State
@@ -100,4 +104,25 @@ protected:
 
     // Maping component's id with its own property
     PROPERTY_MAP m_propertyMap;
+
+private:
+    std::unordered_map<std::string, int> StyleToIndexMap =
+    {
+        {"width", PropertyIndex::Width},
+        {"height", PropertyIndex::Height},
+        {"move", PropertyIndex::Move},
+        {"move", PropertyIndex::Move},
+        {"color", PropertyIndex::Color},
+        {"font-family", PropertyIndex::FontFamily},
+        {"font-size", PropertyIndex::FontSize},
+        {"font-style", PropertyIndex::FontStyle},
+        {"font-weight", PropertyIndex::FontWeight},
+        {"line-height", PropertyIndex::LineHeight},
+        {"text", PropertyIndex::Text},
+        {"source", PropertyIndex::Source},
+        {"source-hover", PropertyIndex::Source_Hover},
+        {"padding", PropertyIndex::Padding},
+        {"type", PropertyIndex::Type},
+        {"spacing", PropertyIndex::Spacing}
+    };
 };
