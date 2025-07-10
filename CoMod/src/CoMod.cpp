@@ -44,7 +44,7 @@ namespace CoMod
 			{
 				// Init coordinate points
 				double x1 = 0, y1 = 0, x2 = 0, y2 = 0;
-				double angle = stringToNumber(_angleStr) * (std::_Pi / 180.0);
+                double angle = stringToNumber(_angleStr) * (3.14 / 180.0);
 				std::stringstream result;
 
 				// Calculate coordinate

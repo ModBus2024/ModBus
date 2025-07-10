@@ -10,20 +10,11 @@ namespace Main
 {
 	std::string getRootPath(char** _argv)
 	{
-		std::string origin(*_argv);
-		std::string result = "";
-		std::string token = "";
-		std::stringstream ss(origin);
-		while (std::getline(ss, token, '\\'))
-		{
-			result += token + "\\";
-			if ("ModBus" == token)
-			{
-				break;
-			}
-		}
+		std::string sResult = "";
+		// If deploy using QtQuick: RootPath should be qrc:/
+		sResult = "qrc:/";
 
-		return result;
+		return sResult;
 	}
 
 	bool initialize(int _argc, char** _argv)
@@ -79,7 +70,7 @@ namespace Main
 		}
 		else
 		{
-			MODBUSLOG_ERROR ("ModBusMain: Something is wrong in runMainLoop!");
+			MODBUSLOG_ERROR ("ModBusMain: Something is wrong in runMainLoop! Exit Code: %d", nRtn);
 		}
 
 		return nRtn;
@@ -104,8 +95,8 @@ namespace Main
 		ModBusApplication* pModBusApp = g_ModBusCreator->createApplication(_argc, _argv);
 		if (pModBusApp)
 		{
-			pModBusApp->onFinalize();
-			g_ModBusCreator->destroyApplication();
+            pModBusApp->onFinalize();
+//			g_ModBusCreator->destroyApplication();
 		}
 
 		if (g_pScreen)

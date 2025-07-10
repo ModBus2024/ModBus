@@ -10,12 +10,13 @@
 #define QWORD_MAX	0xFFFFFFFFFFFFFFFF
 
 // UI definition
-#define MAIN_WINDOW_WIDTH 1300
-#define MAIN_WINDOW_HEIGHT 800
+#define MAIN_WINDOW_WIDTH 1080
+#define MAIN_WINDOW_HEIGHT 768
 
 /*-------------------- UI definition --------------------*/
-#define CSS_REGEX_RULE R"(([^{}]+)\{([^{}]+)\})" 
+struct stComponentFormat;
 #define CSS_MAP std::unordered_map<std::string, std::string>
+#define PROPERTY_MAP std::unordered_map<QString, stComponentFormat>
 
 #define DEFAULT_STATE_STR "DEFAULT"
 #define HOVER_STATE_STR "HOVER"
@@ -57,30 +58,45 @@ struct stChildInfo
 	}
 };
 
+enum class ecComponentType;
 struct stComponentFormat
 {
-	double mWidth;
-	double mHeight;
-	double mMoveX;
-	double mMoveY;
-	QString mStyle;
-	std::string mBackgroundUrl;
-	std::string mQSSUrl;
+    QString mWidth{""};
+    QString mHeight{""};
+    QString mMoveX{""};
+    QString mMoveY{""};
 
-	stComponentFormat():
-		mWidth(0),
-		mHeight(0),
-		mMoveX(0),
-		mMoveY(0),
-		mStyle(QString()),
-		mBackgroundUrl(""),
-		mQSSUrl("")
-	{
-	}
+	// Component's Type
+	ecComponentType mType;
 
-	~stComponentFormat()
-	{
-	}
+    // For Image, Icon
+    QString mSource[4];
+
+	// Padding
+	double mTopPadding{0};
+	double mLeftPadding{0};
+	double mBottomPadding{0};
+	double mRightPadding{0};
+
+    // For Label
+    QString mFontFamily{""};
+    QString mFontSize{""};
+    QString mFontStyle{""};
+    QString mFontWeight{""};
+    QString mLineHeight{""};
+    QString mText{""};
+    QString mColor{""};
+
+	// For Column/Row Layout
+	QString mSpacing{ "" };
+
+    stComponentFormat()
+    {
+    }
+
+    ~stComponentFormat()
+    {
+    }
 };
 
 enum class ecComponentType
@@ -92,6 +108,7 @@ enum class ecComponentType
 	Frame,
 	Window,
 	Image,
+    Scene,
 	MAX
 };
 
@@ -103,6 +120,12 @@ enum eState
 	PRESSED,
 	LOADING,
 	DISABLE
+};
+
+enum class ecHelperType
+{
+    Format = 0,
+    MAX
 };
 
 /*---------------------------------------------------------*/

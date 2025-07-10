@@ -1,6 +1,5 @@
 #pragma once
 #include<Core/ModBusApplication.h>
-#include<Windows/ModBusMainWindow.h>
 
 class MOD_API ModBusWin64Application : public ModBusApplication
 {
@@ -21,6 +20,13 @@ protected:
 	virtual bool onInitializePlatform() override;
 	virtual void onFinalizePlatform() override;
 
+    /*
+     * Functions initialize for QtQuick platform
+    */
+    virtual void onRegisterContext();
+    virtual bool onInitQQMLEngine();
+
 private:
-	ModBusWindowBase* m_mainWindow;
+	QQmlApplicationEngine* m_pEngine{ nullptr };
+    QQmlContext* m_pContext {nullptr};
 };

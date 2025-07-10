@@ -12,11 +12,20 @@ set(DEFINITION_FLAG
     -D_ON_FRAMEWORK
 )
 
-find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
+# Find required packets for project
+message(STATUS "Required to find QtQuick packets")
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Quick QuickControls2)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Quick QuickControls2)
 
 add_library(${PROJECT_NAME} STATIC ${FRAMEWORK_SOURCES})
-target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
+
+message(STATUS "Linking QML libraries")
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    Qt${QT_VERSION_MAJOR}::Widgets
+    Qt${QT_VERSION_MAJOR}::Quick
+    Qt${QT_VERSION_MAJOR}::QuickControls2
+)
+
 target_compile_definitions(${PROJECT_NAME} PUBLIC ${DEFINITION_FLAG})
 target_link_directories(${PROJECT_NAME} PUBLIC ${CMAKE_SOURCE_DIR}/Vendors/bin)
 target_link_libraries(${PROJECT_NAME} PUBLIC spdlogd)

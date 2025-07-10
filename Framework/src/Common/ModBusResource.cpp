@@ -24,14 +24,7 @@ ModBusResource* ModBusResource::getInstance()
 
 bool ModBusResource::onInitialize(const std::string& _rootPath)
 {
-	if ("" == _rootPath)
-	{
-		MODBUSLOG_ERROR("Root path is empty!");
-		return false;
-	}
-
-	m_Resource_Path = _rootPath + "Resource";
-
+    m_Resource_Path = ":/Resource";
 	return true;
 }
 
@@ -41,23 +34,16 @@ MOD_ERROR ModBusResource::getImagePath(const std::string& _componentName, const 
 	std::string sCommonPath = "";
 
 	if (ecComponentType::None != _componentType || ecComponentType::MAX != _componentType)
-	{
-		// Get path to StyleSheet folder
-		std::string sImagePath = m_Resource_Path + "\\" + "Image\\";
-
+    {
 		// Get Widget type as string
 		std::string sWidgetType = ModBusEnumDeclare::getInstance()->convertToComponentTypeString(_componentType);
 		if (sWidgetType.compare("") != 0)
 		{
 			// If Widget is a lable then its path is the same as Image Widget
-			sWidgetType = (sWidgetType.compare("Label") == 0) ? "Image" : sWidgetType;
+            sWidgetType = (sWidgetType.compare("Label") == 0) ? "Image" : sWidgetType;
 
-			sCommonPath.append(sImagePath.c_str()).append(sWidgetType.c_str())\
-					   .append("\\").append(_componentName.c_str())\
-					   .append("\\");
-
-			COMOD_ALGORITHM_COMMON_REPLACESUBSTRING pReplaceStr = ModBusSharedData::getInstance()->getReplaceSubString();
-			pReplaceStr(sCommonPath, "\\", "/");
+            std::string sImagePath = m_Resource_Path + "/" + "Image/";
+            sCommonPath.append(sImagePath.c_str()).append(sWidgetType.c_str()).append("/");
 
 			_stateArr[eState::DEFAULT] = sCommonPath + _componentName.c_str() + "-default" + PNG_EXTEND;
 
