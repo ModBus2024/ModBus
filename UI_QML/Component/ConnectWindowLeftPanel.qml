@@ -177,6 +177,11 @@ Rectangle
                         // Changed shadow box visible status
                         parent.color = _bIsEntered ? "#02C78C" : "transparent"
                     }
+
+                    function handleClicked()
+                    {
+                        console.log("Clicked on button: ", objectName);
+                    }
                 }
             }
 
@@ -230,6 +235,11 @@ Rectangle
                         console.log("Hovered on buton: Visible: %d", _bIsEntered)
                         // Changed shadow box visible status
                         parent.color = _bIsEntered ? "#A14040" : "transparent"
+                    }
+
+                    function handleClicked()
+                    {
+                        console.log("Clicked on button: ", objectName);
                     }
                 }
             }
