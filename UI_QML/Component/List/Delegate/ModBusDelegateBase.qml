@@ -13,6 +13,8 @@ Rectangle
     id: root
     // Parent List/Table used this delegate
     property var parentFlickable: null
+    // Delegate's index in flickable
+    property int nIndex: 0
 
     /* Base Methods */
     // Function Initialize
