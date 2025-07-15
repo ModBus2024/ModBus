@@ -7,6 +7,7 @@ ModBusListBase
 
     // nCurrentIndex: 1
 
+    // This model just used to test UI. This should be loaded from BackEnd C++
     ListModel
     {
         id: deviceModelId

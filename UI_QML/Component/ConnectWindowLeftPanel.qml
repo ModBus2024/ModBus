@@ -67,9 +67,6 @@ Rectangle
                 id: labelConnectMethodId
                 objectName: "labelConnectMethod"
 
-                // width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
-                // height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
                 // color: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Color)
                 font.pixelSize: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontSize))
                 font.weight: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.FontWeight))
@@ -90,8 +87,6 @@ Rectangle
         {
             top: parent.top
             left: parent.left
-            // bottom: parent.bottom
-            // right: parent.right
 
             topMargin: 56
             leftMargin: 0
@@ -161,8 +156,6 @@ Rectangle
                         bottomMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.BOTTOM_PADDING)
                         rightMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.RIGHT_PADDING)
                     }
-                    // Layout.fillWidth: true
-                    // Layout.fillHeight: true
 
                     // Set default properties
                     backgroundSource_Default: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
@@ -220,8 +213,6 @@ Rectangle
                         bottomMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.BOTTOM_PADDING)
                         rightMargin: FormatHelper.getPadding(objectName, ModBusUIFormatHelper.RIGHT_PADDING)
                     }
-                    // Layout.fillWidth: true
-                    // Layout.fillHeight: true
 
                     // Set default properties
                     backgroundSource_Default: FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Source)
