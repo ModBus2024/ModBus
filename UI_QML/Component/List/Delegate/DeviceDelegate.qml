@@ -27,9 +27,7 @@ ModBusDelegateBase
 
     // anchors.fill: parent
     visible: bIsVisible
-    // color: "#005642"
     color: backgroundColor_Default
-    // radius: 8
 
     ModBusLabel
     {
@@ -87,15 +85,6 @@ ModBusDelegateBase
         }
     }
 
-    // Rectangle
-    // {
-    //     id: backgroundImageId
-
-    //     visible: false
-    //     anchors.fill: parent
-    //     color: Style.background_bar
-    // }
-
     Rectangle
     {
         id: backgroundContainerRectId
@@ -104,14 +93,7 @@ ModBusDelegateBase
         anchors.fill: parent
         width: root.width + 20
         height: root.height
-        // anchors
-        // {
-        //     top: root.top
-        //     bottom: root.bottom
-        //     right: root.right
-        // }
         color: Style.background_bar
-        // color: "red"
     }
 
     OpacityMask
@@ -127,7 +109,6 @@ ModBusDelegateBase
             bottom: root.bottom
             right: root.right
         }
-        // source: (root.backgroundSource == "") ? backgroundContainerRectId : backgroundImageId
         source: backgroundContainerRectId
         maskSource: Rectangle
         {
@@ -193,7 +174,7 @@ ModBusDelegateBase
         bIsFocus = _focus
         root.color = _focus ? backgroundColor_Focus : backgroundColor_Default
         // optionIconId.sIconSource = _focus ? sOptionIconSourceFocus : sOptionIconSource
-        labelDeviceId.color = _focus ? Style.fontColor_UnFocus : Style.fontColor
+        labelDeviceId.color = _focus ? Style.fontColor : Style.fontColor_UnFocus
     }
 
     Component.onCompleted: onInit() // Call Initialization function when component loaded completely

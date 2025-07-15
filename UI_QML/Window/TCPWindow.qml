@@ -60,8 +60,6 @@ WindowBase
         sConnectMethodText: "TCP"
 
         color: "transparent"
-        // width: 200 * parent.width / 920
-        // height: 567 * parent.height / 603
         anchors
         {
             left: parent.left
@@ -85,7 +83,6 @@ WindowBase
         anchors
         {
             left: parent.left
-            // right: parent.right
             top: mainWindowTopHeaderBarId.bottom
             bottom: parent.bottom
             leftMargin: FormatHelper.getPadding("tcpSettingsScene", ModBusUIFormatHelper.LEFT_PADDING)
