@@ -6,6 +6,7 @@ import Style 1.0
 ModBusTopHeaderBar
 {
     id: root
+
     property bool bIsHovered: false
 
     RowLayout
@@ -19,12 +20,8 @@ ModBusTopHeaderBar
             bottom: parent.bottom
             right: parent.right
         }
-
         spacing: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Spacing))
-
         Layout.fillHeight: true
-
-        // Enable Right-to-Left layout
         layoutDirection: Qt.RightToLeft
 
         // Close Button
@@ -35,13 +32,11 @@ ModBusTopHeaderBar
 
             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
             anchors
             {
                 top: parent.top
                 bottom: parent.bottom
             }
-
             Layout.fillWidth: true
             Layout.fillHeight: true
 
@@ -60,7 +55,6 @@ ModBusTopHeaderBar
 
             width: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Width))
             height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height))
-
             Layout.fillWidth: true
             Layout.fillHeight: true
 

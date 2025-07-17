@@ -43,7 +43,6 @@ WindowBase
         objectName: "mainWindowTopHeaderBar"
 
         sourceWindow: root
-
         width: parent.width
         height: parseFloat(FormatHelper.getProperty(objectName, ModBusUIFormatHelper.Height)) * parent.height / FormatHelper.getWindowSize(1)
     }
@@ -68,33 +67,34 @@ WindowBase
         id: mainWindowSceneStackViewContainerId
         objectName: "mainWindowSceneStackViewContainerId"
 
+        property var paddingArr: [anchors.topMargin, anchors.leftMargin, anchors.bottomMargin, anchors.rightMargin]
+
         width: 848 * parent.width / 1080
         height: 732 * parent.height / 768
-
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.top: mainWindowTopHeaderBarId.bottom
-        anchors.bottom: parent.bottom
         anchors
         {
+            left: parent.left
+            right: parent.right
+            top: mainWindowTopHeaderBarId.bottom
+            bottom: parent.bottom
             leftMargin: FormatHelper.getPadding("connectMethodScene", ModBusUIFormatHelper.LEFT_PADDING)
             bottomMargin: FormatHelper.getPadding("connectMethodScene", ModBusUIFormatHelper.BOTTOM_PADDING)
             rightMargin: FormatHelper.getPadding("connectMethodScene", ModBusUIFormatHelper.RIGHT_PADDING)
         }
 
-        property var paddingArr: [anchors.topMargin, anchors.leftMargin, anchors.bottomMargin, anchors.rightMargin]
-
         StackView
         {
             id: mainWindowSceneStackViewId
             objectName: "mainWindowSceneStackViewId"
+
             width: parent.width
             height: parent.height
             anchors.centerIn: parent
             initialItem: Loader
             {
-                anchors.fill: parent
                 id: sceneLoaderId
+
+                anchors.fill: parent
                 sourceComponent: connectMethodSceneContainerId
                 onLoaded: item.gModBusStack = mainWindowSceneStackViewId
             }

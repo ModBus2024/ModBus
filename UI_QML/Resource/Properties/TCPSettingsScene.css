@@ -1,0 +1,554 @@
+.tcpSettingsScene
+{
+    padding: 36 200 0 0;
+}
+.textFieldRect
+{
+    color: #FFF;
+    width: 76;
+    height: 40;
+}
+
+.textField
+{
+    padding: 8 12 8 12;
+    color: #6D6D6D;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.textFieldPeriodTime
+{
+    padding: 8 12 8 12;
+    color: #D1D1D1;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.tcpSettingsRect
+{
+    padding: 24 40 24 40;
+}
+
+.tcpSettingsSceneColumnLayout
+{
+    spacing: 12;
+}
+
+.labelTCPSettings
+{
+    color: #005642;
+    width: 112;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 18;
+    font-style: normal;
+    font-weight: 500;
+    content: TCP settings;
+    text: TCP settings;
+}
+
+.tcpConfigurationRowLayout
+{
+    spacing: 68;
+}
+
+.tcpConnectHandlerRowLayout
+{
+    spacing: 68;
+}
+
+.tcpPortSlaveWrapperRowLayout
+{
+    spacing: 40;
+}
+
+.tcpTableResultColumnLayout
+{
+    spacing: 12;
+}
+
+.labelTCPIPAddress
+{
+    color: #292929;
+    width: 83;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+    content: IP Address;
+    text: IP Address;
+}
+
+.tcpIPAddressColumnLayout
+{
+    spacing: 8;
+    width: 352;
+}
+
+.tcpIPAddressTextFieldRowLayout
+{
+    spacing: 16;
+}
+
+.tcpPortColumnLayout
+{
+    spacing: 8;
+    width: 76;
+}
+
+.labelTCPPort
+{
+    color: #292929;
+    width: 32;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+    content: Port;
+    text: Port;
+}
+
+.tcpSlaveIDColumnLayout
+{
+    spacing: 8;
+}
+
+.labelTCPSlaveID
+{
+    color: #292929;
+    width: 59;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+    content: SlaveID;
+    text: SlaveID;
+}
+
+.tcpSlaveIDRowLayout
+{
+    spacing: 12;
+}
+
+.spinBoxColumnLayout
+{
+    spacing: 6;
+}
+
+.spinBoxButtonUp
+{
+    width: 16;
+    height: 16;
+    source: Resource/Image/Button/buttonTriangle-up-disable.png
+}
+
+.spinBoxButtonDown
+{
+    width: 16;
+    height: 16;
+    source: Resource/Image/Button/buttonTriangle-down-disable.png
+}
+
+.tcpSlaveSpinBox
+{
+    width: 16;
+    height: 38;
+}
+
+.labelTCPUpdateMode
+{
+    color: #292929;
+    width: 111;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+    content: Update mode;
+    text: Update mode;
+}
+
+.selectRowCollapsedRect
+{
+    color: #FFF;
+    width: 352;
+    height: 40;
+}
+
+.dropdownCollapsedRect
+{
+    width: 328;
+    height: 24;
+    padding: 8 12 8 12;
+}
+
+.dropdownCollapsedRowLayout
+{
+    spacing: 12;
+}
+
+.labelDropdownCollapsed
+{
+    width: 292;
+    color: #6D6D6D;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.iconChevronUp
+{
+    width: 24;
+    height: 24;
+    source: Resource/Image/Icon/IconChevronUp.png
+}
+
+.iconChevronDown
+{
+    width: 24;
+    height: 24;
+    source: Resource/Image/Icon/IconChevronDown.png
+}
+
+.tcpUpdateModeColumnLayout
+{
+    spacing: 8;
+    width: 352;
+}
+
+.selectRowExpandedRect
+{
+    color: #FFF;
+    width: 352;
+    height: 88;
+}
+
+.dropdownExpandedColumnLayout
+{
+    spacing: 6;
+}
+
+.labelDropdownExpandedManually
+{
+    width: 328;
+    height: 24;
+    color: #6D6D6D;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.labelDropdownExpandedAutowithaperiodtime
+{
+    width: 328;
+    height: 24;
+    color: #6D6D6D;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.tcpTitleUpdateExportTableResultRect
+{
+    width: 640;
+    height: 40;
+}
+
+.labelTCPTitleTableResult
+{
+    color: #005642;
+    width: 106;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 18;
+    font-style: normal;
+    font-weight: 500;
+    content: Table result;
+    text: Table result;
+}
+
+.contentButtonContainerRect
+{
+    width: 220;
+    height: 40;
+    padding: 8 24 8 24;
+}
+
+.contentButtonRowLayout
+{
+    width: 101;
+    height: 24;
+    spacing: 8;
+}
+
+.iconTCPWifi
+{
+    width: 24;
+    height: 24;
+    source: Resource/Image/Icon/IconTCPWifi.png;
+}
+
+.buttonConnect
+{
+    width: 220;
+    height: 40;
+    color: #005642;
+}
+
+.labelTCPConnect
+{
+    color: #FFF;
+    width: 91;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 500;
+    text: Connect;
+}
+
+.tcpUpdateExportRowLayout
+{
+    width: 115;
+    height: 24;
+    spacing: 32;
+}
+
+.buttonTCPUpdateTableResult
+{
+    width: 38;
+    height: 24;
+}
+
+.labelTCPUpdateTableResult
+{
+    color: #292929;
+    width: 59;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+    text: Update;
+}
+
+.labelTCPStartTableResult
+{
+    color: #005642;
+    width: 38;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+    text: Start;
+}
+
+.labelTCPStopTableResult
+{
+    color: #A14040;
+    width: 37;
+    height: 24;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 400;
+    text: Stop;
+}
+
+.tcpExportButton
+{
+    width: 24;
+    height: 24;
+    source: Resource/Image/Icon/IconExport.png;
+}
+
+.containerTableResultRect
+{
+    width: 640;
+    height: 227;
+}
+
+.tableResultColumnLayout
+{
+    width: 448;
+    height: 212;
+    spacing: 12;
+}
+
+.titletableResultRowLayout
+{
+    spacing: 100;
+}
+
+.labeltitleAddress
+{
+    color: #292929;
+    width: 58;
+    height: 20;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 14;
+    font-style: normal;
+    font-weight: 500;
+    text: Address;
+}
+
+.labeltitleName
+{
+    color: #292929;
+    width: 43;
+    height: 20;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 14;
+    font-style: normal;
+    font-weight: 500;
+    text: Name;
+}
+
+.labeltitleValue
+{
+    color: #292929;
+    width: 41;
+    height: 20;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 14;
+    font-style: normal;
+    font-weight: 500;
+    text: Value;
+}
+
+.labelcontentTableResult
+{
+    color: #292929;
+    width: 70;
+    height: 20;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 14;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.backgroundScrollBar
+{
+    color: #E7E7E7;
+    width: 6;
+    height: 215;
+}
+
+.contentItemScrollBar
+{
+    color: #6D6D6D;
+    width: 6;
+    height: 52;
+}
+
+.textFieldContainerRect
+{
+    color: #FFF;
+    width: 240;
+    height: 40;
+}
+
+.textFieldUpdateModeRowLayout
+{
+    spacing: 12
+}
+
+textFieldUpdateModeContainerRect
+{
+    width: 216;
+    height: 24;
+    padding: 8 12 8 12;
+}
+
+.labelDevice
+{
+    padding: 12 32 12 32;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 16;
+    font-style: normal;
+    font-weight: 500;
+}
+
+.titleConnectWindowLeftPanelRect
+{
+    padding: 12 32 531 45;
+}
+
+.titleConnectWindowLeftPanelRowLayout
+{
+    spacing: 8;
+}
+
+.labelConnectWindowLeftPanel
+{
+    color: #FFF;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 14;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.labelConnectMethod
+{
+    color: #02C78C;
+    font-family: Resource/Fonts/Poppins-Regular.ttf;
+    font-size: 14;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.iconWifiLeftPanel
+{
+    width: 24;
+    height: 24;
+    source: Resource/Image/Icon/IconWifiLeftPanel.png;
+}
+
+.buttonAddDelDevicWindowLeftPanelRect
+{
+    padding: 499 32 28 64;
+}
+
+.buttonAddDelDevicWindowLeftPanelRowLayout
+{
+    spacing: 24;
+}
+
+.buttonAddDeviceRect
+{
+    width: 40;
+    height: 40;
+}
+
+.buttonAddDevice
+{
+    width: 24;
+    height: 24;
+    padding: 8 8 8 8;
+    source: Resource/Image/Button/buttonAddDevice.png;
+}
+
+.buttonDelDeviceRect
+{
+    width: 40;
+    height: 40;
+}
+.buttonDelDevice
+{
+    width: 24;
+    height: 24;
+    padding: 8 8 8 8;
+    source: Resource/Image/Button/buttonDeleteDevice.png;
+}
