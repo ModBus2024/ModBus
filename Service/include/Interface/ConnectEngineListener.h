@@ -7,7 +7,7 @@ class IConnectEngineListener {
 public:
     virtual ~IConnectEngineListener() = default;
 
-    virtual void onConnectStatusChanged(const ModBusDeviceInfo& deviceInfo, const bool& status) = 0;
+    virtual void onConnectStatusChanged(const ModBusDeviceInfo&, const bool&) = 0;
 
-    virtual void onCreateConnectionResponse(const ModBusConnectionInfo& connInfo) = 0;
+    virtual void onCreateConnectionResponse(const ModBusConnectionInfo&) = 0;
 };

@@ -8,24 +8,25 @@
 enum class ecConnectActionID
 {
 	None = -1,
+	MAX
 };
 
 struct ModBusDeviceInfo
 {
-	std::string name;
+	std::string name{""};
 };
 
 struct ModBusConnectionInfo
 {
-	std::string id;
+	std::string id{""};
 };
 
 struct EDeviceInfo
 {
-	std::string name;
+	std::string name{""};
 };
 
 struct EConnectionInfo
 {
-	std::string id;
+	std::string id{""};
 };

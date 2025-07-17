@@ -6,6 +6,6 @@ class IModBusDeviceListener {
 public:
     virtual ~IModBusDeviceListener() = default;
 
-    virtual void onConnectStatusChanged(const EDeviceInfo& deviceInfo, const bool& status) = 0;
-    virtual void onCreateConnectionResponse(const EConnectionInfo& connInfo) = 0;
+    virtual void onConnectStatusChanged(const EDeviceInfo&, const bool&) = 0;
+    virtual void onCreateConnectionResponse(const EConnectionInfo&) = 0;
 };

@@ -7,8 +7,8 @@
 
 ConnectControl::~ConnectControl()
 {
-	MOD_FREE_MEMORY(m_pEngine);
-	MOD_FREE_MEMORY(m_pData);
+	MOD_FREE_MEMORY(m_pEngine)
+	MOD_FREE_MEMORY(m_pData)
 }
 
 bool ConnectControl::onInitialize()
@@ -16,21 +16,11 @@ bool ConnectControl::onInitialize()
 	if (!m_pEngine)
 	{
 		m_pEngine = new ConnectEngine();
-		if (!m_pEngine)
-		{
-			MODBUSLOG_ERROR("Failed to create ConnectEngine!");
-			return false;
-		}
 	}
 
 	if (!m_pData)
 	{
 		m_pData = new ConnectData();
-		if (!m_pData)
-		{
-			MODBUSLOG_ERROR("Failed to create ConnectData!");
-			return false;
-		}
 	}
 
 	if (!m_pEngine->onInitialize())
@@ -51,16 +41,7 @@ bool ConnectControl::onInitialize()
 void ConnectControl::onFinalize()
 {
 	m_pEngine->onFinalize();
-	if (m_pEngine)
-	{
-		MOD_FREE_MEMORY(m_pEngine)
-	}
-
 	m_pData->onFinalize();
-	if (m_pData)
-	{
-		MOD_FREE_MEMORY(m_pData)
-	}
 }
 
 void ConnectControl::onUpdate()
@@ -68,13 +49,13 @@ void ConnectControl::onUpdate()
 
 }
 
-void ConnectControl::onConnectStatusChanged(const ModBusDeviceInfo& deviceInfo, const bool& status)
+void ConnectControl::onConnectStatusChanged(const ModBusDeviceInfo& _deviceInfo, const bool& _status)
 {
-	std::cout << "[ConnectControl] Device: " << deviceInfo.name
-		<< " Status: " << (status ? "Connected" : "Disconnected") << "\n";
+	std::cout << "[ConnectControl] Device: " << _deviceInfo.name
+		<< " Status: " << (_status ? "Connected" : "Disconnected") << "\n";
 }
 
-void ConnectControl::onCreateConnectionResponse(const ModBusConnectionInfo& connInfo)
+void ConnectControl::onCreateConnectionResponse(const ModBusConnectionInfo& _connInfo)
 {
-	std::cout << "[ConnectControl] Connection Created. ID: " << connInfo.id << "\n";
+	std::cout << "[ConnectControl] Connection Created. ID: " << _connInfo.id << "\n";
 }

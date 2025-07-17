@@ -18,5 +18,6 @@ public:
 	void onCreateConnectionResponse(const EConnectionInfo&) override;
 
 private:
+	std::mutex m_eventLock;
 	std::vector<IConnectEngineListener*> m_listeners;
 };

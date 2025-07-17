@@ -22,9 +22,9 @@ ModBusDeviceInfo ConnectData::getDeviceInfo()
 	return m_deviceInfo;
 }
 
-void ConnectData::setDeviceInfo(const ModBusDeviceInfo& info)
+void ConnectData::setDeviceInfo(const ModBusDeviceInfo& _info)
 {
-	m_deviceInfo = info;
+	m_deviceInfo = _info;
 }
 
 ModBusConnectionInfo ConnectData::getConnectInfo()
@@ -32,7 +32,7 @@ ModBusConnectionInfo ConnectData::getConnectInfo()
 	return m_connectionInfo;
 }
 
-void ConnectData::setConnectInfo(const ModBusConnectionInfo& info)
+void ConnectData::setConnectInfo(const ModBusConnectionInfo& _info)
 {
-	m_connectionInfo = info;
+	m_connectionInfo = _info;
 }

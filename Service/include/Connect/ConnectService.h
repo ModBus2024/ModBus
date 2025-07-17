@@ -1,6 +1,5 @@
 #pragma once
 #include<Interface/ModBusService.h>
-#include<ModBusSystemType.h>
 
 class ConnectControl;
 class ConnectService : public ModBusService

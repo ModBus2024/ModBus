@@ -18,17 +18,15 @@ bool ConnectService::action(const int& _actionID, const int& _arg1)
 	bool bRtn = false;
 	ecConnectActionID actionID = static_cast<ecConnectActionID>(_actionID);
 
-	/*
 	switch (actionID)
 	{
-	case ecConnectActionID::Connect:
-		m_pConnectControl->update();
-		bRtn = true;
-		break;
-	default:
-		break;
+	// case ecConnectActionID::Connect:
+	// 	m_pConnectControl->update();
+	// 	bRtn = true;
+	// 	break;
+	// default:
+	// 	break;
 	}
-	*/
 
 	return bRtn;
 }
@@ -38,11 +36,6 @@ bool ConnectService::onInitialize()
 	if (!m_pControl)
 	{
 		m_pControl = new ConnectControl();
-		if (!m_pControl)
-		{
-			MODBUSLOG_ERROR("Failed to create SystemControl!");
-			return false;
-		}
 	}
 
 	if (!m_pControl->onInitialize())

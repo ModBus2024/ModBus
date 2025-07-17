@@ -17,21 +17,36 @@ void ConnectEngine::onUpdate()
 	// Nothing to do at this momment
 }
 
-bool ConnectEngine::registerListener(IConnectEngineListener* listener)
+bool ConnectEngine::registerListener(IConnectEngineListener* _listener)
 {
-	if (listener) {
-		m_listeners.push_back(listener);
-		return true;
+	bool bRtn = false
+	if(!_listener)
+	{
+		MODBUSLOG_ERROR("Listener is invalid!");
+		return bRtn;
 	}
-	return false;
+	if(m_listeners.end() == std::find(m_listeners.begin(), m_listeners.end(), _listener))
+	{
+		std::lock_guard<std::mutex> lock(m_eventLock);
+		m_listeners.push_back(_listener);
+		bRtn = true;
+	}
+	else
+	{
+		MODBUSLOG_WARNING("Listener has already existed!");
+	}
+	return bRtn;
 }
 
-void ConnectEngine::onConnectStatusChanged(const EDeviceInfo& deviceInfo, const bool& status)
+void ConnectEngine::onConnectStatusChanged(const EDeviceInfo& _deviceInfo, const bool& _status)
 {
-	std::cout << "Device " << deviceInfo.name << " status changed to: " << (status ? "connected" : "disconnected") << std::endl;
+	// std::cout << "Device " << _deviceInfo.name << " status changed to: " << (_status ? "connected" : "disconnected") << std::endl;
+	MODBUSLOG_INFO("Device ",_deviceInfo.name, " status changed to: ", (_status ? "connected" : "disconnected"));
+
 }
 
-void ConnectEngine::onCreateConnectionResponse(const EConnectionInfo& connInfo)
+void ConnectEngine::onCreateConnectionResponse(const EConnectionInfo& _connInfo)
 {
-	std::cout << "Connection created with ID: " << connInfo.id << std::endl;
+	std::cout << "Connection created with ID: " << _connInfo.id << std::endl;
+	MODBUSLOG_INFO("Connection created with ID: ", _connInfo.id, std::endl);
 }
