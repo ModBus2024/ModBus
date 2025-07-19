@@ -173,6 +173,7 @@ enum class ecServiceType
 {
 	None = -1,
 	System,
+	Connect,
 	MAX
 };
 
