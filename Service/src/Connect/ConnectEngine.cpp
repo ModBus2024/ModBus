@@ -40,13 +40,10 @@ bool ConnectEngine::registerListener(IConnectEngineListener* _listener)
 
 void ConnectEngine::onConnectStatusChanged(const EDeviceInfo& _deviceInfo, const bool& _status)
 {
-	// std::cout << "Device " << _deviceInfo.name << " status changed to: " << (_status ? "connected" : "disconnected") << std::endl;
 	MODBUSLOG_INFO("Device ",_deviceInfo.name, " status changed to: ", (_status ? "connected" : "disconnected"));
-
 }
 
 void ConnectEngine::onCreateConnectionResponse(const EConnectionInfo& _connInfo)
 {
-	std::cout << "Connection created with ID: " << _connInfo.id << std::endl;
 	MODBUSLOG_INFO("Connection created with ID: ", _connInfo.id, std::endl);
 }

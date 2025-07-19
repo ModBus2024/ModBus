@@ -40,7 +40,7 @@ bool ConnectService::onInitialize()
 
 	if (!m_pControl->onInitialize())
 	{
-		MODBUSLOG_ERROR("Failed to init SystemControl!");
+		MODBUSLOG_ERROR("Failed to init ConnectControl!");
 		return false;
 	}
 
