@@ -126,21 +126,21 @@ protected:
 private:
     std::unordered_map<std::string, int> StyleToIndexMap =
     {
-        {"width", PropertyIndex::Width},
-        {"height", PropertyIndex::Height},
-        {"move", PropertyIndex::Move},
-        {"move", PropertyIndex::Move},
-        {"color", PropertyIndex::Color},
-        {"font-family", PropertyIndex::FontFamily},
-        {"font-size", PropertyIndex::FontSize},
-        {"font-style", PropertyIndex::FontStyle},
-        {"font-weight", PropertyIndex::FontWeight},
-        {"line-height", PropertyIndex::LineHeight},
-        {"text", PropertyIndex::Text},
-        {"source", PropertyIndex::Source},
-        {"source-hover", PropertyIndex::Source_Hover},
-        {"padding", PropertyIndex::Padding},
-        {"type", PropertyIndex::Type},
-        {"spacing", PropertyIndex::Spacing}
+        {"width", ePropertyIndex::Width},
+        {"height", ePropertyIndex::Height},
+        {"move", ePropertyIndex::Move},
+        {"move", ePropertyIndex::Move},
+        {"color", ePropertyIndex::Color},
+        {"font-family", ePropertyIndex::FontFamily},
+        {"font-size", ePropertyIndex::FontSize},
+        {"font-style", ePropertyIndex::FontStyle},
+        {"font-weight", ePropertyIndex::FontWeight},
+        {"line-height", ePropertyIndex::LineHeight},
+        {"text", ePropertyIndex::Text},
+        {"source", ePropertyIndex::Source},
+        {"source-hover", ePropertyIndex::Source_Hover},
+        {"padding", ePropertyIndex::Padding},
+        {"type", ePropertyIndex::Type},
+        {"spacing", ePropertyIndex::Spacing}
     };
 };

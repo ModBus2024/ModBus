@@ -5,63 +5,63 @@
 
 ConnectService::ConnectService() : ModBusService()
 {
-	m_serviceId = ecServiceType::Connect;
+    m_serviceId = ecServiceType::Connect;
 }
 
 ConnectService::~ConnectService()
 {
-	MOD_FREE_MEMORY(m_pControl);
+    MOD_FREE_MEMORY(m_pControl);
 }
 
 bool ConnectService::action(const int& _actionID, const int& _arg1)
 {
-	bool bRtn = false;
-	ecConnectActionID actionID = static_cast<ecConnectActionID>(_actionID);
+    bool bRtn = false;
+    ecConnectActionID actionID = static_cast<ecConnectActionID>(_actionID);
 
-	switch (actionID)
-	{
-	// case ecConnectActionID::Connect:
-	// 	m_pConnectControl->update();
-	// 	bRtn = true;
-	// 	break;
-	// default:
-	// 	break;
-	}
+    switch (actionID)
+    {
+        // case ecConnectActionID::Connect:
+        // 	m_pConnectControl->update();
+        // 	bRtn = true;
+        // 	break;
+        // default:
+        // 	break;
+    }
 
-	return bRtn;
+    return bRtn;
 }
 
 bool ConnectService::onInitialize()
 {
-	if (!m_pControl)
-	{
-		m_pControl = new ConnectControl();
-	}
+    if (!m_pControl)
+    {
+        m_pControl = new ConnectControl();
+    }
 
-	if (!m_pControl->onInitialize())
-	{
-		MODBUSLOG_ERROR("Failed to init ConnectControl!");
-		return false;
-	}
+    if (!m_pControl->onInitialize())
+    {
+        MODBUSLOG_ERROR("Failed to init ConnectControl!");
+        return false;
+    }
 
-	return true;
+    return true;
 }
 
 void ConnectService::onFinalize()
 {
-	m_pControl->onFinalize();
+    m_pControl->onFinalize();
 }
 
 void ConnectService::update()
 {
-	// Nothing to do at this momment
+    // Nothing to do at this momment
 }
 
 void ConnectService::dispatchEvent(ModBusEventBase* _event)
 {
-	if (!_event || ecEventType::None == _event->getType())
-	{
-		MODBUSLOG_ERROR("Event is invalid!");
-		return;
-	}
+    if (!_event || ecEventType::None == _event->getType())
+    {
+        MODBUSLOG_ERROR("Event is invalid!");
+        return;
+    }
 }

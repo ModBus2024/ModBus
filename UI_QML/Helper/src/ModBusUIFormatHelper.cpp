@@ -183,71 +183,75 @@ void ModBusUIFormatHelper::setTargetFormat(const std::vector<std::string>& _prop
 
     // Set Format base on property index
     switch (propertyIndex) {
-    case PropertyIndex::Width:
+    case ePropertyIndex::Width:
     {
         m_format.mWidth = QString::fromStdString(_properties.at(1));
         break;
     }
-    case PropertyIndex::Height:
+    case ePropertyIndex::Height:
     {
         m_format.mHeight = QString::fromStdString(_properties.at(1));
         break;
     }
-    case PropertyIndex::Move:
+    case ePropertyIndex::Move:
     {
         std::vector<std::string> token = splitStringFunc(_properties.at(1), ' ');
         m_format.mMoveX = QString::fromStdString(token.at(0));
         m_format.mMoveY = QString::fromStdString(token.at(1));
         break;
     }
-    case PropertyIndex::Color:
+    case ePropertyIndex::Color:
     {
         m_format.mColor = QString::fromStdString(_properties.at(1));
-        m_format.mHeight = QString::fromStdString(_properties.at(1));
         break;
     }
-    case PropertyIndex::FontFamily:
+    case ePropertyIndex::FontFamily:
     {
         // Add Prefix into Fonts Path
         std::string sFullSourcePath = "qrc:/" + _properties.at(1);
         m_format.mFontFamily = QString::fromStdString(sFullSourcePath);
         break;
     }
-    case PropertyIndex::FontSize:
+    case ePropertyIndex::FontSize:
     {
         m_format.mFontSize = QString::fromStdString(_properties.at(1));
         break;
     }
-    case PropertyIndex::FontWeight:
+    case ePropertyIndex::FontStyle:
+    {
+        m_format.mFontStyle = QString::fromStdString(_properties.at(1));
+        break;
+    }
+    case ePropertyIndex::FontWeight:
     {
         m_format.mFontWeight = QString::fromStdString(_properties.at(1));
         break;
     }
-    case PropertyIndex::LineHeight:
+    case ePropertyIndex::LineHeight:
     {
         m_format.mLineHeight = QString::fromStdString(_properties.at(1));
         break;
     }
-    case PropertyIndex::Text:
+    case ePropertyIndex::Text:
     {
         m_format.mText = QString::fromStdString(_properties.at(1));
         break;
     }
-    case PropertyIndex::Source:
+    case ePropertyIndex::Source:
     {
         // Add Prefix into Image Source Path
         std::string sFullSourcePath = "qrc:/" + _properties.at(1);
         m_format.mSource[eState::DEFAULT] = QString::fromStdString(sFullSourcePath);
         break;
     }
-    case PropertyIndex::Source_Hover:
+    case ePropertyIndex::Source_Hover:
     {
         // Add Prefix into Image Source Path
         std::string sFullSourcePath = "qrc:/" + _properties.at(1);
         m_format.mSource[eState::HOVER] = QString::fromStdString(sFullSourcePath);
         break;
     }
-    case PropertyIndex::Padding:
+    case ePropertyIndex::Padding:
     {
         // Split raw data to token vector: 0 0 0 0 -> std::vector : {0, 0, 0, 0}
         std::vector<std::string> vToken = splitStringFunc(_properties.at(1), ' ');
@@ -258,7 +262,7 @@ void ModBusUIFormatHelper::setTargetFormat(const std::vector<std::string>& _prop
         m_format.mRightPadding = std::stod(vToken.at(ePadding::RIGHT_PADDING));
         break;
     }
-    case PropertyIndex::Type:
+    case ePropertyIndex::Type:
     {
         // Get component type form string
         m_format.mType = ModBusEnumDeclare::getInstance()->convertToComponentType(_properties.at(1));
@@ -269,7 +273,7 @@ void ModBusUIFormatHelper::setTargetFormat(const std::vector<std::string>& _prop
         }
         break;
     }
-    case PropertyIndex::Spacing:
+    case ePropertyIndex::Spacing:
     {
         m_format.mSpacing = QString::fromStdString(_properties.at(1));
         break;

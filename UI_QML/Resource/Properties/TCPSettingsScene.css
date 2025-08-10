@@ -48,7 +48,6 @@
     font-size: 18;
     font-style: normal;
     font-weight: 500;
-    content: TCP settings;
     text: TCP settings;
 }
 
@@ -81,7 +80,6 @@
     font-size: 16;
     font-style: normal;
     font-weight: 400;
-    content: IP Address;
     text: IP Address;
 }
 
@@ -111,7 +109,6 @@
     font-size: 16;
     font-style: normal;
     font-weight: 400;
-    content: Port;
     text: Port;
 }
 
@@ -129,7 +126,6 @@
     font-size: 16;
     font-style: normal;
     font-weight: 400;
-    content: SlaveID;
     text: SlaveID;
 }
 
@@ -172,7 +168,6 @@
     font-size: 16;
     font-style: normal;
     font-weight: 400;
-    content: Update mode;
     text: Update mode;
 }
 
@@ -274,7 +269,6 @@
     font-size: 18;
     font-style: normal;
     font-weight: 500;
-    content: Table result;
     text: Table result;
 }
 
