@@ -3,8 +3,8 @@ import QtQuick.Controls 2.9
 
 import "./Window"
 
-// MainWindow
-TCPWindow
+MainWindow
+// TCPWindow
 {
     id: root
     visible: true
