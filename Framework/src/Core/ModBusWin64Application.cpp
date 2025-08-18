@@ -19,6 +19,8 @@
 
 #include<ModBusUILoader.h>
 #include<ModBusUIFormatHelper.h>
+#include<APIs/Component/Interface/ModBusComponentBase.h>
+#include<APIs/Data/Interface/ModBusUIData.h>
 
 ModBusWin64Application::ModBusWin64Application(int _argc, char** _argv) :
     ModBusApplication(_argc, _argv)
@@ -212,6 +214,8 @@ void ModBusWin64Application::onRegisterContext()
 
     QString sErrorMsg = "Cannot create type in QML. Not allowed";
     qmlRegisterUncreatableType<ModBusUIFormatHelper>("ModBus.FormatHelper", 1, 0, "ModBusUIFormatHelper", sErrorMsg);
+    qmlRegisterType<ModBusComponentBase*>("ModBus.Models", 1, 0, "ModBusComponentBase");
+    qmlRegisterType<ModBusUIData*>("ModBus.Models", 1, 0, "ModBusUIData");
 
     /*
      * Register C++ class to be used in QML
