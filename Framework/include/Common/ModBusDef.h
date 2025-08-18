@@ -124,8 +124,10 @@ enum eState
 
 enum class ecHelperType
 {
-    Format = 0,
-    MAX
+    HelperType_Start = 0,
+    Format,
+    Data,
+    HelperType_End
 };
 
 /*---------------------------------------------------------*/
@@ -197,6 +199,34 @@ enum MOD_ERROR
 {
 	E_ERROR = -1,
 	E_OK	= 0
+};
+
+enum class ecComponentId
+{
+    None = -1,
+    /*-----------------*/
+    MainWindow_MainScene,
+    /*-----------------*/
+    DeviceWindow_TCPScene,
+    DeviceWindow_SerialScene,
+    /*-----------------*/
+    MAX = DWORD_MAX
+};
+
+enum class ecDID
+{
+    None = -1,
+    /*-----------------*/
+    MainScene_StartDID,
+    MainScene_EndDID,
+    /*-----------------*/
+    TCPScene_StartDID,
+    TCPScene_EndDID,
+    /*-----------------*/
+    SerialScene_StartDID,
+    SerialScene_EndDID,
+    /*-----------------*/
+    MAX = DWORD_MAX
 };
 /*---------------------------------------------------------*/
 
