@@ -1,6 +1,7 @@
 #pragma once
 #include<Core/pch.h>
 #include<Common/ModBusDef.h>
+#include <Common/ModBusLoggerDef.h>
 
 
 enum class ecDID;
@@ -31,12 +32,13 @@ public:
     virtual void setData(const int &_dataId, const QVariant &_value)
     {
         ecDID did = static_cast<ecDID>(_dataId);
-        if (did <= ecDID::None || did >= ecDID::MAX)
+        if(did <= m_startDID || did >= m_endDID)
         {
+            MODBUSLOG_ERROR ("Failed to set data!");
             return;
         }
 
-        if(m_setDataFuncMap[did] != nullptr)
+        if((m_setDataFuncMap.find(did) != m_setDataFuncMap.end()) && (m_setDataFuncMap[did] != nullptr))
         {
             m_setDataFuncMap[did](_value);
         }
@@ -45,18 +47,22 @@ public:
     virtual QVariant getData(const int& _dataType, const int& _dataId)
     {
         ecDID did = static_cast<ecDID>(_dataId);
-        if (did <= ecDID::None || did >= ecDID::MAX)
+        if(did <= m_startDID || did >= m_endDID)
         {
-            return 0;
+            MODBUSLOG_ERROR ("Failed to get data!");
+            return QVariant();
         }
 
-        if(m_setDataFuncMap[did] != nullptr)
+        if((m_setDataFuncMap.find(did) != m_setDataFuncMap.end()) && (m_setDataFuncMap[did] != nullptr))
         {
             return m_getDataFuncMap[did]();
         }
     }
 
-private:
+protected:
+    ecDID m_startDID;
+    ecDID m_endDID;
+
     std::unordered_map<ecDID, callbackFuncSet> m_setDataFuncMap;
     std::unordered_map<ecDID, callbackFuncGet> m_getDataFuncMap;
 };

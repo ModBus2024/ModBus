@@ -126,7 +126,6 @@ enum class ecHelperType
 {
     HelperType_Start = 0,
     Format,
-    Data,
     HelperType_End
 };
 
@@ -200,16 +199,6 @@ enum class ecComponentId
 enum class ecDID
 {
     None = -1,
-    /*-----------------*/
-    MainScene_StartDID,
-    MainScene_EndDID,
-    /*-----------------*/
-    TCPScene_StartDID,
-    TCPScene_EndDID,
-    /*-----------------*/
-    SerialScene_StartDID,
-    SerialScene_EndDID,
-    /*-----------------*/
     MAX = DWORD_MAX
 };
 /*---------------------------------------------------------*/
