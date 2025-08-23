@@ -1,10 +1,7 @@
 #pragma once
 #include<Core/pch.h>
 #include<Common/ModBusDef.h>
-#include <Common/ModBusLoggerDef.h>
 
-
-enum class ecDID;
 using callbackFuncSet = std::function<void(const QVariant&)>;
 using callbackFuncGet = std::function<QVariant()>;
 class ModBusUIData : public QObject
@@ -12,7 +9,8 @@ class ModBusUIData : public QObject
     Q_OBJECT
 
 public:
-    ModBusUIData()
+    ModBusUIData(const ecComponentId& _parentId)
+        : m_parentId(_parentId)
     {
 
     }
@@ -29,39 +27,13 @@ public:
     virtual void onUpdate() = 0;
     virtual void onFinalize() = 0;
 
-    virtual void setData(const int &_dataId, const QVariant &_value)
-    {
-        ecDID did = static_cast<ecDID>(_dataId);
-        if(did <= m_startDID || did >= m_endDID)
-        {
-            MODBUSLOG_ERROR ("Failed to set data!");
-            return;
-        }
-
-        if((m_setDataFuncMap.find(did) != m_setDataFuncMap.end()) && (m_setDataFuncMap[did] != nullptr))
-        {
-            m_setDataFuncMap[did](_value);
-        }
-    }
-
-    virtual QVariant getData(const int& _dataType, const int& _dataId)
-    {
-        ecDID did = static_cast<ecDID>(_dataId);
-        if(did <= m_startDID || did >= m_endDID)
-        {
-            MODBUSLOG_ERROR ("Failed to get data!");
-            return QVariant();
-        }
-
-        if((m_setDataFuncMap.find(did) != m_setDataFuncMap.end()) && (m_setDataFuncMap[did] != nullptr))
-        {
-            return m_getDataFuncMap[did]();
-        }
-    }
+    virtual void setData(const int &, const QVariant &);
+    virtual QVariant getData(const int&, const int& _dataSubId=DWORD_MAX);
 
 protected:
     ecDID m_startDID;
     ecDID m_endDID;
+    ecComponentId m_parentId;
 
     std::unordered_map<ecDID, callbackFuncSet> m_setDataFuncMap;
     std::unordered_map<ecDID, callbackFuncGet> m_getDataFuncMap;

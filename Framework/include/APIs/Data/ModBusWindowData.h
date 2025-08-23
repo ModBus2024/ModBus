@@ -6,7 +6,7 @@ class ModBusWindowData : public ModBusUIData
     Q_OBJECT
 
 public:
-    ModBusWindowData();
+    ModBusWindowData(const ecComponentId&);
     virtual ~ModBusWindowData() = default;
 
     virtual bool onInitialize(const int&, const int&) override;

@@ -1,8 +1,8 @@
 #include<APIs/Data/ModBusWindowData.h>
 
-ModBusWindowData::ModBusWindowData()
+ModBusWindowData::ModBusWindowData(const ecComponentId& _parentId)
+    : ModBusUIData(_parentId)
 {
-
 }
 
 bool ModBusWindowData::onInitialize(const int& _startDID, const int& _endDID)

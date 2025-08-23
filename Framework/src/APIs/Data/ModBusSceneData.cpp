@@ -1,6 +1,7 @@
 #include<APIs/Data/ModBusSceneData.h>
 
-ModBusSceneData::ModBusSceneData()
+ModBusSceneData::ModBusSceneData(const ecComponentId& _parentId)
+    : ModBusUIData(_parentId)
 {
 
 }
