@@ -17,6 +17,7 @@
 #include<fstream>
 #include<math.h>
 #include<regex>
+#include<exception>
 
 // CXX container
 #include<vector>
