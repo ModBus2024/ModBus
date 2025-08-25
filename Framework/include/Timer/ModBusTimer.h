@@ -2,8 +2,7 @@
 #include <Core/pch.h>
 
 enum class ecModBusTimerId;
-template <typename R, typename... Args>
-using TIMEOUT_FUNC = std::function<R(Args...)>;
+using TIMEOUT_FUNC = std::function<void()>;
 #define MAX_RETRY 3
 
 /*
@@ -26,20 +25,120 @@ public:
     virtual ~ModBusTimer();
 
     ecModBusTimerId getTimerId();
+    void setCallBack(const TIMEOUT_FUNC&);                              // Set CallBack function
     void setInterval_milisec(const int&);
     void setInterval_sec(const int&);
     int interval_milisec();
     int interval_sec();
 
-    virtual bool isRunning();                                           // Check if ModBusTimer is running or not
-    virtual void start();                                               // Start ModBusTimer with configured interval
-    virtual void stop();                                                // Stop ModBusTimer -> Timer will start with the begining of interval
-    virtual void pause();                                               // Pause ModBusTimer -> Timer will start with remaining interval
-    virtual void resume();                                              // Resume ModBusTimer (Timer restart with remaining interval before paused)
-    virtual void refresh(const int& _delay=0, const int& _timeout=0);   // Refresh ModBusTimer with new delay/interval value
+    /*
+     * State Machine mechanism for ModBusTimer -> There are 3 States in total
+     * This is an inner class of ModBusTimer
+     * @State[STOPPED] Default state. In this state, timer will not running. If ModBusTimer restart from this state -> Internal Timer will be started after m_delay ammount
+     * @State[STARTED] Timer is running in this state
+     * @State[PAUSED] Timer is paused (temporary stop). Internal timer will start from remaining interval (Before paused) till timer expried
+    */
+    enum class ecTimerState
+    {
+        NONE = -1,
+        STOPPED,
+        STARTED,
+        PAUSED,
+        MAX
+    };
+
+    // Define State Map macro
+    using MODBUS_TIMER_STATE_MAP = std::unordered_map<ecTimerState, std::pair<std::string,std::function<ModBusTimer*(const ecTimerState&, ModBusTimer*)>>>;
+
+    // Declare STATE_MAP prototype
+    MODBUS_TIMER_STATE_MAP STATE_MAP;
+    class TimerState
+    {
+    public:
+        TimerState(const ecTimerState& _stateId=ecTimerState::NONE, ModBusTimer* _pParent=nullptr) :
+            m_stateId(_stateId),
+            m_pParent(_pParent) { m_stateName = STATE_MAP[m_stateId].first; }
+        virtual ~TimerState() = default;
+
+        MOD_FORCE_INLINE std::string getStateName() const;
+        MOD_FORCE_INLINE ecTimerState getStateId() const;
+
+        virtual bool isRunning() = 0;                                           // Check if ModBusTimer is running or not
+        virtual void start() = 0;                                               // Start Internal Timer with configured interval
+        virtual void stop() = 0;                                                // Stop ModBusTimer -> Internal Timer will start with the begining of interval
+        virtual void pause() = 0;                                               // Pause ModBusTimer
+        virtual void resume() = 0;                                              // Resume ModBusTimer (Internal Timer will start with remaining interval before paused)
+        virtual void refresh(const int& _delay=0, const int& _timeout=0) = 0;   // Refresh ModBusTimer with new delay/interval value
+
+    protected:
+        ModBusTimer* m_pParent;
+        ecTimerState m_stateId;
+        std::string m_stateName;
+    };
+
+    // STATRTED STATE
+    class TimerState_Started : public TimerState
+    {
+    public:
+        TimerState_Started(const ecTimerState& _stateId=ecTimerState::NONE, ModBusTimer* _pParent=nullptr) : TimerState(_stateId, _pParent) {}
+        virtual ~TimerState_Started() = default;
+        virtual bool isRunning() override;
+        virtual void start() override;
+        virtual void stop() override;
+        virtual void pause() override;
+        virtual void resume() override;
+        virtual void refresh(const int& _delay=0, const int& _timeout=0) override;
+    };
+
+    // STOPPED STATE
+    class TimerState_Stopped : public TimerState
+    {
+    public:
+        TimerState_Stopped(const ecTimerState& _stateId=ecTimerState::NONE, ModBusTimer* _pParent=nullptr) : TimerState(_stateId, _pParent) {}
+        virtual ~TimerState_Stopped() = default;
+        virtual bool isRunning() override;
+        virtual void start() override;
+        virtual void stop() override;
+        virtual void pause() override;
+        virtual void resume() override;
+        virtual void refresh(const int& _delay=0, const int& _timeout=0) override;
+    };
+
+    // PAUSED STATE
+    class TimerState_Paused : public TimerState
+    {
+    public:
+        TimerState_Paused(const ecTimerState& _stateId=ecTimerState::NONE, ModBusTimer* _pParent=nullptr) : TimerState(_stateId, _pParent) {}
+        virtual ~TimerState_Paused() = default;
+        virtual bool isRunning() override;
+        virtual void start() override;
+        virtual void stop() override;
+        virtual void pause() override;
+        virtual void resume() override;
+        virtual void refresh(const int& _delay=0, const int& _timeout=0) override;
+    };
+
+    MODBUS_TIMER_STATE_MAP STATE_MAP =
+    {
+        {ecTimerState::STOPPED, {"TIMERSTATE_STOPPED", std::bind(&[this](const ecTimerState& _id, ModBusTimer* _parent) -> ModBusTimer* {return new(std::nothrow) TimerState_Stopped(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}},
+        {ecTimerState::STARTED, {"TIMERSTATE_STARTED", std::bind(&[this](const ecTimerState& _id, ModBusTimer* _parent) -> ModBusTimer* {return new(std::nothrow) TimerState_Started(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}},
+        {ecTimerState::PAUSED, {"TIMERSTATE_PAUSED", std::bind(&[this](const ecTimerState& _id, ModBusTimer* _parent) -> ModBusTimer* {return new(std::nothrow) TimerState_Paused(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}},
+    };
+
+    // Get current StateId: Return pair of current: StateId & StateName
+    MOD_FORCE_INLINE std::pair<ecTimerState, std::string> getCurrentState() const;
+
+    /*--------------------------------------- END STATE ---------------------------------------*/
 
 protected:
-    virtual MOD_FORCE_INLINE void onConfigTimer();                      // Configure initialize values for internal timer and ModBusTimer (Called once insise constructor)
+    /*
+     * This method init values for internal timer and ModBusTimer (Called once insise constructor)
+     * @pram[in] N/A
+     * @param[out] <bool> result of onInit process
+     * @param[out] <std::string> Info/Warning/Error message during init process
+    */
+    virtual MOD_FORCE_INLINE std::pair<bool, std::string> onInitTimer();
+    virtual MOD_FORCE_INLINE void onCleanTimer();
 
     /*
      * ModBusTimer::onTimeout be mapped with QTimer::timeout signal through QObject::connect (Signal-Slot mechanism)
@@ -50,9 +149,7 @@ protected:
     /*
      * TIMEOUT_FUNC m_pCallBack function handle main ModBusApp logic when specified ModBusTimer expired
      * m_pCallBack only be executed in ModBusTimer::onTimeout()
-     * TIMEOUT_FUNC is a Function Pointer macro that pointed to any function with type (Generic Programming): template <typename R, typename... Args> std::function<R(Args...)>;
-     * @param[in] Type Args...: A list of arguments base on specifed binded function
-     * @param[out] Type R: This function return a various type include basic C++ type/void/User defined type.
+     * TIMEOUT_FUNC is a Function Pointer macro that pointed to any function with type: std::function<void()>;
     */
     TIMEOUT_FUNC m_pCallback{nullptr};
 
@@ -60,9 +157,12 @@ protected:
     // Internal timer (Qt Framework: QTimer)
     QTimer* m_pInternalTimer{nullptr};
     ecModBusTimerId m_timerId;
-    int m_interval;
-    int m_delay;
-    int m_remainInterval;
+    int m_interval;                     // InternalTimer's timeout interval value (milisecond)
+    int m_delay;                        // ModbusTimer's delay starting time (milisecond) (After this time, internal timer will be started)
+    int m_remainInterval;               // Internal timer's remaining time till expired (milisecond)
     bool m_bIsPaused{false};
     bool m_bIsStopped{false};
+
+    // States list
+    ModBusTimer* m_timerStates[ecTimerState::MAX];
 };

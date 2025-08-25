@@ -23,7 +23,8 @@ ModBusTimer::ModBusTimer(const int &_timerId, const TIMEOUT_FUNC &_pCallBack, co
 
     if (m_pInternalTimer && m_pCallback)
     {
-        onConfigTimer();
+        // Config Timer
+        this->onInitTimer();
     }
     else
     {
@@ -35,23 +36,48 @@ ModBusTimer::ModBusTimer(const int &_timerId, const TIMEOUT_FUNC &_pCallBack, co
 
 ModBusTimer::~ModBusTimer()
 {
-    MODBUSLOG_INFO("Destroying ModBusTimer - Id: %d - Free internal timer", static_cast<int>(m_timerId));
-    // Free internal timer memory
-    MOD_FREE_MEMORY(m_pInternalTimer)
+    this->onCleanTimer();
 }
 
-void ModBusTimer::onStart()
+std::pair<bool, std::string> ModBusTimer::onInitTimer()
 {
-    MODBUSLOG_INFO("Starting Timer -- Id: %d", static_cast<int>(m_timerId));
-}
+    MODBUSLOG_INFO("Init Timer -- Id: %d", static_cast<int>(m_timerId));
+    bool bRtn = true;
+    std::string msg = "Init ModBusTimer Successed!";
 
-void ModBusTimer::onConfigTimer()
-{
-    MODBUSLOG_INFO("Config Timer -- Id: %d", static_cast<int>(m_timerId));
     // Set timer interval
     this->setInterval_milisec(m_interval);
     // Binding CallBack with QTimer::timeout signal
     QObject::connect(m_pInternalTimer, &QTimer::timeout, this, &ModBusTimer::onTimeout);
+
+    // Init State
+    for (int i = ecTimerState::NONE + 1; i < ecTimerState::MAX; i++)
+    {
+        TimerState* pState = STATE_MAP[i].second(i, STATE_MAP[i].first, this);
+        if (pState)
+        {
+            MODBUSLOG_INFO("Create Success State: %s", pState->getStateName().c_str());
+            m_timerStates[i] = pState;
+        }
+        else
+        {
+            bRtn = false;
+            msg = "Failed to create TimerState: " + STATE_MAP[i].first;
+            break;
+        }
+    }
+
+    return [bRtn, msg];
+}
+
+void ModBusTimer::onCleanTimer()
+{
+    MODBUSLOG_INFO("Cleanning ModBusTimer - Id: %d - Free internal timer", static_cast<int>(m_timerId));
+    // Free internal timer memory
+    MOD_FREE_MEMORY(m_pInternalTimer)
+
+    // Free State Array
+    delete [] m_timerStates;
 }
 
 void ModBusTimer::onTimeout()
@@ -64,4 +90,11 @@ void ModBusTimer::onTimeout()
         m_pCallback();
     }
     else MODBUSLOG_ERROR("ModBusTimer -- Id: %d -- Callback pointer is NULL! Skipped handle callback!", static_cast<int>(m_timerId));
+}
+
+void ModBusTimer::start()
+{
+    MODBUSLOG_INFO("Starting Timer -- Id: %d -- Delay: %d -- Duration: %d", static_cast<int>(m_timerId), m_delay, m_interval);
+    // After delay time, start internal Timer
+    QTimer::singleShot(m_delay, m_pInternalTimer, &QTimer::start);
 }
