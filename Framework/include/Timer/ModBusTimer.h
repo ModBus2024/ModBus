@@ -24,13 +24,26 @@ public:
     ModBusTimer(const int& _timerId, const TIMEOUT_FUNC& _pCallBack, const int& _delay=0, const int& _timeout=0);
     virtual ~ModBusTimer();
 
-    ecModBusTimerId getTimerId();
-    void setCallBack(const TIMEOUT_FUNC&);                              // Set CallBack function
-    void setInterval_milisec(const int&);
-    void setInterval_sec(const int&);
-    int interval_milisec();
-    int interval_sec();
+    MOD_FORCE_INLINE ecModBusTimerId getTimerId();
+    MOD_FORCE_INLINE void setCallBack(const TIMEOUT_FUNC&);                              // Set CallBack function
+    MOD_FORCE_INLINE void setInterval_milisec(const int&);
+    MOD_FORCE_INLINE void setInterval_sec(const int&);
+    MOD_FORCE_INLINE int interval_milisec();
+    MOD_FORCE_INLINE int interval_sec();
+    MOD_FORCE_INLINE bool isRunning() const;
 
+    virtual void startTimer();
+    virtual void stopTimer();
+    virtual void pauseTimer();
+    virtual void resumeTimer();
+    virtual void refreshTimer(const int&, const int&);
+    virtual void restartTimer(const int&, const int&);
+    // Get current StateId: Return pair of current: StateId & StateName
+    MOD_FORCE_INLINE std::pair<int, std::string> getCurrentState() const;
+
+    /*--------------------------------------- BEGIN STATE REGION ---------------------------------------*/
+protected:
+#pragma region TimerState
     /*
      * State Machine mechanism for ModBusTimer -> There are 3 States in total
      * This is an inner class of ModBusTimer
@@ -55,15 +68,31 @@ public:
     class TimerState
     {
     public:
+        /*
+         * TimerState is interface of all State available in ModBusTimer, include: STARTED, STOPPED, PAUSED
+         * @param[in] _stateId (const ecTimerState&): Timer State Id -> Default is ecTimerState::NONE
+         * @param[in] _pParent (ModBusTimer*): Parent instance (ModBusTimer in this case)
+         * TimerState has 6 pure virtual methods that is specified action for each State, include:
+         *      + start <void>
+         *      + stop <void>
+         *      + pause <void>
+         *      + resume <void>
+         *      + refresh <void>
+         * TimerState will triggered runtimer assert when NULL _pParent is passed
+        */
         TimerState(const ecTimerState& _stateId=ecTimerState::NONE, ModBusTimer* _pParent=nullptr) :
             m_stateId(_stateId),
-            m_pParent(_pParent) { m_stateName = STATE_MAP[m_stateId].first; }
+            m_pParent(_pParent)
+        {
+            // Trigger runtime assert when m_pParent is NULL
+            MOD_ASSERT(m_pParent && "NULL Parent pointer passed into TimerState!!!! Abort!!");
+            m_stateName = STATE_MAP[m_stateId].first;
+        }
         virtual ~TimerState() = default;
 
         MOD_FORCE_INLINE std::string getStateName() const;
         MOD_FORCE_INLINE ecTimerState getStateId() const;
 
-        virtual bool isRunning() = 0;                                           // Check if ModBusTimer is running or not
         virtual void start() = 0;                                               // Start Internal Timer with configured interval
         virtual void stop() = 0;                                                // Stop ModBusTimer -> Internal Timer will start with the begining of interval
         virtual void pause() = 0;                                               // Pause ModBusTimer
@@ -82,7 +111,6 @@ public:
     public:
         TimerState_Started(const ecTimerState& _stateId=ecTimerState::NONE, ModBusTimer* _pParent=nullptr) : TimerState(_stateId, _pParent) {}
         virtual ~TimerState_Started() = default;
-        virtual bool isRunning() override;
         virtual void start() override;
         virtual void stop() override;
         virtual void pause() override;
@@ -96,7 +124,6 @@ public:
     public:
         TimerState_Stopped(const ecTimerState& _stateId=ecTimerState::NONE, ModBusTimer* _pParent=nullptr) : TimerState(_stateId, _pParent) {}
         virtual ~TimerState_Stopped() = default;
-        virtual bool isRunning() override;
         virtual void start() override;
         virtual void stop() override;
         virtual void pause() override;
@@ -110,7 +137,6 @@ public:
     public:
         TimerState_Paused(const ecTimerState& _stateId=ecTimerState::NONE, ModBusTimer* _pParent=nullptr) : TimerState(_stateId, _pParent) {}
         virtual ~TimerState_Paused() = default;
-        virtual bool isRunning() override;
         virtual void start() override;
         virtual void stop() override;
         virtual void pause() override;
@@ -125,10 +151,10 @@ public:
         {ecTimerState::PAUSED, {"TIMERSTATE_PAUSED", std::bind(&[this](const ecTimerState& _id, ModBusTimer* _parent) -> ModBusTimer* {return new(std::nothrow) TimerState_Paused(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}},
     };
 
-    // Get current StateId: Return pair of current: StateId & StateName
-    MOD_FORCE_INLINE std::pair<ecTimerState, std::string> getCurrentState() const;
+    MOD_FORCE_INLINE void changeState(const ecTimerState&);
+#pragma endregion // TimerState
 
-    /*--------------------------------------- END STATE ---------------------------------------*/
+    /*--------------------------------------- END STATE REGION ---------------------------------------*/
 
 protected:
     /*
@@ -165,4 +191,5 @@ protected:
 
     // States list
     ModBusTimer* m_timerStates[ecTimerState::MAX];
+    ecTimerState m_currentStateId{ecTimerState::NONE};
 };

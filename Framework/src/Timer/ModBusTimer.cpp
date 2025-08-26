@@ -92,6 +92,117 @@ void ModBusTimer::onTimeout()
     else MODBUSLOG_ERROR("ModBusTimer -- Id: %d -- Callback pointer is NULL! Skipped handle callback!", static_cast<int>(m_timerId));
 }
 
+void ModBusTimer::TimerState_Started::start()
+{
+    MODBUSLOG_INFO("Timer Id: %d - already running! Skipped!!", static_cast<int>(m_pParent->getTimerId()));
+}
+
+void ModBusTimer::TimerState_Started::stop()
+{
+    MODBUSLOG_INFO("Stop Timer Id: %d!", static_cast<int>(m_pParent->getTimerId()));
+    // Set stop flag to true
+    m_pParent->m_bIsStopped = true;
+    if (m_pParent->m_pInternalTimer)
+    {
+        // Stop Internal Timer
+        m_pParent->m_pInternalTimer->stop();
+        //  Request ModBusTimer change state to STOPPED
+        m_pParent->changeState(ecTimerState::STOPPED);
+    }
+    else MODBUSLOG_ERROR("Failed to Stop Timer! Internal Timer pointer is NULL!");
+}
+
+void ModBusTimer::TimerState_Started::pause()
+{
+    MODBUSLOG_INFO("Pause Timer Id: %d!", static_cast<int>(m_pParent->getTimerId()));
+    if (!m_pParent->m_pInternalTimer)
+    {
+        MODBUSLOG_ERROR("Failed to Pause Timer! Internal Timer pointer is NULL!");
+        return;
+    }
+
+    // Get remaining interval before stop Internal Timer
+    m_pParent->m_remainInterval = m_pParent->m_pInternalTimer->remainingTime();
+    // Stop Internal Timer
+    m_pParent->m_pInternalTimer->stop();
+    // Request ModBusTimer change State to PAUSED
+    m_pParent->changeState(ecTimerState::PAUSED);
+}
+
+void ModBusTimer::TimerState_Started::resume()
+{
+    MODBUSLOG_INFO("Timer Id: %d - already running! Skipped!!", static_cast<int>(m_pParent->getTimerId()));
+}
+
+void ModBusTimer::TimerState_Started::refresh(const int &_delay, const int &_timeout)
+{
+    MODBUSLOG_INFO("Refresh Timer Id: %d - Delay: %d - Duration: %d", static_cast<int>(m_pParent->getTimerId()), _delay, _timeout);
+    if (!m_pParent->m_pInternalTimer)
+    {
+        MODBUSLOG_ERROR("Failed to Refresh Timer! Internal Timer pointer is NULL!");
+        return;
+    }
+
+    // Stop Internal Timer
+    m_pParent->m_pInternalTimer->stop();
+    // Update duration value for internal timer
+    m_pParent->setInterval_milisec(_timeout);
+    // Update delay value for internal timer
+    m_pParent->m_delay = _delay;
+    // Request ModBusTimer change state to STOPPED
+    m_pParent->changeState(ecTimerState::STOPPED);
+}
+
+void ModBusTimer::TimerState_Stopped::start()
+{
+
+}
+
+void ModBusTimer::TimerState_Stopped::stop()
+{
+
+}
+
+void ModBusTimer::TimerState_Stopped::pause()
+{
+
+}
+
+void ModBusTimer::TimerState_Stopped::resume()
+{
+
+}
+
+void ModBusTimer::TimerState_Stopped::refresh(const int &_delay, const int &_timeout)
+{
+
+}
+
+void ModBusTimer::TimerState_Paused::start()
+{
+
+}
+
+void ModBusTimer::TimerState_Paused::stop()
+{
+
+}
+
+void ModBusTimer::TimerState_Paused::pause()
+{
+
+}
+
+void ModBusTimer::TimerState_Paused::resume()
+{
+
+}
+
+void ModBusTimer::TimerState_Paused::refresh(const int &_delay, const int &_timeout)
+{
+
+}
+
 void ModBusTimer::start()
 {
     MODBUSLOG_INFO("Starting Timer -- Id: %d -- Delay: %d -- Duration: %d", static_cast<int>(m_timerId), m_delay, m_interval);
