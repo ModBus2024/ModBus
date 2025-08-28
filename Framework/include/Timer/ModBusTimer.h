@@ -24,20 +24,20 @@ public:
     ModBusTimer(const int& _timerId, const TIMEOUT_FUNC& _pCallBack, const int& _delay=0, const int& _timeout=0);
     virtual ~ModBusTimer();
 
-    MOD_FORCE_INLINE ecModBusTimerId getTimerId();
-    MOD_FORCE_INLINE void setCallBack(const TIMEOUT_FUNC&);                              // Set CallBack function
+    MOD_FORCE_INLINE ecModBusTimerId getTimerId() const;
+    MOD_FORCE_INLINE void setCallBack(const TIMEOUT_FUNC&);    // Set CallBack function
     MOD_FORCE_INLINE void setInterval_milisec(const int&);
-    MOD_FORCE_INLINE void setInterval_sec(const int&);
-    MOD_FORCE_INLINE int interval_milisec();
-    MOD_FORCE_INLINE int interval_sec();
+    MOD_FORCE_INLINE void setInterval_sec(const double&);
+    MOD_FORCE_INLINE int interval_milisec() const;
+    MOD_FORCE_INLINE double interval_sec() const;
     MOD_FORCE_INLINE bool isRunning() const;
 
-    virtual void startTimer();
-    virtual void stopTimer();
-    virtual void pauseTimer();
-    virtual void resumeTimer();
-    virtual void refreshTimer(const int&, const int&);
-    virtual void restartTimer(const int&, const int&);
+    virtual void start();                                      // Start Internal Timer with configured interval
+    virtual void stop();                                       // Stop ModBusTimer -> Internal Timer will start with the begining of interval
+    virtual void pause();                                      // Pause ModBusTimer
+    virtual void resume();                                     // Resume ModBusTimer (Internal Timer will start with remaining interval before paused)
+    virtual void refresh(const int&, const int&);              // Refresh ModBusTimer with new delay/interval value (ModBusTimer will enter STOPPED state after refresh)
+    virtual void restart(const int&, const int&);              // Restart ModBusTimer with new delay/interval value (ModBusTimer will enter STARTED state after restart)
     // Get current StateId: Return pair of current: StateId & StateName
     MOD_FORCE_INLINE std::pair<int, std::string> getCurrentState() const;
 
@@ -93,6 +93,7 @@ protected:
         MOD_FORCE_INLINE std::string getStateName() const;
         MOD_FORCE_INLINE ecTimerState getStateId() const;
 
+        virtual void init() = 0;
         virtual void start() = 0;                                               // Start Internal Timer with configured interval
         virtual void stop() = 0;                                                // Stop ModBusTimer -> Internal Timer will start with the begining of interval
         virtual void pause() = 0;                                               // Pause ModBusTimer
@@ -111,6 +112,7 @@ protected:
     public:
         TimerState_Started(const ecTimerState& _stateId=ecTimerState::NONE, ModBusTimer* _pParent=nullptr) : TimerState(_stateId, _pParent) {}
         virtual ~TimerState_Started() = default;
+        virtual void init() override;
         virtual void start() override;
         virtual void stop() override;
         virtual void pause() override;
@@ -124,6 +126,7 @@ protected:
     public:
         TimerState_Stopped(const ecTimerState& _stateId=ecTimerState::NONE, ModBusTimer* _pParent=nullptr) : TimerState(_stateId, _pParent) {}
         virtual ~TimerState_Stopped() = default;
+        virtual void init() override;
         virtual void start() override;
         virtual void stop() override;
         virtual void pause() override;
@@ -137,6 +140,7 @@ protected:
     public:
         TimerState_Paused(const ecTimerState& _stateId=ecTimerState::NONE, ModBusTimer* _pParent=nullptr) : TimerState(_stateId, _pParent) {}
         virtual ~TimerState_Paused() = default;
+        virtual void init() override;
         virtual void start() override;
         virtual void stop() override;
         virtual void pause() override;
@@ -145,11 +149,11 @@ protected:
     };
 
     MODBUS_TIMER_STATE_MAP STATE_MAP =
-    {
-        {ecTimerState::STOPPED, {"TIMERSTATE_STOPPED", std::bind(&[this](const ecTimerState& _id, ModBusTimer* _parent) -> ModBusTimer* {return new(std::nothrow) TimerState_Stopped(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}},
-        {ecTimerState::STARTED, {"TIMERSTATE_STARTED", std::bind(&[this](const ecTimerState& _id, ModBusTimer* _parent) -> ModBusTimer* {return new(std::nothrow) TimerState_Started(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}},
-        {ecTimerState::PAUSED, {"TIMERSTATE_PAUSED", std::bind(&[this](const ecTimerState& _id, ModBusTimer* _parent) -> ModBusTimer* {return new(std::nothrow) TimerState_Paused(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}},
-    };
+        {
+         {ecTimerState::STOPPED, {"TIMERSTATE_STOPPED", std::bind(&[this](const ecTimerState& _id, ModBusTimer* _parent) -> ModBusTimer* {return new(std::nothrow) TimerState_Stopped(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}},
+         {ecTimerState::STARTED, {"TIMERSTATE_STARTED", std::bind(&[this](const ecTimerState& _id, ModBusTimer* _parent) -> ModBusTimer* {return new(std::nothrow) TimerState_Started(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}},
+         {ecTimerState::PAUSED, {"TIMERSTATE_PAUSED", std::bind(&[this](const ecTimerState& _id, ModBusTimer* _parent) -> ModBusTimer* {return new(std::nothrow) TimerState_Paused(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}},
+         };
 
     MOD_FORCE_INLINE void changeState(const ecTimerState&);
 #pragma endregion // TimerState
@@ -165,13 +169,18 @@ protected:
     */
     virtual MOD_FORCE_INLINE std::pair<bool, std::string> onInitTimer();
     virtual MOD_FORCE_INLINE void onCleanTimer();
-
     /*
      * ModBusTimer::onTimeout be mapped with QTimer::timeout signal through QObject::connect (Signal-Slot mechanism)
      * Used as wrapper of Main CallBack (m_pCallBack) -> Each time Internal timer expired, this method will be called first -> main call back
     */
     virtual void onTimeout();
+    /*
+     * ModBusTimer::onStartDelayed call directly to internal timer start function after a Delay interval
+     * @pram[in] <const int&> _delay: Delay interval until onTimeout first execution (milisecond)
+    */
+    virtual void onStartDelayed(const int&);
 
+protected:
     /*
      * TIMEOUT_FUNC m_pCallBack function handle main ModBusApp logic when specified ModBusTimer expired
      * m_pCallBack only be executed in ModBusTimer::onTimeout()
@@ -179,7 +188,6 @@ protected:
     */
     TIMEOUT_FUNC m_pCallback{nullptr};
 
-protected:
     // Internal timer (Qt Framework: QTimer)
     QTimer* m_pInternalTimer{nullptr};
     ecModBusTimerId m_timerId;
