@@ -177,6 +177,13 @@ enum class ecServiceType
 	MAX
 };
 
+enum class ecModBusTimerId
+{
+    NONE = -1,
+    MODBUSTIMER_MAIN,
+    MAX
+};
+
 enum MOD_ERROR
 {
 	E_ERROR = -1,

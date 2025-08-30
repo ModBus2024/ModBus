@@ -2,8 +2,8 @@
 #include<Common/ModBusLoggerDef.h>
 
 ModBusTimer::ModBusTimer(const int &_timerId, const TIMEOUT_FUNC &_pCallBack, const int &_delay, const int &_timeout) :
-    m_timerId(_timerId),
-    m_pCallback(_pCallBack),
+    m_timerId(static_cast<ecModBusTimerId>(_timerId)),
+    m_pCallBack(_pCallBack),
     m_delay(_delay),
     m_interval(_timeout)
 {
@@ -21,7 +21,7 @@ ModBusTimer::ModBusTimer(const int &_timerId, const TIMEOUT_FUNC &_pCallBack, co
     }
     while(!m_pInternalTimer && (nRetryCount < MAX_RETRY));
 
-    if (m_pInternalTimer && m_pCallback)
+    if (m_pInternalTimer && m_pCallBack)
     {
         // Config Timer
         this->onInitTimer();
@@ -30,7 +30,7 @@ ModBusTimer::ModBusTimer(const int &_timerId, const TIMEOUT_FUNC &_pCallBack, co
     {
         MODBUSLOG_ERROR("Failed to allocate internal timer! Thrown Exception!");
         // Throw bad_alloc exception after 3 times failed to allocate internal timer
-        throw(std::bad_alloc);
+        throw std::bad_alloc();
     }
 }
 
@@ -53,7 +53,7 @@ void ModBusTimer::setCallBack(const TIMEOUT_FUNC& _callBack)
         return;
     }
 
-    if (_callBack != m_pCallback)
+    if (_callBack)
     {
         // Set new call back
         m_pCallBack = _callBack;
@@ -119,32 +119,84 @@ bool ModBusTimer::isRunning() const
 
 void ModBusTimer::start()
 {
+    TimerState* currentState = m_timerStates[static_cast<int>(m_currentStateId)];
+    if (!currentState)
+    {
+        MODBUSLOG_ERROR("Current Timer State is NULL or Invalid!!");
+        return;
+    }
 
+    // Call Current State's start method
+    currentState->start();
 }
 
 void ModBusTimer::stop()
 {
+    TimerState* currentState = m_timerStates[static_cast<int>(m_currentStateId)];
+    if (!currentState)
+    {
+        MODBUSLOG_ERROR("Current Timer State is NULL or Invalid!!");
+        return;
+    }
 
+    // Call Current State's stop method
+    currentState->stop();
 }
 
 void ModBusTimer::pause()
 {
+    TimerState* currentState = m_timerStates[static_cast<int>(m_currentStateId)];
+    if (!currentState)
+    {
+        MODBUSLOG_ERROR("Current Timer State is NULL or Invalid!!");
+        return;
+    }
 
+    // Call Current State's pause method
+    currentState->pause();
 }
 
 void ModBusTimer::resume()
 {
+    TimerState* currentState = m_timerStates[static_cast<int>(m_currentStateId)];
+    if (!currentState)
+    {
+        MODBUSLOG_ERROR("Current Timer State is NULL or Invalid!!");
+        return;
+    }
+
+    // Call Current State's resume method
+    currentState->resume();
 
 }
 
 void ModBusTimer::refresh(const int& _delay, const int& _timeout)
 {
+    TimerState* currentState = m_timerStates[static_cast<int>(m_currentStateId)];
+    if (!currentState)
+    {
+        MODBUSLOG_ERROR("Current Timer State is NULL or Invalid!!");
+        return;
+    }
 
+    // Call Current State's refresh method
+    currentState->refresh(_delay, _timeout);
 }
 
 void ModBusTimer::restart(const int& _delay, const int& _timeout)
 {
+    TimerState* currentState = m_timerStates[static_cast<int>(m_currentStateId)];
+    if (!currentState)
+    {
+        MODBUSLOG_ERROR("Current Timer State is NULL or Invalid!!");
+        return;
+    }
 
+    // Refresh Internal Timer with new Delay & Duration value
+    currentState->refresh(_delay, _timeout);
+
+    // Start Internal Timer after refresh
+    currentState->start();
 }
 
 std::pair<int, std::string> ModBusTimer::getCurrentState() const
@@ -155,7 +207,30 @@ std::pair<int, std::string> ModBusTimer::getCurrentState() const
 
     MODBUSLOG_INFO("ModBusTimer Id: %d -- Current State Id: %d -- State: %s", static_cast<int>(m_timerId), static_cast<int>(m_currentStateId), stateName.c_str());
 
-    return [currentState, stateName];
+    return {currentState, stateName};
+}
+
+void ModBusTimer::changeState(const ecTimerState& _nextStateId)
+{
+    MODBUSLOG_INFO("Change Timer (Id: %d) State from %s to %s!", static_cast<int>(m_timerId), STATE_MAP[m_currentStateId].first.c_str(), STATE_MAP[_nextStateId].first.c_str());
+
+    if ((_nextStateId == ecTimerState::NONE) || (_nextStateId == ecTimerState::MAX))
+    {
+        MODBUSLOG_ERROR("Failed to change Timer (Id: %d) State! Invalid next StateId!", static_cast<int>(m_timerId));
+        return;
+    }
+
+    TimerState* nextState = m_timerStates[static_cast<int>(_nextStateId)];
+    if (!nextState)
+    {
+        MODBUSLOG_ERROR("Failed to change Timer (Id: %d) State! Next State is NULL or Invalid!", static_cast<int>(m_timerId));
+        return;
+    }
+
+    // Init new State
+    nextState->init();
+    // Update current state Id
+    m_currentStateId = _nextStateId;
 }
 
 std::pair<bool, std::string> ModBusTimer::onInitTimer()
@@ -170,9 +245,9 @@ std::pair<bool, std::string> ModBusTimer::onInitTimer()
     QObject::connect(m_pInternalTimer, &QTimer::timeout, this, &ModBusTimer::onTimeout);
 
     // Init State
-    for (int i = ecTimerState::NONE + 1; i < ecTimerState::MAX; i++)
+    for (int i = static_cast<int>(ecTimerState::NONE) + 1; i < static_cast<int>(ecTimerState::MAX); i++)
     {
-        TimerState* pState = STATE_MAP[i].second(i, STATE_MAP[i].first, this);
+        TimerState* pState = STATE_MAP[static_cast<ecTimerState>(i)].second(static_cast<ecTimerState>(i), this);
         if (pState)
         {
             MODBUSLOG_INFO("Create Success State: %s", pState->getStateName().c_str());
@@ -181,12 +256,12 @@ std::pair<bool, std::string> ModBusTimer::onInitTimer()
         else
         {
             bRtn = false;
-            msg = "Failed to create TimerState: " + STATE_MAP[i].first;
+            msg = "Failed to create TimerState: " + STATE_MAP[static_cast<ecTimerState>(i)].first;
             break;
         }
     }
 
-    return [bRtn, msg];
+    return {bRtn, msg};
 }
 
 void ModBusTimer::onCleanTimer()
@@ -202,11 +277,11 @@ void ModBusTimer::onCleanTimer()
 void ModBusTimer::onTimeout()
 {
     MODBUSLOG_INFO("ModBusTimer -- Id: %d EXPIRED!", static_cast<int>(m_timerId));
-    if (m_pCallback)
+    if (m_pCallBack)
     {
         MODBUSLOG_INFO("ModBusTimer -- Id: %d -- Run CallBack", static_cast<int>(m_timerId));
         // Run timed out callback
-        m_pCallback();
+        m_pCallBack();
     }
     else MODBUSLOG_ERROR("ModBusTimer -- Id: %d -- Callback pointer is NULL! Skipped handle callback!", static_cast<int>(m_timerId));
 }
@@ -237,15 +312,36 @@ void ModBusTimer::onStartDelayed(const int& _delay)
     }
 }
 
+std::string ModBusTimer::TimerState::getStateName() const
+{
+    return m_stateName;
+}
+
+ModBusTimer::ecTimerState ModBusTimer::TimerState::getStateId() const
+{
+    return m_stateId;
+}
+
 void ModBusTimer::TimerState_Started::init()
 {
-    MODBUSLOG_INFO("Init TimerState Id: %d -- Name: %s", static_cast<int>(m_stateId), STATE_MAP[m_stateId].first.c_str());
+    MODBUSLOG_INFO("Init TimerState Id: %d -- Name: %s", static_cast<int>(m_stateId), m_pParent->STATE_MAP[m_stateId].first.c_str());
     if (!m_pParent->m_pInternalTimer)
     {
         MODBUSLOG_ERROR("Failed to Init TimerState! Internal Timer pointer is NULL!");
         return;
     }
 
+    /*
+     * Calculate delay interval base on previous state
+     * If previous state is PAUSED -> Re-Start Timer after Remaining interval
+     * If previous state is STOPPED -> Re-Start Timer after Delay interval
+    */
+    int delayInterval = (m_pParent->m_bIsPaused) ? m_pParent->m_remainInterval : m_pParent->m_delay;
+
+    // Start Internal Timer after delay interval
+    m_pParent->onStartDelayed(delayInterval);
+
+    // Update State's attributes
     m_pParent->m_bIsPaused = false;
     m_pParent->m_bIsStopped = false;
 }
@@ -260,8 +356,6 @@ void ModBusTimer::TimerState_Started::stop()
     MODBUSLOG_INFO("Stop Timer Id: %d!", static_cast<int>(m_pParent->getTimerId()));
     if (m_pParent->m_pInternalTimer)
     {
-        // Stop Internal Timer
-        m_pParent->m_pInternalTimer->stop();
         //  Request ModBusTimer change state to STOPPED
         m_pParent->changeState(ecTimerState::STOPPED);
     }
@@ -276,11 +370,9 @@ void ModBusTimer::TimerState_Started::pause()
         return;
     }
 
-    // Get remaining interval before stop Internal Timer
+    // Update remaining interval before stop Internal Timer
     m_pParent->m_remainInterval = m_pParent->m_pInternalTimer->remainingTime();
     MODBUSLOG_INFO("Pause Timer Id: %d -- Remaining time till next timeout: %d", static_cast<int>(m_pParent->getTimerId()), m_pParent->m_remainInterval);
-    // Stop Internal Timer
-    m_pParent->m_pInternalTimer->stop();
     // Request ModBusTimer change State to PAUSED
     m_pParent->changeState(ecTimerState::PAUSED);
 }
@@ -299,10 +391,8 @@ void ModBusTimer::TimerState_Started::refresh(const int &_delay, const int &_tim
         return;
     }
 
-    // Stop Internal Timer
-    m_pParent->m_pInternalTimer->stop();
-    // Update duration value for internal timer
-    m_pParent->setInterval_milisec(_timeout);
+    // Update duration interval
+    m_pParent->m_interval = _timeout;
     // Update delay value for internal timer
     m_pParent->m_delay = _delay;
     // Request ModBusTimer change state to STOPPED
@@ -311,13 +401,21 @@ void ModBusTimer::TimerState_Started::refresh(const int &_delay, const int &_tim
 
 void ModBusTimer::TimerState_Stopped::init()
 {
-    MODBUSLOG_INFO("Init TimerState Id: %d -- Name: %s", static_cast<int>(m_stateId), STATE_MAP[m_stateId].first.c_str());
+    MODBUSLOG_INFO("Init TimerState Id: %d -- Name: %s", static_cast<int>(m_stateId), m_pParent->STATE_MAP[m_stateId].first.c_str());
     if (!m_pParent->m_pInternalTimer)
     {
         MODBUSLOG_ERROR("Failed to Init TimerState! Internal Timer pointer is NULL!");
         return;
     }
 
+    if (!m_pParent->m_bIsPaused)
+    {
+        // Stop Internal Timer if previous state is STARTED
+        m_pParent->m_pInternalTimer->stop();
+    }
+    // Update duration value for internal timer
+    m_pParent->setInterval_milisec(m_pParent->m_interval);
+    // Update State's attribute
     m_pParent->m_bIsPaused = false;
     m_pParent->m_bIsStopped = true;
 }
@@ -330,9 +428,6 @@ void ModBusTimer::TimerState_Stopped::start()
         MODBUSLOG_ERROR("Failed to Start Timer! Internal Timer pointer is NULL!");
         return;
     }
-
-    // Start ModBusTimer's internal timer after m_delay interval
-    m_pParent->onStartDelayed(m_pParent->m_delay);
 
     // Change ModBusTimerState to STARED
     m_pParent->changeState(ecTimerState::STARTED);
@@ -370,13 +465,15 @@ void ModBusTimer::TimerState_Stopped::refresh(const int &_delay, const int &_tim
 
 void ModBusTimer::TimerState_Paused::init()
 {
-    MODBUSLOG_INFO("Init TimerState Id: %d -- Name: %s", static_cast<int>(m_stateId), STATE_MAP[m_stateId].first.c_str());
+    MODBUSLOG_INFO("Init TimerState Id: %d -- Name: %s", static_cast<int>(m_stateId), m_pParent->STATE_MAP[m_stateId].first.c_str());
     if (!m_pParent->m_pInternalTimer)
     {
         MODBUSLOG_ERROR("Failed to Init TimerState! Internal Timer pointer is NULL!");
         return;
     }
 
+    // Stop Internal Timer
+    m_pParent->m_pInternalTimer->stop();
     m_pParent->m_bIsPaused = true;
     m_pParent->m_bIsStopped = false;
 }
@@ -406,8 +503,6 @@ void ModBusTimer::TimerState_Paused::resume()
 
     // Get remaining interval before stop Internal Timer
     MODBUSLOG_INFO("Resume Timer Id: %d -- Remaining time till next timeout: %d", static_cast<int>(m_pParent->getTimerId()), m_pParent->m_remainInterval);
-    // Start Internal Timer after remaining interval
-    m_pParent->onStartDelayed(m_pParent->m_remainInterval);
     // Request ModBusTimer change State to STARTED
     m_pParent->changeState(ecTimerState::STARTED);
 }

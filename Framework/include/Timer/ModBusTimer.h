@@ -61,10 +61,19 @@ protected:
     };
 
     // Define State Map macro
-    using MODBUS_TIMER_STATE_MAP = std::unordered_map<ecTimerState, std::pair<std::string,std::function<ModBusTimer*(const ecTimerState&, ModBusTimer*)>>>;
+    class TimerState;
+    class TimerState_Started;
+    class TimerState_Stopped;
+    class TimerState_Paused;
+    using MODBUS_TIMER_STATE_MAP = std::unordered_map<ecTimerState, std::pair<std::string,std::function<TimerState*(const ecTimerState&, ModBusTimer*)>>>;
 
-    // Declare STATE_MAP prototype
-    MODBUS_TIMER_STATE_MAP STATE_MAP;
+    MODBUS_TIMER_STATE_MAP STATE_MAP =
+        {
+            {ecTimerState::STOPPED, {"TIMERSTATE_STOPPED", std::bind([this](const ecTimerState& _id, ModBusTimer* _parent) {return new(std::nothrow) TimerState_Stopped(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}},
+            {ecTimerState::STARTED, {"TIMERSTATE_STARTED", std::bind([this](const ecTimerState& _id, ModBusTimer* _parent) {return new(std::nothrow) TimerState_Started(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}},
+            {ecTimerState::PAUSED, {"TIMERSTATE_PAUSED", std::bind([this](const ecTimerState& _id, ModBusTimer* _parent) {return new(std::nothrow) TimerState_Paused(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}}
+        };
+
     class TimerState
     {
     public:
@@ -86,7 +95,7 @@ protected:
         {
             // Trigger runtime assert when m_pParent is NULL
             MOD_ASSERT(m_pParent && "NULL Parent pointer passed into TimerState!!!! Abort!!");
-            m_stateName = STATE_MAP[m_stateId].first;
+            m_stateName = m_pParent->STATE_MAP[m_stateId].first;
         }
         virtual ~TimerState() = default;
 
@@ -148,13 +157,6 @@ protected:
         virtual void refresh(const int& _delay=0, const int& _timeout=0) override;
     };
 
-    MODBUS_TIMER_STATE_MAP STATE_MAP =
-        {
-         {ecTimerState::STOPPED, {"TIMERSTATE_STOPPED", std::bind(&[this](const ecTimerState& _id, ModBusTimer* _parent) -> ModBusTimer* {return new(std::nothrow) TimerState_Stopped(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}},
-         {ecTimerState::STARTED, {"TIMERSTATE_STARTED", std::bind(&[this](const ecTimerState& _id, ModBusTimer* _parent) -> ModBusTimer* {return new(std::nothrow) TimerState_Started(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}},
-         {ecTimerState::PAUSED, {"TIMERSTATE_PAUSED", std::bind(&[this](const ecTimerState& _id, ModBusTimer* _parent) -> ModBusTimer* {return new(std::nothrow) TimerState_Paused(_id, _parent);}, std::placeholders::_1, std::placeholders::_2)}},
-         };
-
     MOD_FORCE_INLINE void changeState(const ecTimerState&);
 #pragma endregion // TimerState
 
@@ -186,7 +188,7 @@ protected:
      * m_pCallBack only be executed in ModBusTimer::onTimeout()
      * TIMEOUT_FUNC is a Function Pointer macro that pointed to any function with type: std::function<void()>;
     */
-    TIMEOUT_FUNC m_pCallback{nullptr};
+    TIMEOUT_FUNC m_pCallBack{nullptr};
 
     // Internal timer (Qt Framework: QTimer)
     QTimer* m_pInternalTimer{nullptr};
@@ -198,6 +200,9 @@ protected:
     bool m_bIsStopped{false};
 
     // States list
-    ModBusTimer* m_timerStates[ecTimerState::MAX];
+    TimerState* m_timerStates[static_cast<int>(ecTimerState::MAX)];
     ecTimerState m_currentStateId{ecTimerState::NONE};
+
+    // Mutex protect ChangeState process
+    std::mutex m_changeStateLock;
 };
