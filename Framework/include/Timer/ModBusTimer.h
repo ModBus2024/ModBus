@@ -16,6 +16,8 @@ public:
     /*
      * This is ModBusTime constructor
      * [Exception] ModBusTimer will throw std::bad_alloc after 3 times failure when allocate (Dynamically) internal timer
+     * [Exception] ModBusTimer will throw std::string if ModBusTimer init failed (ModBusTimer::onInitTimer return error)
+     * -------------------------------------------------------------------------------------------------------------------------------------------
      * @param[in] <const int&> _timerId: ModBusTimer Id (Unique) for each ModBusTimer existed in ModBus Project
      * @param[in] <const TIMEOUT_FUNC&> _pCallBack: CallBack function that will be executed after signal QTimer::timeout be fired (Internal Timer)
      * @param[in] <const int&> _delay: ModBusTimer will auto start after _delay time (Default is 0) (Miliseconds)

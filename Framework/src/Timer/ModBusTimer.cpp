@@ -1,5 +1,6 @@
 #include<Timer/ModBusTimer.h>
 #include<Common/ModBusLoggerDef.h>
+#include<Common/ModBusDef.h>
 
 ModBusTimer::ModBusTimer(const int &_timerId, const TIMEOUT_FUNC &_pCallBack, const int &_delay, const int &_timeout) :
     m_timerId(static_cast<ecModBusTimerId>(_timerId)),
@@ -24,7 +25,13 @@ ModBusTimer::ModBusTimer(const int &_timerId, const TIMEOUT_FUNC &_pCallBack, co
     if (m_pInternalTimer && m_pCallBack)
     {
         // Config Timer
-        this->onInitTimer();
+        auto [initStatus, initMsg] = this->onInitTimer();
+        if (!initStatus)
+        {
+            MODBUSLOG_ERROR("Failed to Init ModBusTimer! Error Message: %s", initMsg.c_str());
+            // Throw error message
+            throw initMsg;
+        }
     }
     else
     {
@@ -239,8 +246,6 @@ std::pair<bool, std::string> ModBusTimer::onInitTimer()
     bool bRtn = true;
     std::string msg = "Init ModBusTimer Successed!";
 
-    // Set timer interval
-    this->setInterval_milisec(m_interval);
     // Binding CallBack with QTimer::timeout signal
     QObject::connect(m_pInternalTimer, &QTimer::timeout, this, &ModBusTimer::onTimeout);
 
@@ -261,6 +266,12 @@ std::pair<bool, std::string> ModBusTimer::onInitTimer()
         }
     }
 
+    // Set default stateId = STOPPED
+    m_currentStateId = ecTimerState::STOPPED;
+
+    // Change + Init default state
+    changeState(m_currentStateId);
+
     return {bRtn, msg};
 }
 
@@ -276,10 +287,9 @@ void ModBusTimer::onCleanTimer()
 
 void ModBusTimer::onTimeout()
 {
-    MODBUSLOG_INFO("ModBusTimer -- Id: %d EXPIRED!", static_cast<int>(m_timerId));
+    if (m_timerId != ecModBusTimerId::MODBUSTIMER_MAIN) MODBUSLOG_INFO("ModBusTimer -- Id: %d EXPIRED!", static_cast<int>(m_timerId));
     if (m_pCallBack)
     {
-        MODBUSLOG_INFO("ModBusTimer -- Id: %d -- Run CallBack", static_cast<int>(m_timerId));
         // Run timed out callback
         m_pCallBack();
     }
@@ -338,12 +348,12 @@ void ModBusTimer::TimerState_Started::init()
     */
     int delayInterval = (m_pParent->m_bIsPaused) ? m_pParent->m_remainInterval : m_pParent->m_delay;
 
-    // Start Internal Timer after delay interval
-    m_pParent->onStartDelayed(delayInterval);
-
     // Update State's attributes
     m_pParent->m_bIsPaused = false;
     m_pParent->m_bIsStopped = false;
+
+    // Start Internal Timer after delay interval
+    m_pParent->onStartDelayed(delayInterval);
 }
 
 void ModBusTimer::TimerState_Started::start()
@@ -413,11 +423,13 @@ void ModBusTimer::TimerState_Stopped::init()
         // Stop Internal Timer if previous state is STARTED
         m_pParent->m_pInternalTimer->stop();
     }
-    // Update duration value for internal timer
-    m_pParent->setInterval_milisec(m_pParent->m_interval);
+
     // Update State's attribute
     m_pParent->m_bIsPaused = false;
     m_pParent->m_bIsStopped = true;
+
+    // Update duration value for internal timer
+    m_pParent->setInterval_milisec(m_pParent->m_interval);
 }
 
 void ModBusTimer::TimerState_Stopped::start()
