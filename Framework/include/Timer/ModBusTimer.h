@@ -6,9 +6,21 @@ using TIMEOUT_FUNC = std::function<void()>;
 #define MAX_RETRY 3
 
 /*
-* ModBusTimer is a ModBus Application's specified Timer.
-* Each ModBusTimer contain a QTimer (That have all feature of QTimer) + Specified feature related to ModBus Application
-*/
+ * ModBusTimer
+ * -----------
+ * A Modbus-specific timer wrapper used within the Modbus application.
+ *
+ * Responsibilities:
+ *  - Encapsulates a QTimer instance, exposing all standard QTimer functionality.
+ *  - Adds Modbus-related extensions (e.g., protocol timeouts, inter-frame delays,
+ *    retry scheduling, etc.).
+ *  - Provides a higher-level API tailored for Modbus use cases while reusing
+ *    Qt’s event-driven timer mechanism.
+ *
+ * Design notes:
+ *  - Inherits from QObject to integrate with Qt’s signal/slot system.
+ *  - Serves as the building block managed by ModBusTimerMonitor.
+ */
 class MOD_API ModBusTimer : public QObject
 {
     Q_OBJECT
@@ -18,12 +30,12 @@ public:
      * [Exception] ModBusTimer will throw std::bad_alloc after 3 times failure when allocate (Dynamically) internal timer
      * [Exception] ModBusTimer will throw std::string if ModBusTimer init failed (ModBusTimer::onInitTimer return error)
      * -------------------------------------------------------------------------------------------------------------------------------------------
-     * @param[in] <const int&> _timerId: ModBusTimer Id (Unique) for each ModBusTimer existed in ModBus Project
+     * @param[in] <const ecModBusTimerId&> _timerId: ModBusTimer Id (Unique) for each ModBusTimer existed in ModBus Project
      * @param[in] <const TIMEOUT_FUNC&> _pCallBack: CallBack function that will be executed after signal QTimer::timeout be fired (Internal Timer)
      * @param[in] <const int&> _delay: ModBusTimer will auto start after _delay time (Default is 0) (Miliseconds)
      * @param[in] <const int&> _timeout: ModBusTimer timeout value (Default is 0) (Miliseconds)
     */
-    ModBusTimer(const int& _timerId, const TIMEOUT_FUNC& _pCallBack, const int& _delay=0, const int& _timeout=0);
+    ModBusTimer(const ecModBusTimerId& _timerId, const TIMEOUT_FUNC& _pCallBack, const int& _delay=0, const int& _timeout=0);
     virtual ~ModBusTimer();
 
     MOD_FORCE_INLINE ecModBusTimerId getTimerId() const;

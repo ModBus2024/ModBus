@@ -2,8 +2,8 @@
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusDef.h>
 
-ModBusTimer::ModBusTimer(const int &_timerId, const TIMEOUT_FUNC &_pCallBack, const int &_delay, const int &_timeout) :
-    m_timerId(static_cast<ecModBusTimerId>(_timerId)),
+ModBusTimer::ModBusTimer(const ecModBusTimerId &_timerId, const TIMEOUT_FUNC &_pCallBack, const int &_delay, const int &_timeout) :
+    m_timerId(_timerId),
     m_pCallBack(_pCallBack),
     m_delay(_delay),
     m_interval(_timeout)
@@ -17,7 +17,7 @@ ModBusTimer::ModBusTimer(const int &_timerId, const TIMEOUT_FUNC &_pCallBack, co
     {
         MODBUSLOG_INFO("Allocate InternalTimer times: %d", ++nRetryCount);
         m_pInternalTimer = new(std::nothrow) QTimer();
-        // Slepp for 500ms before retry to allocate internal timer again (In case failure)
+        // Sleep for 500ms before retry to allocate internal timer again (In case failure)
         Sleep(500);
     }
     while(!m_pInternalTimer && (nRetryCount < MAX_RETRY));
@@ -28,7 +28,7 @@ ModBusTimer::ModBusTimer(const int &_timerId, const TIMEOUT_FUNC &_pCallBack, co
         auto [initStatus, initMsg] = this->onInitTimer();
         if (!initStatus)
         {
-            MODBUSLOG_ERROR("Failed to Init ModBusTimer! Error Message: %s", initMsg.c_str());
+            MODBUSLOG_ERROR("Failed to Init ModBusTimer! Thrown Error Message: %s", initMsg.c_str());
             // Throw error message
             throw initMsg;
         }
@@ -219,6 +219,7 @@ std::pair<int, std::string> ModBusTimer::getCurrentState() const
 
 void ModBusTimer::changeState(const ecTimerState& _nextStateId)
 {
+    std::lock_guard<std::mutex> lock(m_changeStateLock);
     MODBUSLOG_INFO("Change Timer (Id: %d) State from %s to %s!", static_cast<int>(m_timerId), STATE_MAP[m_currentStateId].first.c_str(), STATE_MAP[_nextStateId].first.c_str());
 
     if ((_nextStateId == ecTimerState::NONE) || (_nextStateId == ecTimerState::MAX))
