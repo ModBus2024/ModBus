@@ -45,7 +45,6 @@
 #include<QMainWindow>
 #include<QThread>
 #include<QDir>
-#include<QTimer>
 #include<QPainter>
 #include<QPen>
 #include<QFile>

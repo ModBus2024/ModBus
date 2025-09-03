@@ -2,6 +2,9 @@
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusDef.h>
 
+// Include Qt Framework QTimer in ModBusTimer internally -> Prevent another service can create QTimer by itself
+#include<QTimer>
+
 ModBusTimer::ModBusTimer(const ecModBusTimerId &_timerId, const TIMEOUT_FUNC &_pCallBack, const int &_delay, const int &_timeout) :
     m_timerId(_timerId),
     m_pCallBack(_pCallBack),

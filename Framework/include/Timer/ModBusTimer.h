@@ -2,6 +2,7 @@
 #include <Core/pch.h>
 
 enum class ecModBusTimerId;
+class QTimer;
 using TIMEOUT_FUNC = std::function<void()>;
 #define MAX_RETRY 3
 
