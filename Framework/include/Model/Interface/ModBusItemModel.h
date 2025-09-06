@@ -9,7 +9,11 @@ enum class ecModBusModelType;
 class ModBusItemModel
 {
 public:
-    ModBusItemModel(const std::string&);
+    ModBusItemModel(const std::string&)
+    {
+
+    }
+
     virtual ~ModBusItemModel() = default;
 
 public:

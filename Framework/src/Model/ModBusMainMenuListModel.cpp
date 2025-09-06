@@ -9,7 +9,7 @@ ModBusMainMenuListModel::ModBusMainMenuListModel()
 QVariant ModBusMainMenuListModel::data(const QModelIndex&, int) const
 {
     // Implemented later
-    return 0;
+    return QVariant();
 }
 
 bool ModBusMainMenuListModel::setData(const QModelIndex&, const QVariant&, int)
@@ -27,13 +27,13 @@ int ModBusMainMenuListModel::rowCount(const QModelIndex&) const
 QHash<int, QByteArray> ModBusMainMenuListModel::roleNames() const
 {
     // Implemented later
-    return {};
+    return QHash<int, QByteArray>();
 }
 
 QVariant ModBusMainMenuListModel::headerData(int, Qt::Orientation, int) const
 {
     // Implemented later
-    return 0;
+    return QVariant();
 }
 
 Qt::ItemFlags ModBusMainMenuListModel::flags(const QModelIndex&) const
@@ -51,7 +51,7 @@ bool ModBusMainMenuListModel::moveRows(const QModelIndex&, int, int, const QMode
 QMap<int, QVariant> ModBusMainMenuListModel::itemData(const QModelIndex&) const
 {
     // Implemented later
-    return {};
+    return QMap<int, QVariant>();
 }
 
 //Override ModBusItemModel
@@ -80,7 +80,7 @@ bool ModBusMainMenuListModel::setData(const std::string&, const int&)
 QVariant ModBusMainMenuListModel::getData(const std::string&, const int&)
 {
     // Implemented later
-    return 0;
+    return QVariant();
 }
 
 bool ModBusMainMenuListModel::addItem(IModBusItem*)

@@ -9,7 +9,7 @@ ModBusDeviceListModel::ModBusDeviceListModel()
 QVariant ModBusDeviceListModel::data(const QModelIndex&, int) const
 {
     // Implemented later
-    return 0;
+    return QVariant();
 }
 
 bool ModBusDeviceListModel::setData(const QModelIndex&, const QVariant&, int)
@@ -27,13 +27,13 @@ int ModBusDeviceListModel::rowCount(const QModelIndex&) const
 QHash<int, QByteArray> ModBusDeviceListModel::roleNames() const
 {
     // Implemented later
-    return {};
+    return QHash<int, QByteArray>();
 }
 
 QVariant ModBusDeviceListModel::headerData(int, Qt::Orientation, int) const
 {
     // Implemented later
-    return 0;
+    return QVariant();
 }
 
 Qt::ItemFlags ModBusDeviceListModel::flags(const QModelIndex&) const
@@ -51,7 +51,7 @@ bool ModBusDeviceListModel::moveRows(const QModelIndex&, int, int, const QModelI
 QMap<int, QVariant> ModBusDeviceListModel::itemData(const QModelIndex&) const
 {
     // Implemented later
-    return {};
+    return QMap<int, QVariant>();
 }
 
 //Override ModBusItemModel
@@ -80,7 +80,7 @@ bool ModBusDeviceListModel::setData(const std::string&, const int&)
 QVariant ModBusDeviceListModel::getData(const std::string&, const int&)
 {
     // Implemented later
-    return 0;
+    return QVariant();
 }
 
 bool ModBusDeviceListModel::addItem(IModBusItem*)

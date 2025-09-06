@@ -1,8 +1,8 @@
 #include <Model/ModBusListModel.h>
 
 ModBusListModel::ModBusListModel()
-    : ModBusItemModel{""},
-    QAbstractListModel{nullptr}
+    : QAbstractListModel{nullptr},
+    ModBusItemModel{""}
 {
     // Nothing to do at this time
 }
@@ -11,7 +11,7 @@ ModBusListModel::ModBusListModel()
 QVariant ModBusListModel::data(const QModelIndex&, int) const
 {
     // Implemented later
-    return 0;
+    return QVariant();
 }
 bool ModBusListModel::setData(const QModelIndex&, const QVariant&, int)
 {
@@ -27,7 +27,7 @@ int ModBusListModel::rowCount(const QModelIndex&) const
 QHash<int, QByteArray> ModBusListModel::roleNames() const
 {
     // Implemented later
-    return {};
+    return QHash<int, QByteArray>();
 }
 
 //Override ModBusItemModel
@@ -56,7 +56,7 @@ bool ModBusListModel::setData(const std::string&, const int&)
 QVariant ModBusListModel::getData(const std::string&, const int&)
 {
     // Implemented later
-    return 0;
+    return QVariant();
 }
 
 bool ModBusListModel::addItem(IModBusItem*)
