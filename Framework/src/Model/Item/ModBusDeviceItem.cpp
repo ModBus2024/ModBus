@@ -20,5 +20,5 @@ bool ModBusDeviceItem::setData(const int&, const QVariant&)
 QVariant ModBusDeviceItem::getData(const int&)
 {
     // Implemented later
-    return 0;
+    return QVariant();
 }

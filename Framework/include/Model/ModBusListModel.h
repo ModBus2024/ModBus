@@ -1,7 +1,7 @@
 #pragma once
 #include <Model/Interface/ModBusItemModel.h>
 
-class ModBusListModel : public ModBusItemModel, public QAbstractListModel
+class ModBusListModel : public QAbstractListModel, public ModBusItemModel
 {
     Q_OBJECT
 public:

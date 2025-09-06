@@ -32,7 +32,7 @@ bool ModBusTableModel::setData(const std::string&, const int&)
 QVariant ModBusTableModel::getData(const std::string&, const int&)
 {
     // Implemented later
-    return 0;
+    return QVariant();
 }
 
 bool ModBusTableModel::addItem(IModBusItem*)

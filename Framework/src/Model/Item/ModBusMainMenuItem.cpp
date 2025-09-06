@@ -20,5 +20,5 @@ bool ModBusMainMenuItem::setData(const int&, const QVariant&)
 QVariant ModBusMainMenuItem::getData(const int&)
 {
     // Implemented later
-    return 0;
+    return QVariant();
 }
