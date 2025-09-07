@@ -1,7 +1,9 @@
 #pragma once
 #include <Core/pch.h>
 
-enum class ecModBusTimerId;
+// Include Qt Framework QTimer in ModBusTimer internally -> Prevent another service can create QTimer by itself
+#include<QTimer>
+
 class QTimer;
 using TIMEOUT_FUNC = std::function<void()>;
 #define MAX_RETRY 3
@@ -22,7 +24,7 @@ using TIMEOUT_FUNC = std::function<void()>;
  *  - Inherits from QObject to integrate with Qt’s signal/slot system.
  *  - Serves as the building block managed by ModBusTimerMonitor.
  */
-class MOD_API ModBusTimer : public QObject
+class MOD_API ModBusTimer : public QTimer
 {
     Q_OBJECT
 public:
@@ -36,10 +38,10 @@ public:
      * @param[in] <const int&> _delay: ModBusTimer will auto start after _delay time (Default is 0) (Miliseconds)
      * @param[in] <const int&> _timeout: ModBusTimer timeout value (Default is 0) (Miliseconds)
     */
-    ModBusTimer(const ecModBusTimerId& _timerId, const TIMEOUT_FUNC& _pCallBack, const int& _delay=0, const int& _timeout=0);
+    ModBusTimer(const int32_t& _timerId, const TIMEOUT_FUNC& _pCallBack, const int& _delay=0, const int& _timeout=0);
     virtual ~ModBusTimer();
 
-    MOD_FORCE_INLINE ecModBusTimerId getTimerId() const;
+    MOD_FORCE_INLINE int32_t getTimerId() const;
     MOD_FORCE_INLINE void setCallBack(const TIMEOUT_FUNC&);    // Set CallBack function
     MOD_FORCE_INLINE void setInterval_milisec(const int&);
     MOD_FORCE_INLINE void setInterval_sec(const double&);
@@ -47,12 +49,12 @@ public:
     MOD_FORCE_INLINE double interval_sec() const;
     MOD_FORCE_INLINE bool isRunning() const;
 
-    virtual void start();                                      // Start Internal Timer with configured interval
-    virtual void stop();                                       // Stop ModBusTimer -> Internal Timer will start with the begining of interval
-    virtual void pause();                                      // Pause ModBusTimer
-    virtual void resume();                                     // Resume ModBusTimer (Internal Timer will start with remaining interval before paused)
-    virtual void refresh(const int&, const int&);              // Refresh ModBusTimer with new delay/interval value (ModBusTimer will enter STOPPED state after refresh)
-    virtual void restart(const int&, const int&);              // Restart ModBusTimer with new delay/interval value (ModBusTimer will enter STARTED state after restart)
+    virtual void startTimer();                                      // Start Internal Timer with configured interval
+    virtual void stopTimer();                                       // Stop ModBusTimer -> Internal Timer will start with the begining of interval
+    virtual void pauseTimer();                                      // Pause ModBusTimer
+    virtual void resumeTimer();                                     // Resume ModBusTimer (Internal Timer will start with remaining interval before paused)
+    virtual void refreshTimer(const int&, const int&);              // Refresh ModBusTimer with new delay/interval value (ModBusTimer will enter STOPPED state after refresh)
+    virtual void restartTimer(const int&, const int&);              // Restart ModBusTimer with new delay/interval value (ModBusTimer will enter STARTED state after restart)
     // Get current StateId: Return pair of current: StateId & StateName
     MOD_FORCE_INLINE std::pair<int, std::string> getCurrentState() const;
 
@@ -194,6 +196,7 @@ protected:
     /*
      * ModBusTimer::onStartDelayed call directly to internal timer start function after a Delay interval
      * @pram[in] <const int&> _delay: Delay interval until onTimeout first execution (milisecond)
+     * Execute when Signal ModBusTimer::triggerStartDelayed fired
     */
     virtual void onStartDelayed(const int&);
 
@@ -206,8 +209,7 @@ protected:
     TIMEOUT_FUNC m_pCallBack{nullptr};
 
     // Internal timer (Qt Framework: QTimer)
-    QTimer* m_pInternalTimer{nullptr};
-    ecModBusTimerId m_timerId;
+    int32_t m_timerId;
     int m_interval;                     // InternalTimer's timeout interval value (milisecond)
     int m_delay;                        // ModbusTimer's delay starting time (milisecond) (After this time, internal timer will be started)
     int m_remainInterval;               // Internal timer's remaining time till expired (milisecond)

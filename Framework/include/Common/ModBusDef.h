@@ -184,6 +184,15 @@ enum class ecModBusTimerId
     MAX
 };
 
+enum class ecModBusThreadId
+{
+	NONE = -1,
+	MODBUSTHREAD_BACKEND,
+	MODBUSTHREAD_TIMER,
+	MODBUSTHREAD_DELAYED_EVENT,
+	MAX
+};
+
 enum MOD_ERROR
 {
 	E_ERROR = -1,

@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include <Core/pch.h>
 #include <Timer/ModBusTimer.h>
 
@@ -23,9 +23,10 @@
  *  - Avoiding redundant code, and enforcing consistent timing behavior across the system.
  */
 enum class ecModBusTimerId;
-class ModBusTimer;
-class ModBusTimerMonitor
+enum class ecModBusThreadId;
+class ModBusTimerMonitor : public QObject
 {
+    Q_OBJECT
 public:
     virtual ~ModBusTimerMonitor();
     static ModBusTimerMonitor* getInstance();
@@ -37,9 +38,8 @@ public:
     MOD_FORCE_INLINE int32_t getActiveTempTimerCount() const;                                  // Get number of Temp-Timers are activating
 
     // Controlling functions
-    bool createTimer(const ecModBusTimerId&, const int&, const int&, const TIMEOUT_FUNC&);
-    bool createTempTimer(const uint32_t&);
-    void destroyTimer(const ecModBusTimerId&);
+    bool createTimer(const int32_t&, const int&, const int&, const TIMEOUT_FUNC&, const ecModBusThreadId&);
+    void destroyTimer(const int32_t&);
     void destroyAllTimer();
 
     /*
@@ -117,7 +117,7 @@ protected:
 
 private:
     /*
-     * m_pTimerThread/m_pBackendThread
+     * m_threads
      * -------------
      * These below threads run paralell and asyn with Main thread (Which QApplication live in)
      *
@@ -132,10 +132,9 @@ private:
      *  - m_backendThread is used for ModBus' event loop (Which run Modbus's Event Dispatching)
      *
      * Design notes:
-     *  - This thread just created as temporary to test, it will be created and handled by ModBusThreadMonitor later.
+     *  - This thread map just created as temporary to test, it will be created and handled by ModBusThreadMonitor later.
     */
-    QThread* m_pTimerThread{nullptr};
-    QThread* m_pBackendThread{nullptr};
+    std::unordered_map<ecModBusThreadId, QThread*> m_threads;
 
 private:
     ModBusTimerMonitor();
