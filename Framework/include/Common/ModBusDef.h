@@ -1,8 +1,8 @@
 #pragma once
 #include<Core/pch.h>
 
-#define MODBUS_FPS 85
-#define MODBUS_MAIN_DELAYTIME 1/MODBUS_FPS
+#define MODBUS_FPS 60.0
+#define MODBUS_MAIN_DELAYTIME (1/MODBUS_FPS)
 
 #define BYTE_MAX	0xFF
 #define WORD_MAX	0xFFFF
