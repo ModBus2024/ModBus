@@ -1,9 +1,12 @@
-#include <Monitor/ModBusTimerMonitor.h>
-#include <Timer/ModBusTimer.h>
+﻿#include <Monitor/ModBusTimerMonitor.h>
 #include <Common/ModBusDef.h>
 #include <Common/ModBusLoggerDef.h>
 
 ModBusTimerMonitor* ModBusTimerMonitor::m_pInstance = nullptr;
+bool operator<(ecModBusTimerId _a, ecModBusTimerId _b)
+{
+    return static_cast<int>(_a) < static_cast<int>(_b);
+}
 
 ModBusTimerMonitor* ModBusTimerMonitor::getInstance()
 {
@@ -58,54 +61,39 @@ ModBusTimerMonitor::~ModBusTimerMonitor()
     destroyAllTimer();
 }
 
-bool ModBusTimerMonitor::checkTimerActive(const uint32_t& _timerId)
+std::pair<ModBusTimerMonitor::eTimerMonitorCode, ModBusTimer*> ModBusTimerMonitor::checkTimer(const int32_t& _timerId)
 {
-    bool bRtn = true;
+    eTimerMonitorCode rtnCode = E_OK;
 
     // Get Searching container
-    auto& searchMap = (_timerId < static_cast<uint32_t>(ecModBusTimerId::MAX)) ? m_mainTimers : m_tempTimers;
+    auto& searchMap = (_timerId < static_cast<int32_t>(ecModBusTimerId::MAX)) ? m_mainTimers : m_tempTimers;
     // Find TimerId in Searching Container
     ModBusTimer* pTimer = searchMap[_timerId];
 
     // Checking
-    if (pTimer)
+    if (!pTimer)
     {
-        MODBUSLOG_WARNING("ModBusTimer (Id: %d) is not active!", static_cast<int>(_timerId));
-        bRtn = false;
+        MODBUSLOG_WARNING("ModBusTimer (Id: %d) is not active!", _timerId);
+        rtnCode = E_TIMER_NOT_ACTIVE;
     }
     else
     {
-        std::string timerName = (_timerId < static_cast<uint32_t>(ecModBusTimerId::MAX)) ? "Main Timer" : "Temporary Timer";
-        MODBUSLOG_INFO("ModBusTimer (Id: %d) is activating as %s!", static_cast<int>(_timerId), timerName.c_str());
+        std::string timerName = (_timerId < static_cast<int32_t>(ecModBusTimerId::MAX)) ? "Main Timer" : "Temporary Timer";
+        MODBUSLOG_INFO("ModBusTimer (Id: %d) is activating as %s!", _timerId, timerName.c_str());
+
+        // Check timer is running or not
+        rtnCode = pTimer->isRunning() ? E_TIMER_RUNNING : E_TIMER_NOT_RUNNING;
     }
 
-    return bRtn;
+    return { rtnCode, pTimer };
 }
 
-bool ModBusTimerMonitor::checkTimerRunning(const uint32_t& _timerId)
-{
-    bool bRtn = true;
-    // Get Searching container
-    auto& searchMap = (_timerId < static_cast<uint32_t>(ecModBusTimerId::MAX)) ? m_mainTimers : m_tempTimers;
-    ModBusTimer* pTimer = searchMap[_timerId];
-    if (pTimer)
-    {
-        return pTimer->isRunning();
-    }
-    else
-    {
-        MODBUSLOG_WARNING("ModBusTimer (Id: %d) is not active!", static_cast<int>(_timerId));
-        bRtn = false;
-    }
-    return bRtn;
-}
-
-uint32_t ModBusTimerMonitor::getActiveTimerCount() const
+int32_t ModBusTimerMonitor::getActiveTimerCount() const
 {
     return m_timerCount;
 }
 
-uint32_t ModBusTimerMonitor::getActiveTempTimerCount() const
+int32_t ModBusTimerMonitor::getActiveTempTimerCount() const
 {
     return m_tmpTimerCount;
 }
