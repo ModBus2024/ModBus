@@ -8,7 +8,7 @@
 #include<Event/ModBusMethodEvent.h>
 
 // Monitor include
-#include<Timer/ModBusTimer.h>
+#include<Monitor/ModBusTimerMonitor.h>
 
 // Common include
 #include<Common/ModBusEnumDeclare.h>
@@ -156,7 +156,14 @@ void ModBusWin64Application::mainLoop()
 
 int ModBusWin64Application::runMainLoop()
 {
-    ModBusTimer::getInstance()->m_timer.start(MODBUS_MAIN_DELAYTIME);
+    // Mapping CallBack
+    auto callBack = std::bind(&ModBusApplication::mainLoop, this);
+    // Create main Timer
+    ModBusTimerMonitor::getInstance()->createTimer(static_cast<int32_t>(ecModBusTimerId::MODBUSTIMER_MAIN), 0, MODBUS_MAIN_DELAYTIME * 1000, callBack, ecModBusThreadId::MODBUSTHREAD_BACKEND);
+    // Start main Timer
+    ModBusTimerMonitor::getInstance()->startTimer(static_cast<int32_t>(ecModBusTimerId::MODBUSTIMER_MAIN));
+
+    // Start main event loop (In Main Thread)
     return exec();
 }
 

@@ -1,8 +1,8 @@
 #pragma once
 #include<Core/pch.h>
 
-#define MODBUS_FPS 85
-#define MODBUS_MAIN_DELAYTIME 1/MODBUS_FPS
+#define MODBUS_FPS 60.0
+#define MODBUS_MAIN_DELAYTIME (1/MODBUS_FPS)
 
 #define BYTE_MAX	0xFF
 #define WORD_MAX	0xFFFF
@@ -174,6 +174,22 @@ enum class ecServiceType
 	None = -1,
 	System,
 	Connect,
+	MAX
+};
+
+enum class ecModBusTimerId
+{
+    NONE = -1,
+    MODBUSTIMER_MAIN,
+    MAX
+};
+
+enum class ecModBusThreadId
+{
+	NONE = -1,
+	MODBUSTHREAD_BACKEND,
+	MODBUSTHREAD_TIMER,
+	MODBUSTHREAD_DELAYED_EVENT,
 	MAX
 };
 

@@ -17,6 +17,7 @@
 #include<fstream>
 #include<math.h>
 #include<regex>
+#include<exception>
 
 // CXX container
 #include<vector>
@@ -44,7 +45,6 @@
 #include<QMainWindow>
 #include<QThread>
 #include<QDir>
-#include<QTimer>
 #include<QPainter>
 #include<QPen>
 #include<QFile>

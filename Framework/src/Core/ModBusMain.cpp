@@ -27,7 +27,6 @@ namespace Main
 		}
 
 		ModBusApplication* pModBusApp = g_ModBusCreator->createApplication(_argc, _argv);
-		QTimer& timer = ModBusTimer::getInstance()->m_timer;
 
 		if (!ModBusResource::getInstance()->onInitialize(getRootPath(_argv)))
 		{
@@ -42,9 +41,7 @@ namespace Main
 				MODBUSLOG_ERROR ("Application init failed!\n");
 				return false;
 			}
-
-			QObject::connect(&timer, &QTimer::timeout, pModBusApp, &ModBusApplication::mainLoop);
-		}
+        }
 		else
 		{
 			MODBUSLOG_ERROR ("Get ModBusApplication failed!\n");
