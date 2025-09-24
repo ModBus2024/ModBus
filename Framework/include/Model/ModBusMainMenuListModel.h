@@ -1,11 +1,24 @@
 #pragma once
 #include <Model/ModBusListModel.h>
 
+/**
+* ModBusMainMenuListModel
+* ----------------
+* Concrete model class representing a list of main menu items in the Modbus application.
+* Extends Qt's model framework (QAbstractItemModel) to support data access, role handling,
+* row/column counts, item flags, and row movement.
+*
+* Responsibilities:
+*   - Manage a collection of ModBusMainMenuItem objects.
+*   - Provide Qt-compatible model API for views (data(), setData(), roleNames(), etc.).
+*   - Handle lifecycle events (initialize, finalize, update).
+*   - Support item management (add, remove, clear).
+*/
 class ModBusMainMenuListModel : public ModBusListModel
 {
 public:
-    ModBusMainMenuListModel();
-    ~ModBusMainMenuListModel() = default;
+    ModBusMainMenuListModel() = default;
+    virtual ~ModBusMainMenuListModel() = default;
 
 public:
     //Overide Qt Framework

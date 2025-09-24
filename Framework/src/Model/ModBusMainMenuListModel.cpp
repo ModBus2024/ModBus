@@ -1,9 +1,9 @@
 #include <Model/ModBusMainMenuListModel.h>
 
-ModBusMainMenuListModel::ModBusMainMenuListModel()
-{
-    // Nothing to do at this time
-}
+// ModBusMainMenuListModel::ModBusMainMenuListModel()
+// {
+//     // Nothing to do at this time
+// }
 
 //Overide Qt Framework
 QVariant ModBusMainMenuListModel::data(const QModelIndex&, int) const

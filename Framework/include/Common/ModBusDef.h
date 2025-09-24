@@ -196,6 +196,12 @@ enum class ecComponentId
     MAX = DWORD_MAX
 };
 
+enum class ecModBusModelType
+{
+    None = -1,
+    MAX = DWORD_MAX
+};
+
 enum class ecDID
 {
     None = -1,
