@@ -3,6 +3,10 @@
 
 class ModBusDeviceItemData : public IModBusItemData
 {
+public:
+    ModBusDeviceItemData() = default;
+    virtual ~ModBusDeviceItemData() = default;
+
 private:
     std::string m_menuTitle;
     int m_sceneId;
