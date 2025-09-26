@@ -6,7 +6,8 @@ class ModBusListModel : public QAbstractListModel, public ModBusItemModel
     Q_OBJECT
 public:
     ModBusListModel()
-        : QAbstractListModel{nullptr}
+        : QAbstractListModel{nullptr},
+        ModBusItemModel{""}
     {
 
     }
