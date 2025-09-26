@@ -57,6 +57,7 @@
 #include<QHBoxLayout>
 #include<QGridLayout>
 #include<QFormLayout>
+#include <QAbstractListModel>
 
 // Qt Events
 #include<QEventLoop>
