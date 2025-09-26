@@ -37,7 +37,10 @@ enum class ecModBusModelType;
 class ModBusItemModel
 {
 public:
-    ModBusItemModel() = default;
+    ModBusItemModel(const std::string& _id = "") : m_id(_id)
+    {
+
+    }
 
     virtual ~ModBusItemModel() = default;
 
