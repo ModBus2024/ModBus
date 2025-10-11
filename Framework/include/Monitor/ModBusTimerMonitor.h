@@ -32,8 +32,6 @@ public:
     static ModBusTimerMonitor* getInstance();
 
     // Basic functions
-    enum eTimerMonitorCode;
-    std::pair<eTimerMonitorCode, ModBusTimer*> checkTimer(const int32_t&);                                              // Check if specified ModBusTimer is still active and controlled by ModBusTimerMonitor
     MOD_FORCE_INLINE int32_t getActiveTimerCount() const;                                      // Get number of Main-Timers are activating
     MOD_FORCE_INLINE int32_t getActiveTempTimerCount() const;                                  // Get number of Temp-Timers are activating
 
@@ -114,6 +112,7 @@ protected:
         E_TIMER_NOT_RUNNING,
         E_TIMER_RUNNING
     };
+    std::pair<eTimerMonitorCode, ModBusTimer*> checkTimer(const int32_t&);                                              // Check if specified ModBusTimer is still active and controlled by ModBusTimerMonitor
 
 private:
     /*
@@ -136,6 +135,8 @@ private:
     */
     std::unordered_map<ecModBusThreadId, QThread*> m_threads;
 
+    int32_t generateTemporaryTimerId();
+
 private:
     ModBusTimerMonitor();
     static ModBusTimerMonitor* m_pInstance;
@@ -153,4 +154,8 @@ private:
      * Temp Timer Id count base on ModBusTimerMonitor::m_tmpTimerCount
     */
     std::unordered_map<int32_t, ModBusTimer*> m_tempTimers;
+    /*
+     * Free Timer Id collection -> Id that contained in this collection is free to reuse. 
+    */
+    std::queue<int32_t> m_reusedId;
 };
