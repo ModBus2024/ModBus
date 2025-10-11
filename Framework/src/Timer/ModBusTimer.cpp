@@ -103,6 +103,21 @@ bool ModBusTimer::isRunning() const
     return !(m_bIsStopped || m_bIsPaused);
 }
 
+ecModBusThreadId ModBusTimer::getOwnerThreadId() const
+{
+    return m_ownerThreadId;
+}
+
+void ModBusTimer::setOwnerThreadId(const ecModBusThreadId& _threadId)
+{
+    if (_threadId == ecModBusThreadId::NONE || _threadId == ecModBusThreadId::MAX)
+    {
+        MODBUSLOG_WARNING("Failed to set Owner Thread for this Timer (Id: %d)! Invalid ThreadId (Id: %d)", m_timerId, static_cast<int32_t>(_threadId));
+        return;
+    }
+    m_ownerThreadId = _threadId;
+}
+
 void ModBusTimer::startTimer()
 {
     TimerState* currentState = m_timerStates[static_cast<int>(m_currentStateId)];

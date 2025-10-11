@@ -4,10 +4,6 @@
 // Include Qt Framework QTimer in ModBusTimer internally -> Prevent another service can create QTimer by itself
 #include<QTimer>
 
-class QTimer;
-using TIMEOUT_FUNC = std::function<void()>;
-#define MAX_RETRY 3
-
 /*
  * ModBusTimer
  * -----------
@@ -24,6 +20,10 @@ using TIMEOUT_FUNC = std::function<void()>;
  *  - Inherits from QObject to integrate with Qt’s signal/slot system.
  *  - Serves as the building block managed by ModBusTimerMonitor.
  */
+
+using TIMEOUT_FUNC = std::function<void()>;
+#define MAX_RETRY 3
+enum class ecModBusThreadId;
 class MOD_API ModBusTimer : public QTimer
 {
     Q_OBJECT
@@ -48,6 +48,8 @@ public:
     MOD_FORCE_INLINE int interval_milisec() const;
     MOD_FORCE_INLINE double interval_sec() const;
     MOD_FORCE_INLINE bool isRunning() const;
+    MOD_FORCE_INLINE ecModBusThreadId getOwnerThreadId() const;
+    void setOwnerThreadId(const ecModBusThreadId&);
 
     virtual void startTimer();                                      // Start Internal Timer with configured interval
     virtual void stopTimer();                                       // Stop ModBusTimer -> Internal Timer will start with the begining of interval
@@ -222,4 +224,7 @@ protected:
 
     // Mutex protect ChangeState process
     std::mutex m_changeStateLock;
+
+    // ThreadId that this time live in
+    ecModBusThreadId m_ownerThreadId;
 };
