@@ -1,5 +1,6 @@
 #pragma once
 #include <Core/pch.h>
+#include <Common/ModBusDef.h>
 
 // Include Qt Framework QTimer in ModBusTimer internally -> Prevent another service can create QTimer by itself
 #include<QTimer>
@@ -21,9 +22,12 @@
  *  - Serves as the building block managed by ModBusTimerMonitor.
  */
 
-using TIMEOUT_FUNC = std::function<void()>;
 #define MAX_RETRY 3
-enum class ecModBusThreadId;
+
+// Defined all callback types used in ModBusTimer
+using TIMEOUT_FUNC = std::function<void()>;
+using CLEAN_CALL_BACK = std::function<void(const int32_t&)>;
+
 class MOD_API ModBusTimer : public QTimer
 {
     Q_OBJECT
@@ -42,14 +46,15 @@ public:
     virtual ~ModBusTimer();
 
     MOD_FORCE_INLINE int32_t getTimerId() const;
-    MOD_FORCE_INLINE void setCallBack(const TIMEOUT_FUNC&);    // Set CallBack function
     MOD_FORCE_INLINE void setInterval_milisec(const int&);
     MOD_FORCE_INLINE void setInterval_sec(const double&);
     MOD_FORCE_INLINE int interval_milisec() const;
     MOD_FORCE_INLINE double interval_sec() const;
     MOD_FORCE_INLINE bool isRunning() const;
-    MOD_FORCE_INLINE ecModBusThreadId getOwnerThreadId() const;
-    void setOwnerThreadId(const ecModBusThreadId&);
+    MOD_FORCE_INLINE ecModBusThreadId getOwnerThreadId() const;     // Get Thread Owner Id (Where this ModBusTimer lived in)
+    void setOwnerThreadId(const ecModBusThreadId&);                 // Set Thread Owner Id (Where this ModBusTimer lived in)
+    void setCallBack(const TIMEOUT_FUNC&);                          // Set CallBack function
+    void setCleanCallBack(const CLEAN_CALL_BACK&);                  // Set Clean CallBack function
 
     virtual void startTimer();                                      // Start Internal Timer with configured interval
     virtual void stopTimer();                                       // Stop ModBusTimer -> Internal Timer will start with the begining of interval
@@ -59,6 +64,46 @@ public:
     virtual void restartTimer(const int&, const int&);              // Restart ModBusTimer with new delay/interval value (ModBusTimer will enter STARTED state after restart)
     // Get current StateId: Return pair of current: StateId & StateName
     MOD_FORCE_INLINE std::pair<int, std::string> getCurrentState() const;
+
+    /*
+     * ModBusTimer::singleShot schedules a one-time callable to run after a delay by
+     * delegating to QTimer::singleShot. Being a **static** utility, it holds no
+     * state and does not require a Timer instance.
+     *
+     * @param[in] _delayMs   Delay in milliseconds before invoking the callable.
+     * @param[in] _callable  Function/lambda to invoke once the delay elapses
+     *                       (alias: TIMEOUT_FUNC, expected signature: void()).
+     * @param[in] _threadId  Target thread affinity. If omitted or set to
+     *                       ecModBusThreadId::MAX, the callable runs on the
+     *                       **calling thread’s** event loop. Otherwise, it is
+     *                       delivered on the event loop of the specified Modbus
+     *                       thread.
+     *
+     * @details
+     *  - This method wraps the lambda/func overload of QTimer::singleShot and, when a
+     *    target thread is specified, ensures the callback runs **in that thread’s
+     *    event loop**. A lightweight context QObject is (or should be) created/
+     *    reused and affinity-bound to the target QThread; the singleShot is then
+     *    posted with that context so Qt invokes the callable on the correct thread.
+     *  - If @_threadId == ecModBusThreadId::MAX (default), the call maps directly to
+     *    `QTimer::singleShot(_delayMs, _callable)`; i.e., the callback executes on
+     *    the **current** thread, provided it has a running event loop.
+     *  - No persistent timer object is kept; Qt manages a transient, single-shot
+     *    timer internally and frees it after firing.
+     *
+     * @note
+     *  - Requires the **target thread** to have a running event loop at the time
+     *    the shot is due; otherwise execution is delayed until the loop spins.
+     *  - The callable should be **non-throwing**; exceptions cannot be propagated
+     *    across thread boundaries. Handle errors inside `_callable`.
+     *  - Be mindful of captures in `_callable`: avoid capturing objects that may be
+     *    destroyed before the shot fires (use QPointer/weak_ptr or value captures).
+     *  - Thread-safe to call; the function arranges delivery on the designated
+     *    thread without exposing raw timer instances.
+     *
+     * @see QTimer::singleShot(), ModBusThreadMonitor (for obtaining target QThread)
+    */
+    static void singleShot(const uint32_t&, const TIMEOUT_FUNC&, const ecModBusThreadId& _threadId = ecModBusThreadId::MAX);
 
     /*--------------------------------------- BEGIN STATE REGION ---------------------------------------*/
 protected:
@@ -209,6 +254,37 @@ protected:
      * TIMEOUT_FUNC is a Function Pointer macro that pointed to any function with type: std::function<void()>;
     */
     TIMEOUT_FUNC m_pCallBack{nullptr};
+
+    /*
+    * m_pCleanCallBack
+    * ----------------
+    * Deferred cleanup hook invoked once the timer is **actually destroyed**.
+    *
+    * Type: CLEAN_CALL_BACK  (i.e., a callable with signature `void(const int32_t&)`)
+    *
+    * Purpose:
+    *  - Lets ModBusTimer notify ModBusTimerMonitor (or another owner) to purge bookkeeping
+    *    *after* the timer truly dies (e.g., after a `deleteLater()`’s DeferredDelete is processed).
+    *  - Typical actions: remove id->timer mappings, recycle the timer id into a reuse pool,
+    *    disconnect signals, release resources associated with this timer.
+    *
+    * Invocation timing & thread-affinity:
+    *  - Called from the timer’s destruction path (e.g., in `~ModBusTimer()` or a `destroyed(QObject*)`
+    *    handler bound to the timer), which runs on the timer’s affinity thread.
+    *  - By the time this callback executes, the ModBusTimer instance is in teardown;
+    *    **do not dereference `this` inside the callback**.
+    *
+    * Contracts:
+    *  - Optional and null-safe: if `m_pCleanCallBack == nullptr`, no cleanup is invoked.
+    *  - Must be **fast**, **non-throwing**, and **idempotent** (safe if triggered exactly once).
+    *  - Must **not** attempt to delete the timer (it is already being destroyed).
+    *  - Prefer capturing only what is needed (e.g., `timerId`) by value and *never* capture `this`.
+    *
+    * Ownership & lifecycle:
+    *  - Typically assigned by ModBusTimerMonitor at registration time.
+    *  - Cleared automatically when the object is destroyed along with other members.
+    */
+    CLEAN_CALL_BACK m_pCleanCallBack{ nullptr };
 
     // Internal timer (Qt Framework: QTimer)
     int32_t m_timerId;

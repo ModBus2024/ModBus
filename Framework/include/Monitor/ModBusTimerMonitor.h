@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include <Core/pch.h>
-#include <Timer/ModBusTimer.h>
+#include <Common/ModBusDef.h>
 
 /*
  * ModBusTimerMonitor
@@ -22,8 +22,11 @@
  *  - This class encapsulates timer management in ModbusApp, improving maintainability,
  *  - Avoiding redundant code, and enforcing consistent timing behavior across the system.
  */
+
+using TIMEOUT_FUNC = std::function<void()>;
 enum class ecModBusTimerId;
 enum class ecModBusThreadId;
+class ModBusTimer;
 class ModBusTimerMonitor : public QObject
 {
     Q_OBJECT
@@ -100,6 +103,43 @@ public:
     void refreshTimer(const int32_t&, const int&, const int&);
     void restartTimer(const int32_t&, const int&, const int&);
 
+    /*
+     * ModBusTimerMonitor::singleShot schedules a one-time callable to run after a delay,
+     * optionally on a specified Modbus thread.
+     *
+     * @param[in] _delayMs   Delay in milliseconds before invoking the callable.
+     * @param[in] _callable  The function/lambda to invoke once the delay elapses
+     *                       (alias: TIMEOUT_FUNC, expected signature: void()).
+     * @param[in] _threadId  Target thread affinity. If omitted or set to
+     *                       ecModBusThreadId::MAX, the callable runs on the
+     *                       **caller’s thread**. Otherwise, it runs on the event
+     *                       loop of the specified Modbus thread.
+     *
+     * @details
+     *  - Executes the callable **exactly once** after `_delayMs`.
+     *  - If `_threadId != ecModBusThreadId::MAX`, the monitor ensures the callback
+     *    is delivered on that thread’s event loop (using an internal ephemeral
+     *    single-shot timer). The ephemeral timer is auto-cleaned after firing and
+     *    any temporary TimerId used is recycled.
+     *  - If `_threadId == ecModBusThreadId::MAX` (default), the callback is
+     *    scheduled on the **calling thread’s** event loop (i.e., no cross-thread
+     *    hop). This requires the caller’s thread to have a running event loop.
+     *  - The callable must be **non-throwing**; exceptions are not propagated
+     *    across thread boundaries. If exceptions are possible, handle them inside
+     *    `_callable`.
+     *
+     * @note
+     *  - Thread-safe to call from any thread; internal synchronization is provided.
+     *  - The target thread must have a running event loop at the time the shot is
+     *    due. If the loop is not running (e.g., thread is blocked or stopped),
+     *    delivery will be delayed or skipped depending on shutdown policy.
+     *  - The monitor does **not** keep a persistent timer for this API; it uses a
+     *    short-lived, internal single-shot timer solely to deliver the callback.
+     *
+     * @see ModBusTimerMonitor::createTimer(), TimerMonitor::destroy(), ModBusThreadMonitor
+    */
+    void singleShot(const uint32_t&, const TIMEOUT_FUNC&, const ecModBusThreadId& _threadId = ecModBusThreadId::MAX);
+
 protected:
     /*
      * ModBusTimerMonitor code
@@ -115,33 +155,15 @@ protected:
     std::pair<eTimerMonitorCode, ModBusTimer*> checkTimer(const int32_t&);                                              // Check if specified ModBusTimer is still active and controlled by ModBusTimerMonitor
 
 private:
-    /*
-     * m_threads
-     * -------------
-     * These below threads run paralell and asyn with Main thread (Which QApplication live in)
-     *
-     * Responsibilities:
-     *  - Execute new looper that run separated with Main Thread (With handled UI's event)
-     *  - Keep all ModBusTimers created run and alive in these thread's looper
-     *
-     * Purpose:
-     *  - Avoid bottle neck if there are many timers created with short timeout intervals and run paralell with Main Thread
-     *  - Increase performance for ModBus Application due to reduce waiting event Queue
-     *  - m_timerThread is used for Event Timers in ModBus Application (Which is support for Service/Backup/Life-Check, ...)
-     *  - m_backendThread is used for ModBus' event loop (Which run Modbus's Event Dispatching)
-     *
-     * Design notes:
-     *  - This thread map just created as temporary to test, it will be created and handled by ModBusThreadMonitor later.
-    */
-    std::unordered_map<ecModBusThreadId, QThread*> m_threads;
-
-    int32_t generateTemporaryTimerId();
-
-private:
+    /* Private methods */
     ModBusTimerMonitor();
+    void cleanTimer(const int32_t&);
+
+    /* Attributes */
     static ModBusTimerMonitor* m_pInstance;
     int32_t m_tmpTimerCount{0};
     int32_t m_timerCount{0};
+    std::mutex m_cleanTimerLock;
 
     /*
      * Main Timer collection -> Long term timers (LifeTime: Until program terminated)
@@ -154,8 +176,4 @@ private:
      * Temp Timer Id count base on ModBusTimerMonitor::m_tmpTimerCount
     */
     std::unordered_map<int32_t, ModBusTimer*> m_tempTimers;
-    /*
-     * Free Timer Id collection -> Id that contained in this collection is free to reuse. 
-    */
-    std::queue<int32_t> m_reusedId;
 };

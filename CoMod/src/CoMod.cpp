@@ -59,5 +59,42 @@ namespace CoMod
 				return result.str();
 			}
 		}
+
+		namespace Timer
+		{
+            /*
+             * Free Timer Id collection -> Id that contained in this collection is free to reuse. 
+            */
+            std::queue<int32_t> qReusedId;
+            std::mutex generateIdLock;
+			int32_t generateTemporaryTimerId(const int32_t& _nBaseId)
+			{
+				/* This algorithm function need mutex to prevent data races */
+                std::lock_guard<std::mutex> lock(generateIdLock);
+                static int32_t nId = 1;
+                int32_t nRes = 0;
+                if (!qReusedId.empty())
+                {
+					// Reuse an available id (FIFO).
+                    nRes = qReusedId.front();
+                    qReusedId.pop();
+                }
+                else
+                {
+                    // Generate new Id by current nId + nBaseId
+                    nRes = nId + _nBaseId;
+                    // Monotonic increase nId
+                    nId++;
+                }
+
+                return nRes;
+			}
+
+			void enqueueTimerId(const int32_t& _timerId)
+			{
+				std::lock_guard<std::mutex> lock(generateIdLock);
+				qReusedId.emplace(_timerId);
+			}
+		}
 	}
 }
