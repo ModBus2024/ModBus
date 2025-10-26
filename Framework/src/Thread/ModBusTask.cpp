@@ -20,7 +20,7 @@ MOD_CHRONO_TIME_POINT ModBusTask::deadline() const
 void ModBusTask::setDeadline(const MOD_CHRONO_TIME_POINT& _newDeadline)
 {
 	// Set new deadline
-	m_deadline = _newDeadline
+	m_deadline = _newDeadline;
 }
 
 uint64_t ModBusTask::timeUntilDeadline() const

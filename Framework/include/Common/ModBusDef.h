@@ -181,16 +181,27 @@ enum class ecServiceType
 enum class ecModBusTimerId
 {
     NONE = -1,
+	/* Main Timer Zone */
+	MAIN_ZONE_BEGIN,
     MODBUSTIMER_MAIN,
+	/* Temporary Timer Zone */
+	TEMP_ZONE_BEGIN,
     MAX
 };
 
 enum class ecModBusThreadId
 {
 	NONE = -1,
+	CORE_ZONE_BEGIN,
+	/* Core Thread Zone*/
 	MODBUSTHREAD_BACKEND,
 	MODBUSTHREAD_TIMER,
-	MODBUSTHREAD_DELAYED_EVENT,
+	CORE_ZONE_END,
+	/*-----------------*/
+	SERVICE_ZONE_BEGIN,
+	/* Service Thread Zone*/
+	SERVICE_ZONE_END,
+	/*-----------------*/
 	MAX
 };
 
