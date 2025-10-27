@@ -9,29 +9,6 @@ ModBusThread::ModBusThread(const ecModBusThreadId& _threadId, QObject* _parent) 
 	m_threadId(_threadId)
 {
 	/* Init Thread */
-	if ((_threadId < ecModBusThreadId::CORE_ZONE_BEGIN) || (_threadId > ecModBusThreadId::CORE_ZONE_END))
-	{
-		MODBUSLOG_INFO("Thread is not CORE_THREAD! Creating Internal Timer...!");
-		// Generate new TimerId
-		m_internalTimerId = CoMod::Algorithm::Timer::generateTemporaryTimerId(static_cast<int32_t>(ecModBusTimerId::MAX));
-		// Create internal ModBusTimer
-		auto pCallBack = std::bind(&ModBusThread::mainLoop, this);
-		// Create new ModbusTimer
-		const bool bStatus = ModBusTimerMonitor::getInstance()->createTimer(m_internalTimerId, 0, MODBUS_MAIN_DELAYTIME, pCallBack, ecModBusThreadId::MAX);
-
-		// Handle if create ModBusTimer failed
-		if (!bStatus)
-		{
-			// Roll back TimerId into FIFO
-			CoMod::Algorithm::Timer::enqueueTimerId(m_internalTimerId);
-			// Throw execption
-			throw("Failed to create internal ModBusTimer! Abort!");
-		}
-
-		// Start Internal Timer
-		MODBUSLOG_INFO("ModBusThread (Id: %d) - Start Internal Timer Id: %d!", static_cast<int32_t>(m_threadId), m_internalTimerId);
-		ModBusTimerMonitor::getInstance()->startTimer(m_internalTimerId);
-	}
 }
 
 ModBusThread::~ModBusThread()
@@ -89,4 +66,44 @@ void ModBusThread::mainLoop()
 void ModBusThread::doTask(const std::shared_ptr<ModBusTask>& _task)
 {
 	/* Code here... */
+}
+
+void ModBusThread::run()
+{
+	if ((m_threadId < ecModBusThreadId::CORE_ZONE_BEGIN) || (m_threadId > ecModBusThreadId::CORE_ZONE_END))
+	{
+		// Handle internal timer (run mainLoop) if ModBusThread is not CORE THREAD
+		MODBUSLOG_INFO("Thread is not CORE_THREAD! Creating Internal Timer...!");
+		if (m_internalTimerId == DWORD_MAX)
+		{
+			// Generate new TimerId
+			m_internalTimerId = CoMod::Algorithm::Timer::generateTemporaryTimerId(static_cast<int32_t>(ecModBusTimerId::MAX));
+			// Create internal ModBusTimer
+			auto pCallBack = std::bind(&ModBusThread::mainLoop, this);
+			// Create new ModbusTimer
+			const bool bStatus = ModBusTimerMonitor::getInstance()->createTimer(m_internalTimerId, 0, MODBUS_MAIN_DELAYTIME, pCallBack, m_threadId);
+
+			// Handle if create ModBusTimer failed
+			if (!bStatus)
+			{
+				// Roll back TimerId into FIFO
+				CoMod::Algorithm::Timer::enqueueTimerId(m_internalTimerId);
+				// Throw execption
+				throw("Failed to create internal ModBusTimer! Abort!");
+			}
+
+			// Start Internal Timer
+			MODBUSLOG_INFO("ModBusThread (Id: %d) - Start Internal Timer Id: %d!", static_cast<int32_t>(m_threadId), m_internalTimerId);
+			ModBusTimerMonitor::getInstance()->startTimer(m_internalTimerId);
+		}
+		else
+		{
+			// Re-Start Internal Timer if it already created
+			MODBUSLOG_INFO("ModBusThread (Id: %d) - Internal Timer already created! Re-Start Internal Timer Id: %d!", static_cast<int32_t>(m_threadId), m_internalTimerId);
+			ModBusTimerMonitor::getInstance()->restartTimer(m_internalTimerId, 0, MODBUS_MAIN_DELAYTIME);
+		}
+	}
+
+	// Call Base method (Call exec)
+	QThread::run();
 }

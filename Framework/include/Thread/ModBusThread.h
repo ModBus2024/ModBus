@@ -97,7 +97,7 @@ public:
      *    registerObject() before exposing it elsewhere.
      *
      * @see QObject::moveToThread(), QThread::finished, QObject::deleteLater()
-     */
+    */
 	bool registerObject(QObject*);
 
 	/*
@@ -145,6 +145,50 @@ public:
     }
 
 protected:
+    /*
+     * ModBusThread::run overrides QThread::run() to ensure this worker has an internal
+     * tick timer before entering the event loop, then delegates to the base implementation.
+     *
+     * @details
+     *  Execution sequence when the native thread starts:
+     *   1) **Check/ensure internal timer**
+     *      - If the internal timer is not yet created (e.g., `m_internalTimerId` unset or
+     *        the monitor has no record of it), allocate a **temporary timer id** via
+     *        `CoMod::Algorithm::Timer::generateTemporaryTimerId(static_cast<int32_t>(ecModBusTimerId::MAX))`.
+     *        This places the id outside the permanent enum range.
+     *      - Bind the per-tick callback to `ModBusThread::mainLoop` (no arguments).
+     *      - Request the monitor to create the internal ModBusTimer with zero delay, a
+     *        period of `MODBUS_MAIN_DELAYTIME`, and the bound callback, keeping affinity
+     *        on this QThread (no cross-thread move).
+     *      - If creation fails:
+     *          * return the id to the reuse FIFO using `CoMod::Algorithm::Timer::enqueueTimerId(m_internalTimerId)`;
+     *          * throw an exception to abort thread startup.
+     *
+     *   2) **Start internal timer**
+     *      - Log the startup and call `ModBusTimerMonitor::getInstance()->startTimer(m_internalTimerId)`.
+     *        If a timer already existed, this acts as a (re)start.
+     *
+     *   3) **Enter the event loop**
+     *      - Call the base implementation `QThread::run()` (which by default calls `exec()`),
+     *        so this thread begins processing events/timers. From now on, `mainLoop()` is
+     *        invoked periodically by the internal timer on this thread.
+     *
+     * @note
+     *  - Idempotency: If the timer already exists when `run()` is entered, creation is skipped
+     *    and only the (re)start occurs.
+     *  - Affinity: The internal timer and its callback run on **this** QThread’s event loop.
+     *  - Shutdown: Usual Qt semantics apply—any `deleteLater()` operations are processed as the
+     *    event loop drains. Ensure higher-level teardown stops/destroys the internal timer or
+     *    connects thread `finished` → timer `deleteLater()` for safe cleanup.
+     *
+     * @throws const char*
+     *  - Thrown when internal timer creation fails; the thread does not enter the event loop.
+     *
+     * @see QThread::run(), QThread::exec(), ModBusTimerMonitor::createTimer(), ModBusTimerMonitor::startTimer(),
+     *      CoMod::Algorithm::Timer::generateTemporaryTimerId(), ModBusThread::mainLoop()
+    */
+    virtual void run() override;
+
     /*
      * Main event loop handler for ModBusThread, triggered periodically by ModBusTimer.
      *
@@ -197,7 +241,7 @@ protected:
 
 private:
 	ecModBusThreadId m_threadId;
-    int32_t m_internalTimerId{ 0 };
+    int32_t m_internalTimerId{ static_cast<int32_t>(DWORD_MAX) };
     std::mutex m_assignTaskLock;
     std::queue<std::shared_ptr<ModBusTask>> m_taskQueue;
 };
