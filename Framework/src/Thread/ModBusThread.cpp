@@ -1,5 +1,4 @@
 #include <Thread/ModBusThread.h>
-#include <Common/ModBusLoggerDef.h>
 #include <Thread/ModBusTask.h>
 #include <Monitor/ModBusTimerMonitor.h>
 #include <CoMod.h> // Include Utilities
@@ -70,6 +69,7 @@ void ModBusThread::doTask(const std::shared_ptr<ModBusTask>& _task)
 
 void ModBusThread::run()
 {
+	MODBUSLOG_INFO("Running ModBusThread (Id: %d)....", static_cast<int32_t>(m_threadId));
 	if ((m_threadId < ecModBusThreadId::CORE_ZONE_BEGIN) || (m_threadId > ecModBusThreadId::CORE_ZONE_END))
 	{
 		// Handle internal timer (run mainLoop) if ModBusThread is not CORE THREAD

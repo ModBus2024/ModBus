@@ -8,7 +8,7 @@ ModBusThreadMonitor* ModBusThreadMonitor::getInstance()
 {
 	if (!m_pInstance)
 	{
-		m_pInstance = new(std::nothrow) ModBusThreadMonitor();
+		m_pInstance = new ModBusThreadMonitor();
 	}
 
 	return m_pInstance;

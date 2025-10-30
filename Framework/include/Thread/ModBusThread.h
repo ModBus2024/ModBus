@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include <Core/pch.h>
 #include <Common/ModBusDef.h>
+#include <Common/ModBusLoggerDef.h>
 
 // Include Qt Framework QThread in ModBusThread internally -> Prevent another service can create QThread by itself
 #include <QThread>
@@ -117,9 +118,26 @@ public:
      * @see ModBusThread::assignTaskDelayed()
     */
 	template <typename F, typename... Args>
-    void assignTask(F&&, Args&&...)
+    void assignTask(F&& _callable, Args&&... _args)
     {
-        std::lock_guard<std::mutex> lock(m_assignTaskLock);
+        // Bind _callable to its argument list
+        auto pTaskBinding = std::bind(std::forward<F>(_callable), std::forward<Args>(_args)...);
+        // Wrap binded function to void() type function pointer
+        auto pJob = std::function<void()>(std::move(pTaskBinding));
+        // Create new ModBusTask with dealine is now
+        std::shared_ptr<ModBusTask> pTask = std::make_shared<ModBusTask>(pJob, std::chrono::steady_clock::now());
+
+        // Check new ModBusTask instance is available
+        if (pTask)
+        {
+            /* This function need acquired mutex assignTaskLock here before modify Task Queue */
+            std::lock_guard<std::mutex> lock(m_assignTaskLock);
+            m_taskQueue.emplace(pTask);
+        }
+        else
+        {
+            MODBUSLOG_ERROR("ModBusTask instance is NULL! Failed to create ModBusTask! Abort!");
+        }
     }
 
     /*
@@ -139,9 +157,26 @@ public:
      * @see ModBusThread::assignTask()
     */
 	template <typename F, typename... Args>
-    void assignTaskDelayed(const uint64_t&, F&&, Args&&...)
+    void assignTaskDelayed(const uint64_t& _delayMs, F&& _callable, Args&&... _args)
     {
-        std::lock_guard<std::mutex> lock(m_assignTaskLock);
+        // Bind _callable to its argument list
+        auto pTaskBinding = std::bind(std::forward<F>(_callable), std::forward<Args>(_args)...);
+        // Wrap binded function to void() type function pointer
+        auto pJob = std::function<void()>(std::move(pTaskBinding));
+        // Create new ModBusTask with dealine is now + _delayMs
+        std::shared_ptr<ModBusTask> pTask = std::make_shared<ModBusTask>(pJob, std::chrono::steady_clock::now() + std::chrono::milliseconds(_delayMs));
+
+        // Check new ModBusTask instance is available
+        if (pTask)
+        {
+            /* This function need acquired mutex assignTaskLock here before modify Task Queue */
+            std::lock_guard<std::mutex> lock(m_assignTaskLock);
+            m_taskQueue.emplace(pTask);
+        }
+        else
+        {
+            MODBUSLOG_ERROR("ModBusTask instance is NULL! Failed to create ModBusTask! Abort!");
+        }
     }
 
 protected:
