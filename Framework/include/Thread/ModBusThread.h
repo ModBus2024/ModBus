@@ -28,6 +28,9 @@
  *    thread-isolated environment.
 */
 
+// Max ModBusTask in TaskQueue
+#define MAX_TASK 1000
+
 class ModBusTask;
 class MOD_API ModBusThread : public QThread
 {
@@ -118,26 +121,40 @@ public:
      * @see ModBusThread::assignTaskDelayed()
     */
 	template <typename F, typename... Args>
-    void assignTask(F&& _callable, Args&&... _args)
+    bool assignTask(F&& _callable, Args&&... _args)
     {
-        // Bind _callable to its argument list
-        auto pTaskBinding = std::bind(std::forward<F>(_callable), std::forward<Args>(_args)...);
-        // Wrap binded function to void() type function pointer
-        auto pJob = std::function<void()>(std::move(pTaskBinding));
-        // Create new ModBusTask with dealine is now
-        std::shared_ptr<ModBusTask> pTask = std::make_shared<ModBusTask>(pJob, std::chrono::steady_clock::now());
+        /* This function need acquired mutex assignTaskLock here before modify Task Queue */
+        std::lock_guard<std::mutex> lock(m_assignTaskLock);
 
-        // Check new ModBusTask instance is available
-        if (pTask)
+        bool bRtn = true;
+        // Check if TaskQueue is not overflow
+        if (m_taskQueue.size() < MAX_TASK)
         {
-            /* This function need acquired mutex assignTaskLock here before modify Task Queue */
-            std::lock_guard<std::mutex> lock(m_assignTaskLock);
-            m_taskQueue.emplace(pTask);
+            // Bind _callable to its argument list
+            auto pTaskBinding = std::bind(std::forward<F>(_callable), std::forward<Args>(_args)...);
+            // Wrap binded function to void() type function pointer
+            auto pJob = std::function<void()>(std::move(pTaskBinding));
+            // Create new ModBusTask with dealine is now
+            std::shared_ptr<ModBusTask> pTask = std::make_shared<ModBusTask>(pJob, std::chrono::steady_clock::now());
+
+            // Check new ModBusTask instance is available
+            if (pTask)
+            {
+                m_taskQueue.emplace(pTask);
+            }
+            else
+            {
+                MODBUSLOG_ERROR("ModBusTask instance is NULL! Failed to create ModBusTask! Abort!");
+                bRtn = false;
+            }
         }
         else
         {
-            MODBUSLOG_ERROR("ModBusTask instance is NULL! Failed to create ModBusTask! Abort!");
+            MODBUSLOG_WARNING("Number of ModBusTask in Queue reached MAXIMUM: %d!", m_taskQueue.size());
+            bRtn = false;
         }
+
+        return bRtn;
     }
 
     /*
@@ -157,26 +174,40 @@ public:
      * @see ModBusThread::assignTask()
     */
 	template <typename F, typename... Args>
-    void assignTaskDelayed(const uint64_t& _delayMs, F&& _callable, Args&&... _args)
+    bool assignTaskDelayed(const uint64_t& _delayMs, F&& _callable, Args&&... _args)
     {
-        // Bind _callable to its argument list
-        auto pTaskBinding = std::bind(std::forward<F>(_callable), std::forward<Args>(_args)...);
-        // Wrap binded function to void() type function pointer
-        auto pJob = std::function<void()>(std::move(pTaskBinding));
-        // Create new ModBusTask with dealine is now + _delayMs
-        std::shared_ptr<ModBusTask> pTask = std::make_shared<ModBusTask>(pJob, std::chrono::steady_clock::now() + std::chrono::milliseconds(_delayMs));
+        /* This function need acquired mutex assignTaskLock here before modify Task Queue */
+        std::lock_guard<std::mutex> lock(m_assignTaskLock);
 
-        // Check new ModBusTask instance is available
-        if (pTask)
+        bool bRtn = true;
+        // Check if TaskQueue is not overflow
+        if (m_taskQueue.size() < MAX_TASK)
         {
-            /* This function need acquired mutex assignTaskLock here before modify Task Queue */
-            std::lock_guard<std::mutex> lock(m_assignTaskLock);
-            m_taskQueue.emplace(pTask);
+            // Bind _callable to its argument list
+            auto pTaskBinding = std::bind(std::forward<F>(_callable), std::forward<Args>(_args)...);
+            // Wrap binded function to void() type function pointer
+            auto pJob = std::function<void()>(std::move(pTaskBinding));
+            // Create new ModBusTask with dealine is now + _delayMs
+            std::shared_ptr<ModBusTask> pTask = std::make_shared<ModBusTask>(pJob, std::chrono::steady_clock::now() + std::chrono::milliseconds(_delayMs));
+
+            // Check new ModBusTask instance is available
+            if (pTask)
+            {
+                m_taskQueue.emplace(pTask);
+            }
+            else
+            {
+                MODBUSLOG_ERROR("ModBusTask instance is NULL! Failed to create ModBusTask! Abort!");
+                bRtn = false;
+            }
         }
         else
         {
-            MODBUSLOG_ERROR("ModBusTask instance is NULL! Failed to create ModBusTask! Abort!");
+            MODBUSLOG_WARNING("Number of ModBusTask in Queue reached MAXIMUM: %d!", m_taskQueue.size());
+            bRtn = false;
         }
+
+        return bRtn;
     }
 
 protected:
@@ -279,4 +310,5 @@ private:
     int32_t m_internalTimerId{ static_cast<int32_t>(DWORD_MAX) };
     std::mutex m_assignTaskLock;
     std::queue<std::shared_ptr<ModBusTask>> m_taskQueue;
+    std::vector<std::shared_ptr<ModBusTask>> m_vRunningTask;
 };

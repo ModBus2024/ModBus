@@ -12,11 +12,6 @@ ModBusTask::ModBusTask(const WORK_FUNC& _job, const MOD_CHRONO_TIME_POINT& _dead
 	}
 }
 
-MOD_CHRONO_TIME_POINT ModBusTask::deadline() const
-{
-	return m_deadline;
-}
-
 void ModBusTask::setDeadline(const MOD_CHRONO_TIME_POINT& _newDeadline)
 {
 	// Set new deadline
@@ -30,11 +25,6 @@ uint64_t ModBusTask::timeUntilDeadline() const
 	
 	// If duration is negative (Task is expired) -> Return 0
 	return std::max(static_cast<uint64_t>(0), static_cast<uint64_t>(duration_Ms.count()));
-}
-
-bool ModBusTask::isExpired() const
-{
-	return (m_deadline <= std::chrono::steady_clock::now());
 }
 
 void ModBusTask::setWork(const WORK_FUNC& _newJob)
@@ -56,5 +46,6 @@ void ModBusTask::execute()
 	MOD_ASSERT(m_job && "WORK_FUNC callable is NULL! Abort!!");
 
 	// Execute Job
+	MODBUSLOG_DEBUG("Executed Task!");
 	m_job();
 }

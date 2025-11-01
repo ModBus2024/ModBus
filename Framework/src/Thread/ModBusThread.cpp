@@ -57,16 +57,6 @@ bool ModBusThread::registerObject(QObject* _obj)
 	return bRtn;
 }
 
-void ModBusThread::mainLoop()
-{
-	MODBUSLOG_DEBUG("Run mainLoop in ModBusThread (Id: %d)!", static_cast<int32_t>(m_threadId));
-}
-
-void ModBusThread::doTask(const std::shared_ptr<ModBusTask>& _task)
-{
-	/* Code here... */
-}
-
 void ModBusThread::run()
 {
 	MODBUSLOG_INFO("Running ModBusThread (Id: %d)....", static_cast<int32_t>(m_threadId));
@@ -106,4 +96,64 @@ void ModBusThread::run()
 
 	// Call Base method (Call exec)
 	QThread::run();
+}
+
+void ModBusThread::mainLoop()
+{
+	// Collect all ModBusTask existed in Task Queue
+	// Aquired assign task mutex to avoid race condition
+	m_assignTaskLock.lock();
+	while (!m_taskQueue.empty())
+	{
+		m_vRunningTask.emplace_back(m_taskQueue.front());
+		m_taskQueue.pop();
+	}
+	// Release lock
+	m_assignTaskLock.unlock();
+
+	// Execute all Tasks
+	for (auto pTask : m_vRunningTask)
+	{
+		if (pTask)
+		{
+			// Run task
+			doTask(pTask);
+		}
+		else
+		{
+			MODBUSLOG_WARNING("Cannot run task! ModBusTask is NULL!!");
+		}
+	}
+
+	// Clear RunningTask list
+	m_vRunningTask.clear();
+	std::vector<std::shared_ptr<ModBusTask>>().swap(m_vRunningTask);
+}
+
+void ModBusThread::doTask(const std::shared_ptr<ModBusTask>& _task)
+{
+	/* vu.chu: This logic should have Internal Watchdog to track running task
+	* If run time take longer than 30 seconds -> Need to raise warning
+	* If run time take longer than 60 seconds:
+	*  -> Raise critical issue to ModBusWatchdog (Will implement later)
+	*/
+	if (!_task)
+	{
+		// If _task instance is invalid -> Abort doTask
+		MODBUSLOG_ERROR("ModBusTask is NULL! Abort doTask!");
+		return;
+	}
+
+	if (_task->isExpired())
+	{
+		// This Task is expired -> Run immediately
+		_task->execute();
+	}
+	else
+	{
+		// Get time until deadline
+		const uint32_t nDelayMs = static_cast<uint32_t>(_task->timeUntilDeadline());
+		// Run singleShot after nDelayMs (Execute in this Thread)
+		ModBusTimerMonitor::getInstance()->singleShot(nDelayMs, std::bind(&ModBusTask::execute, _task.get()), m_threadId);
+	}
 }

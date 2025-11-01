@@ -37,7 +37,10 @@ public:
 	 * @param[in] N/A
 	 * @param[out] <std::chrono::steady_clock::time_point> Deadline timestamp for this task.
 	 */
-	MOD_FORCE_INLINE MOD_CHRONO_TIME_POINT deadline() const;
+	MOD_FORCE_INLINE MOD_CHRONO_TIME_POINT deadline() const
+	{
+		return m_deadline;
+	}
 
 	/*
      * Sets the execution deadline for this ModBusTask.
@@ -59,7 +62,7 @@ public:
 	 * @param[in] N/A
 	 * @param[out] <uint64_t> Remaining time before deadline.
 	 */
-	MOD_FORCE_INLINE uint64_t timeUntilDeadline() const;
+	uint64_t timeUntilDeadline() const;
 
 	/*
 	 * Checks whether the task has expired (missed its deadline).
@@ -67,7 +70,10 @@ public:
 	 * @param[in] N/A
 	 * @param[out] <bool> True if current time exceeds deadline, false otherwise.
 	 */
-	MOD_FORCE_INLINE bool isExpired() const;
+	MOD_FORCE_INLINE bool isExpired() const
+	{
+		return (m_deadline <= std::chrono::steady_clock::now());
+	}
 
 	/*
      * Assigns a callable job (WORK_FUNC) to this ModBusTask instance.
