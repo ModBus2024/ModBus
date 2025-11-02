@@ -1,6 +1,7 @@
 ﻿#include<Timer/ModBusTimer.h>
 #include<Common/ModBusLoggerDef.h>
 #include<Common/ModBusDef.h>
+#include<Monitor/ModBusThreadMonitor.h>
 
 ModBusTimer::ModBusTimer(const int32_t &_timerId, const TIMEOUT_FUNC &_pCallBack, const int &_delay, const int &_timeout) :
     m_timerId(_timerId),
@@ -10,8 +11,6 @@ ModBusTimer::ModBusTimer(const int32_t &_timerId, const TIMEOUT_FUNC &_pCallBack
 {
     MODBUSLOG_INFO("Creating ModBusTimer -- TimerId: %d -- Delay: %d -- Duration: %d", static_cast<int>(m_timerId), _delay, _timeout);
     int nRetryCount = 0;
-
-    if (!_pCallBack) MODBUSLOG_WARNING("NULL CallBack passed!");
 
     if (m_pCallBack)
     {
@@ -26,9 +25,7 @@ ModBusTimer::ModBusTimer(const int32_t &_timerId, const TIMEOUT_FUNC &_pCallBack
     }
     else
     {
-        MODBUSLOG_ERROR("Failed to allocate internal timer! Thrown Exception!");
-        // Throw bad_alloc exception after 3 times failed to allocate internal timer
-        throw std::bad_alloc();
+        throw (std::string("NULL CallBack passed!"));
     }
 }
 
@@ -55,6 +52,23 @@ void ModBusTimer::setCallBack(const TIMEOUT_FUNC& _callBack)
     {
         // Set new call back
         m_pCallBack = _callBack;
+    }
+    else MODBUSLOG_WARNING("NULL CallBack was Passed! Skipped setCallBack!");
+}
+
+void ModBusTimer::setCleanCallBack(const CLEAN_CALL_BACK& _callBack)
+{
+    if (isRunning())
+    {
+        // Skipped set new callback if timer is running
+        MODBUSLOG_WARNING("Timer Id: %d is running! Cannot set new Clean callback!", static_cast<int>(m_timerId));
+        return;
+    }
+
+    if (_callBack)
+    {
+        // Set new call back
+        m_pCleanCallBack = _callBack;
     }
     else MODBUSLOG_WARNING("NULL CallBack was Passed! Skipped setCallBack!");
 }
@@ -101,6 +115,21 @@ bool ModBusTimer::isRunning() const
 {
     // ModBusTimer is running if Not Stopping and Not Pausing
     return !(m_bIsStopped || m_bIsPaused);
+}
+
+ecModBusThreadId ModBusTimer::getOwnerThreadId() const
+{
+    return m_ownerThreadId;
+}
+
+void ModBusTimer::setOwnerThreadId(const ecModBusThreadId& _threadId)
+{
+    if (_threadId == ecModBusThreadId::NONE || _threadId == ecModBusThreadId::MAX)
+    {
+        MODBUSLOG_WARNING("Failed to set Owner Thread for this Timer (Id: %d)! Invalid ThreadId (Id: %d)", m_timerId, static_cast<int32_t>(_threadId));
+        return;
+    }
+    m_ownerThreadId = _threadId;
 }
 
 void ModBusTimer::startTimer()
@@ -196,6 +225,44 @@ std::pair<int, std::string> ModBusTimer::getCurrentState() const
     return {currentState, stateName};
 }
 
+void ModBusTimer::singleShot(const uint32_t& _delayMs, const TIMEOUT_FUNC& _callable, const ecModBusThreadId& _threadId)
+{
+    // Register context into specified ModBusThread
+    if (_threadId != ecModBusThreadId::MAX)
+    {
+        MODBUSLOG_INFO("Run callable in ModBusThread (Id: %d) after %d miliseconds!", static_cast<int32_t>(_threadId), _delayMs);
+
+        // Create context
+        QObject* pContext = nullptr;
+        pContext = new(std::nothrow) QObject();
+
+        if (pContext)
+        {
+            // Move context to specified QThread
+            ModBusThreadMonitor::getInstance()->registerObject(pContext, _threadId);
+
+            // Execute singleShot
+            QTimer::singleShot(_delayMs, pContext, [=]()
+                {
+                    // Execute callable
+                    _callable();
+                    // Clean context instance after as soon as posible when Callable returned
+                    pContext->deleteLater();
+                });
+        }
+        else
+        {
+            MODBUSLOG_ERROR("Failed to create context instance! Abort!");
+        }
+    }
+    else
+    {
+        MODBUSLOG_INFO("Run callable in current Thread after %d miliseconds!", _delayMs);
+        QTimer::singleShot(_delayMs, _callable);
+    }
+
+}
+
 void ModBusTimer::changeState(const ecTimerState& _nextStateId)
 {
     std::lock_guard<std::mutex> lock(m_changeStateLock);
@@ -261,6 +328,14 @@ void ModBusTimer::onCleanTimer()
 
     // Free State Array
     delete [] m_timerStates;
+
+    // Notify to ModBusTimerMonitor to clean this Timer
+    if (m_pCleanCallBack)
+    {
+        // CallBack
+        m_pCleanCallBack(m_timerId);
+    }
+    else MODBUSLOG_WARNING("Cannot Notify ModBusTimerMonitor to clean this Timer! Clean CallBack is NULL!");
 }
 
 void ModBusTimer::onTimeout()

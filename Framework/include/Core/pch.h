@@ -43,7 +43,6 @@
 #include<QMatrix4x4>
 #include<QDebug>
 #include<QMainWindow>
-#include<QThread>
 #include<QDir>
 #include<QPainter>
 #include<QPen>
@@ -57,6 +56,7 @@
 #include<QHBoxLayout>
 #include<QGridLayout>
 #include<QFormLayout>
+#include <QAbstractListModel>
 
 // Qt Events
 #include<QEventLoop>
