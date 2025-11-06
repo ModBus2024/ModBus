@@ -60,7 +60,7 @@ bool ModBusThread::registerObject(QObject* _obj)
 void ModBusThread::run()
 {
 	MODBUSLOG_INFO("Running ModBusThread (Id: %d)....", static_cast<int32_t>(m_threadId));
-	if ((m_threadId < ecModBusThreadId::CORE_ZONE_BEGIN) || (m_threadId > ecModBusThreadId::CORE_ZONE_END))
+	if ((m_threadId <= ecModBusThreadId::CORE_ZONE_BEGIN) || (m_threadId >= ecModBusThreadId::CORE_ZONE_END))
 	{
 		// Handle internal timer (run mainLoop) if ModBusThread is not CORE THREAD
 		MODBUSLOG_INFO("Thread is not CORE_THREAD! Creating Internal Timer...!");

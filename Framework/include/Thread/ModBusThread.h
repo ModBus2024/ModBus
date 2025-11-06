@@ -295,16 +295,6 @@ protected:
     */
     void doTask(const std::shared_ptr<ModBusTask>&);
 
-    friend bool operator<(const ecModBusThreadId& _threadId1, const ecModBusThreadId& _threadId2)
-    {
-        return static_cast<int32_t>(_threadId1) < static_cast<int32_t>(_threadId2);
-    }
-
-    friend bool operator>(const ecModBusThreadId& _threadId1, const ecModBusThreadId& _threadId2)
-    {
-        return static_cast<int32_t>(_threadId1) > static_cast<int32_t>(_threadId2);
-    }
-
 private:
 	ecModBusThreadId m_threadId;
     int32_t m_internalTimerId{ static_cast<int32_t>(DWORD_MAX) };
