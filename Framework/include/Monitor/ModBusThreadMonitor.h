@@ -54,6 +54,125 @@ public:
      */
     bool registerObject(QObject*, const ecModBusThreadId&);
 
+    /*
+     * ModBusThreadMonitor::assignTask routes a callable to a specific ModBusThread
+     * for **immediate** execution on that thread’s event loop.
+     *
+     * @tparam F     Callable type (free function, lambda, functor, or pointer-to-member).
+     * @tparam Args  Variadic parameters forwarded to the callable.
+     *
+     * @param[in] _threadId  Logical target thread id (must be within valid range).
+     * @param[in] _callable  The callable to execute on the target thread.
+     * @param[in] _args...   Arguments forwarded to @_callable. For member function
+     *                       pointers, the first argument must be the target object.
+     *
+     * @return bool
+     *   - true  : Task was accepted and queued to the target thread.
+     *   - false : Invalid @_threadId, thread not found, or target thread pointer is null.
+     *
+     * @note
+     *  - Safe to call from any thread; the job runs in the **target thread’s** Qt event loop.
+     *  - The monitor performs only routing; lifetime of captured objects is the caller’s responsibility.
+     *    Prefer value captures, `QPointer`, or `std::weak_ptr` when appropriate.
+     *  - Overloaded member functions may require an explicit static_cast to disambiguate.
+     *
+     * @see ModBusThreadMonitor::assignTaskDelayed()
+    */
+	template <typename F, typename... Args>
+    bool assignTask(const ecModBusThreadId& _threadId, F&& _callable, Args&&... _args)
+    {
+        bool bRtn = true;
+        if ((_threadId <= ecModBusThreadId::NONE) || (_threadId >= ecModBusThreadId::MAX))
+        {
+            MODBUSLOG_ERROR("ThreadId: %d is INVALID! Failed to assign task!", static_cast<int32_t>(_threadId));
+            bRtn = false;
+        }
+        else
+        {
+            if (m_threads.find(_threadId) == m_threads.end())
+            {
+                MODBUSLOG_ERROR("Cannot find thread have Id: %d! Falied to assign task!", static_cast<int32_t>(_threadId));
+                bRtn = false;
+            }
+            else
+            {
+                if (m_threads[_threadId])
+                {
+                    MODBUSLOG_INFO("Assigned task successfully into Thread (Id: %d)!", static_cast<int32_t>(_threadId));
+                    m_threads[_threadId]->assignTask(std::forward<F>(_callable), std::forward<Args...>(_args));
+                }
+                else
+                {
+                    MODBUSLOG_ERROR("Thread Id: %d is NULL! Failed to assign task!", static_cast<int32_t>(_threadId));
+                    bRtn = false;
+                }
+            }
+        }
+        return bRtn;
+    }
+
+    /*
+     * ModBusThreadMonitor::assignTaskDelayed schedules a callable to run **once after a delay**
+     * on a specific ModBusThread’s event loop.
+     *
+     * @tparam F     Callable type (free function, lambda, functor, or pointer-to-member).
+     * @tparam Args  Variadic parameters forwarded to the callable.
+     *
+     * @param[in] _threadId  Logical target thread id (must be within valid range).
+     * @param[in] _delayMs   Delay in milliseconds before invoking the callable.
+     * @param[in] _callable  The callable to execute after the delay.
+     * @param[in] _args...   Arguments forwarded to @_callable. For member function
+     *                       pointers, the first argument must be the target object.
+     *
+     * @return bool
+     *   - true  : Task was accepted and scheduled on the target thread.
+     *   - false : Invalid @_threadId, thread not found, or target thread pointer is null.
+     *
+     * @details
+     *  - The monitor uses a thread-affine scheduling mechanism (e.g., a per-thread single-shot)
+     *    so the callable executes **in the target thread** after @_delayMs.
+     *  - Non-blocking: the calling thread returns immediately.
+     *
+     * @note
+     *  - Requires the target thread to have a running event loop when the delay elapses.
+     *  - Ensure captured objects outlive the scheduled run time; use value captures or safe
+     *    weak references (`QPointer`, `std::weak_ptr`) to avoid use-after-free.
+     *
+     * @see ModBusThreadMonitor::assignTask()
+    */
+	template <typename F, typename... Args>
+    bool assignTaskDelayed(const ecModBusThreadId& _threadId, const uint64_t& _delayMs, F&& _callable, Args&&... _args)
+    {
+        bool bRtn = true;
+        if ((_threadId <= ecModBusThreadId::NONE) || (_threadId >= ecModBusThreadId::MAX))
+        {
+            MODBUSLOG_ERROR("ThreadId: %d is INVALID! Failed to assign task!", static_cast<int32_t>(_threadId));
+            bRtn = false;
+        }
+        else
+        {
+            if (m_threads.find(_threadId) == m_threads.end())
+            {
+                MODBUSLOG_ERROR("Cannot find thread have Id: %d! Falied to assign task!", static_cast<int32_t>(_threadId));
+                bRtn = false;
+            }
+            else
+            {
+                if (m_threads[_threadId])
+                {
+                    MODBUSLOG_INFO("Assigned task successfully into Thread (Id: %d)!", static_cast<int32_t>(_threadId));
+                    m_threads[_threadId]->assignTaskDelayed(_delayMs, std::forward<F>(_callable), std::forward<Args...>(_args));
+                }
+                else
+                {
+                    MODBUSLOG_ERROR("Thread Id: %d is NULL! Failed to assign task!", static_cast<int32_t>(_threadId));
+                    bRtn = false;
+                }
+            }
+        }
+        return bRtn;
+    }
+
 protected:
     /**
      * @brief Create ModBusThread associated with a given thread ID.
