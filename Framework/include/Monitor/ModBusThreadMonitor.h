@@ -182,13 +182,13 @@ protected:
      *  - The monitor owns the returned ModbusThread; do not delete it.
      *  - If creation fails (rare), returns nullptr.
      *
-     * @param[in]  id                 Logical thread identifier.
-     * @return     ModBusThread*      Pointer to the managed thread for @p id, or nullptr if not available.
+     * @param[in]  id        Logical thread identifier.
+     * @return     bool      Status of creating thread.
      *
      * @thread-safety
      *  Thread-safe. Internally synchronized.
      */
-    ModBusThread* createThread(const ecModBusThreadId&);
+    bool createThread(const ecModBusThreadId&);
 
 private:
 	ModBusThreadMonitor();

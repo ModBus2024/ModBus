@@ -278,3 +278,4 @@ using COMOD_ALGORITHM_COMMON_ANGLETOCOORDINATE = std::function<std::string(const
 using COMOD_ALGORITHM_COMMON_STRINGTONUMBER = std::function<double(const std::string&)>;
 
 extern std::string convertReceiverIdToString(const ecReceiverId& _receiverId);
+extern bool isValidThreadId(const ecModBusThreadId& _threadId);
