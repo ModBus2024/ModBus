@@ -1,6 +1,7 @@
 #pragma once
 #include <Core/pch.h>
 #include <Thread/ModBusThread.h>
+#include <Thread/ModBusThreadDefine.h>
 
 /*
  * ModBusThreadMonitor

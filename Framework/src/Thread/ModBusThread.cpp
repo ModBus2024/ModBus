@@ -1,6 +1,7 @@
 #include <Thread/ModBusThread.h>
 #include <Thread/ModBusTask.h>
 #include <Monitor/ModBusTimerMonitor.h>
+#include <Thread/ModBusThreadDefine.h>
 #include <CoMod.h> // Include Utilities
 
 ModBusThread::ModBusThread(const ecModBusThreadId& _threadId, QObject* _parent) :

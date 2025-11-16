@@ -32,6 +32,7 @@
 #define MAX_TASK 1000
 
 class ModBusTask;
+enum class ecModBusThreadId;
 class MOD_API ModBusThread : public QThread
 {
 	Q_OBJECT
