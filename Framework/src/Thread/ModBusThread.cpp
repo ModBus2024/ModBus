@@ -158,3 +158,11 @@ void ModBusThread::doTask(const std::shared_ptr<ModBusTask>& _task)
 		ModBusTimerMonitor::getInstance()->singleShot(nDelayMs, std::bind(&ModBusTask::execute, _task.get()), m_threadId);
 	}
 }
+
+ModBusThread* ModBusThread::currentThread()
+{
+	// Return current Thread instance.
+	ModBusThread* pCurrentThread = dynamic_cast<ModBusThread*>(QThread::currentThread());
+	if (!pCurrentThread) MODBUSLOG_WARNING("CurrentThread pointer is NULL! Failed to convert/get current Thread from QThread::currentThread");
+	return pCurrentThread;
+}

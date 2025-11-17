@@ -211,6 +211,8 @@ public:
         return bRtn;
     }
 
+    static ModBusThread* currentThread();
+
 protected:
     /*
      * ModBusThread::run overrides QThread::run() to ensure this worker has an internal

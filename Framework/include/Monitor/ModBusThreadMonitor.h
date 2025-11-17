@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <Core/pch.h>
 #include <Thread/ModBusThread.h>
 #include <Thread/ModBusThreadDefine.h>
@@ -40,7 +40,7 @@ public:
      * @details
      *  - Calls QObject::moveToThread(targetThread) in a safe, predictable way.
      *  - If @p obj already lives on the target thread, this is a no-op and returns true.
-     *  - Optionally schedules an initialization callback to run on the target thread’s event loop
+     *  - Optionally schedules an initialization callback to run on the target threadâ€™s event loop
      *    after the move, via Qt::QueuedConnection.
      *
      * @param[in]   obj              The QObject to move. Must be non-null.
@@ -50,14 +50,53 @@ public:
      * @note The monitor does not take ownership of @p obj; your code remains responsible for its lifetime.
      *
      * @thread-safety
-     *  Safe to call from any thread. The move is executed immediately (synchronously) in caller’s context,
+     *  Safe to call from any thread. The move is executed immediately (synchronously) in callerâ€™s context,
      *  and the @p onThreadInit runs asynchronously on the target thread.
      */
     bool registerObject(QObject*, const ecModBusThreadId&);
 
     /*
+     * ModBusThreadMonitor::destroyThread performs a **full teardown** of the ModBusThread
+     * identified by @_threadId. It first calls ModBusThreadMonitor::stopThread() to halt the
+     * thread, then performs cleanup and removes the thread from the monitorâ€™s registry.
+     *
+     * @param[in] _threadId  Logical id of the thread to destroy.
+     * @param[in] _waitMs    Grace period (milliseconds) forwarded to stopThread() (default: 2000 ms).
+     * @param[in] _bForce    If true, destroyThread forwards this to stopThread() to allow a last-resort
+     *                       force stop when graceful shutdown times out.
+     *
+     * @return bool
+     *   - true  : Thread was stopped (either gracefully or with forced terminate acknowledged),
+     *             all cleanup completed, and the registry entry was removed.
+     *   - false : Destruction could not be confirmed (e.g., stop timed out without force, force join
+     *             timed out, or cleanup/registry removal failed).
+     *
+     * @details
+     *  Teardown sequence:
+     *    1) **Validate & quarantine** the entry so no new tasks are accepted.
+     *    2) Call **stopThread(_threadId, _waitMs, _bForce)** and branch on the result:
+     *         - E_OK or E_FORCE_TERMINATED_ISSUED â†’ proceed to cleanup.
+     *         - E_WAIT_TIMED_OUT with !_bForce, E_FORCE_JOIN_TIMED_OUT, E_CALLED_FROM_SAME_THREAD,
+     *           E_INTERNAL_ERROR, etc. â†’ log and return false.
+     *    3) **Cleanup** owned resources: disconnect monitor-owned signals, stop per-thread timers,
+     *       schedule `deleteLater()` for registered QObjects (if not parented), and delete or
+     *       `deleteLater()` the ModBusThread object as appropriate.
+     *    4) **Deregister**: erase the mapping from the registry and clear stats/heartbeats.
+     *
+     * @note
+     *  - Thread-safe; not reentrant for the same @_threadId.
+     *  - If stopThread returned E_FORCE_TERMINATED_ISSUED, treat success as **degraded** and plan a
+     *    controlled application restart; continuing indefinitely after a forced kill is unsafe.
+     *  - On any cleanup failure (e.g., unable to erase registry), the method returns false after logging.
+     *
+     * @see ModBusThreadMonitor::stopThread(), ModBusThreadMonitor::rotateThread(),
+     *      ModBusThreadMonitor::assignTask(), ModBusThreadMonitor::registerObject()
+    */
+    bool destroyThread(const ecModBusThreadId& _threadId, const uint32_t& _waitMs=2000, const bool& _bForce=false);
+
+    /*
      * ModBusThreadMonitor::assignTask routes a callable to a specific ModBusThread
-     * for **immediate** execution on that thread’s event loop.
+     * for **immediate** execution on that threadâ€™s event loop.
      *
      * @tparam F     Callable type (free function, lambda, functor, or pointer-to-member).
      * @tparam Args  Variadic parameters forwarded to the callable.
@@ -72,8 +111,8 @@ public:
      *   - false : Invalid @_threadId, thread not found, or target thread pointer is null.
      *
      * @note
-     *  - Safe to call from any thread; the job runs in the **target thread’s** Qt event loop.
-     *  - The monitor performs only routing; lifetime of captured objects is the caller’s responsibility.
+     *  - Safe to call from any thread; the job runs in the **target threadâ€™s** Qt event loop.
+     *  - The monitor performs only routing; lifetime of captured objects is the callerâ€™s responsibility.
      *    Prefer value captures, `QPointer`, or `std::weak_ptr` when appropriate.
      *  - Overloaded member functions may require an explicit static_cast to disambiguate.
      *
@@ -114,7 +153,7 @@ public:
 
     /*
      * ModBusThreadMonitor::assignTaskDelayed schedules a callable to run **once after a delay**
-     * on a specific ModBusThread’s event loop.
+     * on a specific ModBusThreadâ€™s event loop.
      *
      * @tparam F     Callable type (free function, lambda, functor, or pointer-to-member).
      * @tparam Args  Variadic parameters forwarded to the callable.
@@ -175,6 +214,44 @@ public:
     }
 
 protected:
+    /*
+     * ModBusThreadMonitor::stopThread requests a **bounded, cooperative shutdown** of the
+     * ModBusThread identified by @_threadId and reports the outcome as a policy/result code.
+     * This method does **not** remove the threadâ€™s registry entry; it is typically invoked
+     * by ModBusThreadMonitor::destroyThread() as the first step of teardown.
+     *
+     * @param[in] _pThread   ModBusThread instance that need to stop.
+     * @param[in] _waitMs    Grace period (milliseconds) to allow a clean exit after issuing
+     *                       cancel/unblock + event-loop quit.
+     * @param[in] _bForce    If true and the thread did not exit within @_waitMs, attempt a
+     *                       last-resort `QThread::terminate()` followed by a short join window.
+     *
+     * @return eDestroyThreadError
+     *   - E_OK                    : Thread exited within @_waitMs (graceful stop succeeded).
+     *   - E_WAIT_TIMED_OUT        : Did not finish within @_waitMs (no force attempted or not needed).
+     *   - E_FORCE_TERMINATED_ISSUED : `terminate()` was called and join succeeded (success with warning).
+     *   - E_FORCE_JOIN_TIMED_OUT  : `terminate()` was called, but even the follow-up join window timed out.
+     *   - E_QUIT_NOT_CALLED       : Event-loop quit couldnâ€™t be issued (non-exec() run or invalid state).
+     *   - E_CALLED_FROM_SAME_THREAD: Caller is the same thread; joining would deadlock; operation rejected.
+     *   - E_INTERNAL_ERROR        : Unexpected failure during stop (invariant/exception).
+     *
+     * @details
+     *  Stop sequence:
+     *    1) Validate @_threadId and **quarantine** the thread (stop accepting new tasks).
+     *    2) Issue **cooperative cancel/unblock** (requestInterruption, signal CancelToken, break I/O waits).
+     *    3) If an event loop is present, call **quit()**.
+     *    4) Call **wait(@_waitMs)** to join.
+     *    5) If timed out and @_bForce is true, call **terminate()** and then **wait(short)** once more.
+     *
+     * @note
+     *  - Thread-safe; guarded access to the internal registry.
+     *  - Never invoke from the target thread itself; this API detects and returns E_CALLED_FROM_SAME_THREAD.
+     *  - `terminate()` is unsafe; if returned E_FORCE_TERMINATED_ISSUED, plan a controlled process restart.
+     *
+     * @see ModBusThreadMonitor::destroyThread(), ModBusThreadMonitor::rotateThread()
+    */
+    eDestroyThreadError stopThread(ModBusThread*, const uint32_t&, const bool&);
+
     /**
      * @brief Create ModBusThread associated with a given thread ID.
      *
@@ -199,8 +276,8 @@ private:
      * @brief Storage for all managed ModBusThread instances, indexed by logical thread id.
      *
      * @details
-     *  - Key:   ecModBusThreadId — a strongly typed identifier for each logical thread in the Modbus app.
-     *  - Value: ModBusThread* — the monitor-owned thread controller/wrapper (non-null after successful creation).
+     *  - Key:   ecModBusThreadId â€” a strongly typed identifier for each logical thread in the Modbus app.
+     *  - Value: ModBusThread* â€” the monitor-owned thread controller/wrapper (non-null after successful creation).
      *
      *  Ownership & lifetime:
      *   - The ModBusThreadMonitor is the sole owner of the ModBusThread* values stored here.
