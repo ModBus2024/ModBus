@@ -69,7 +69,7 @@ public:
 	ModBusThread(const ecModBusThreadId&, QObject* _parent=nullptr);
 	virtual ~ModBusThread();
 
-	MOD_FORCE_INLINE ecModBusThreadId getThreadId() const;
+    MOD_FORCE_INLINE ecModBusThreadId getThreadId() const { return m_threadId; }
 
     /*
      * ModBusThread::registerObject moves a QObject into this thread and wires safe cleanup.

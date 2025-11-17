@@ -17,11 +17,6 @@ ModBusThread::~ModBusThread()
 	ModBusTimerMonitor::getInstance()->destroyTimer(m_internalTimerId);
 }
 
-ecModBusThreadId ModBusThread::getThreadId() const
-{
-	return m_threadId;
-}
-
 bool ModBusThread::registerObject(QObject* _obj)
 {
 	bool bRtn = true;
