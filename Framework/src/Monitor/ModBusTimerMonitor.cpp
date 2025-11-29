@@ -209,11 +209,18 @@ void ModBusTimerMonitor::cleanTimer(const int32_t& _timerId)
     std::lock_guard<std::mutex> lock(m_cleanTimerLock);
 
     // Remove Timer Pointer from specified container
-    auto& storedMap = (_timerId < static_cast<int32_t>(ecModBusTimerId::MAX)) ? m_mainTimers : m_tempTimers;
+    MODBUSLOG_DEBUG("Cleaning ModBusTimer Id: %d!", _timerId);
+
+    const bool bIsMainTimer = (_timerId < static_cast<int32_t>(ecModBusTimerId::MAX));
+    auto& storedMap = (bIsMainTimer) ? m_mainTimers : m_tempTimers;
     storedMap.erase(_timerId);
 
     // Push destroyed TimerId to Timer FIFO to reused
-    CoMod::Algorithm::Timer::enqueueTimerId(_timerId);
+    if (!bIsMainTimer)
+    {
+        MODBUSLOG_INFO("Removed Temp Timer Id: %d from TempTimerList! RollBack TimerId to Queue!", _timerId);
+        CoMod::Algorithm::Timer::enqueueTimerId(_timerId);
+    }
 }
 
 void ModBusTimerMonitor::destroyAllTimer()

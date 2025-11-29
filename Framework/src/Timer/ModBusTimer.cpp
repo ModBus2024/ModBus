@@ -324,15 +324,20 @@ std::pair<bool, std::string> ModBusTimer::onInitTimer()
 
 void ModBusTimer::onCleanTimer()
 {
-    MODBUSLOG_INFO("Cleanning ModBusTimer - Id: %d - Free internal timer", static_cast<int>(m_timerId));
+    MODBUSLOG_INFO("Cleanning ModBusTimer - Id: %d - Free internal timer", m_timerId);
 
     // Free State Array
-    delete [] m_timerStates;
+    for (int i = static_cast<int>(ecTimerState::NONE) + 1; i < static_cast<int>(ecTimerState::MAX); i++)
+    {
+        MODBUSLOG_DEBUG("Freeing memory for State: %s", m_timerStates[i]->getStateName().c_str());
+        MOD_FREE_MEMORY(m_timerStates[i]);
+    }
 
     // Notify to ModBusTimerMonitor to clean this Timer
     if (m_pCleanCallBack)
     {
         // CallBack
+        MODBUSLOG_DEBUG("Notifying Back to ModBusTimerMonitor to clean Timer Id: %d!", m_timerId);
         m_pCleanCallBack(m_timerId);
     }
     else MODBUSLOG_WARNING("Cannot Notify ModBusTimerMonitor to clean this Timer! Clean CallBack is NULL!");
@@ -340,7 +345,11 @@ void ModBusTimer::onCleanTimer()
 
 void ModBusTimer::onTimeout()
 {
-    if (static_cast<ecModBusTimerId>(m_timerId) != ecModBusTimerId::MODBUSTIMER_MAIN) MODBUSLOG_INFO("ModBusTimer -- Id: %d EXPIRED!", static_cast<int>(m_timerId));
+    // Dump Timed Out Log
+    const bool bPrintLogFlag = (static_cast<ecModBusTimerId>(m_timerId) != ecModBusTimerId::MODBUSTIMER_MAIN) && (m_timerId < static_cast<int32_t>(ecModBusTimerId::MAX));
+    if (bPrintLogFlag) MODBUSLOG_INFO("ModBusTimer -- Id: %d EXPIRED!", static_cast<int>(m_timerId));
+
+    // Callback handling
     if (m_pCallBack)
     {
         // Run timed out callback
