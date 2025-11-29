@@ -221,6 +221,22 @@ public:
         return bRtn;
     }
 
+    /**
+     * @brief Create ModBusThread associated with a given thread ID.
+     *
+     * @details
+     *  - Lazily creates the ModBusThread on first access.
+     *  - The monitor owns the returned ModbusThread; do not delete it.
+     *  - If creation fails (rare), returns nullptr.
+     *
+     * @param[in]  id        Logical thread identifier.
+     * @return     bool      Status of creating thread.
+     *
+     * @thread-safety
+     *  Thread-safe. Internally synchronized.
+     */
+    bool createThread(const ecModBusThreadId&);
+
 protected:
     /*
      * ModBusThreadMonitor::stopThread requests a **bounded, cooperative shutdown** of the
@@ -259,22 +275,6 @@ protected:
      * @see ModBusThreadMonitor::destroyThread(), ModBusThreadMonitor::rotateThread()
     */
     eDestroyThreadError stopThread(ModBusThread*, const uint32_t&, const bool&);
-
-    /**
-     * @brief Create ModBusThread associated with a given thread ID.
-     *
-     * @details
-     *  - Lazily creates the ModBusThread on first access.
-     *  - The monitor owns the returned ModbusThread; do not delete it.
-     *  - If creation fails (rare), returns nullptr.
-     *
-     * @param[in]  id        Logical thread identifier.
-     * @return     bool      Status of creating thread.
-     *
-     * @thread-safety
-     *  Thread-safe. Internally synchronized.
-     */
-    bool createThread(const ecModBusThreadId&);
 
 private:
 	ModBusThreadMonitor();
