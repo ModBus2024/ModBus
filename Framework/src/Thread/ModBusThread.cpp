@@ -55,7 +55,10 @@ bool ModBusThread::registerObject(QObject* _obj)
 
 void ModBusThread::run()
 {
-	MODBUSLOG_INFO("Running ModBusThread (Id: %d)....", static_cast<int32_t>(m_threadId));
+
+	/* Collect current Thread POSIX Id */
+	m_POSIXThreadId = getCurrentNativeThreadId();
+	MODBUSLOG_INFO("Running ModBusThread (Id: %d) - POSIX Id: %u", static_cast<int32_t>(m_threadId), m_POSIXThreadId);
 	if ((m_threadId <= ecModBusThreadId::CORE_ZONE_BEGIN) || (m_threadId >= ecModBusThreadId::CORE_ZONE_END))
 	{
 		// Handle internal timer (run mainLoop) if ModBusThread is not CORE THREAD
@@ -160,4 +163,26 @@ ModBusThread* ModBusThread::currentThread()
 	ModBusThread* pCurrentThread = dynamic_cast<ModBusThread*>(QThread::currentThread());
 	if (!pCurrentThread) MODBUSLOG_WARNING("CurrentThread pointer is NULL! Failed to convert/get current Thread from QThread::currentThread");
 	return pCurrentThread;
+}
+
+uint32_t ModBusThread::getCurrentNativeThreadId()
+{
+#if defined(Q_OS_WIN)
+	return static_cast<std::uint32_t>(::GetCurrentThreadId());
+#elif defined(Q_OS_LINUX) || defined(Q_OS_ANDROID)
+#ifdef SYS_gettid
+	return static_cast<std::uint32_t>(::syscall(SYS_gettid));
+#else
+	// glibc ≥ 2.30 has gettid() in unistd.h
+	return static_cast<std::uint32_t>(::gettid());
+#endif
+#elif defined(Q_OS_MAC)
+	std::uint32_t tid = 0;
+	(void) ::pthread_threadid_np(nullptr, &tid);
+	return tid;
+#else
+	// Portable fallback: stable numeric hash of std::thread::id
+	auto sid = std::this_thread::get_id();
+	return static_cast<std::uint32_t>(std::hash<std::thread::id>{}(sid));
+#endif
 }

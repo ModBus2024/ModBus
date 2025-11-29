@@ -298,8 +298,42 @@ protected:
     */
     void doTask(const std::shared_ptr<ModBusTask>&);
 
+    /*
+     * ModBusThread::getCurrentNativeThreadId
+     * ----------------------------
+     * @brief Return the operating system's integer thread identifier for this worker.
+     *
+     * @details
+     *  Exposes the native TID/DWORD captured from inside this QThread’s execution context.
+     *  The value is obtained in `run()` (or a slot connected to `started`) using a
+     *  platform-specific call (e.g., Linux: gettid/syscall(SYS_gettid),
+     *  Windows: GetCurrentThreadId, macOS: pthread_threadid_np) and cached in
+     *  an atomic member (e.g., `std::atomic<uint64_t> m_nativeTid{0}`).
+     *
+     *  This method does not query the OS on each call; it simply returns the cached value.
+     *  If the thread has not started yet, or the id has not been captured, it returns 0.
+     *
+     * @returns
+     *  - A non-zero unsigned integer representing the native thread id once available.
+     *  - 0 if the thread has not started or the id is not yet captured.
+     *
+     * @thread-safety
+     *  - Lock-free and safe to call from any thread.
+     *
+     * @usage
+     *  - Call `getCurrentNativeThreadId()` for logging, diagnostics, correlation with OS tools (top/ps, ETW).
+     *  - Do not use it for synchronization; treat it as an identifier only.
+     *
+     * @notes
+     *  - Ensure the capture happens inside this thread (e.g., at the beginning of `run()`):
+     *      `m_nativeTid.store(currentNativeThreadId(), std::memory_order_release);`
+     *  - The value is only meaningful while the thread is alive. It is not reused across thread lifetimes.
+    */
+    MOD_FORCE_INLINE uint32_t getCurrentNativeThreadId();
+
 private:
 	ecModBusThreadId m_threadId;
+    uint32_t m_POSIXThreadId;
     int32_t m_internalTimerId{ static_cast<int32_t>(DWORD_MAX) };
     std::mutex m_assignTaskLock;
     std::queue<std::shared_ptr<ModBusTask>> m_taskQueue;
