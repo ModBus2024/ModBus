@@ -1,5 +1,4 @@
-#include <Thread/ModBusThread.h>
-#include <Thread/ModBusTask.h>
+﻿#include <Thread/ModBusThread.h>
 #include <Monitor/ModBusTimerMonitor.h>
 #include <Thread/ModBusThreadDefine.h>
 #include <CoMod.h> // Include Utilities
@@ -153,7 +152,7 @@ void ModBusThread::doTask(const std::shared_ptr<ModBusTask>& _task)
 		// Get time until deadline
 		const uint32_t nDelayMs = static_cast<uint32_t>(_task->timeUntilDeadline());
 		// Run singleShot after nDelayMs (Execute in this Thread)
-		ModBusTimerMonitor::getInstance()->singleShot(nDelayMs, std::bind(&ModBusTask::execute, _task.get()), m_threadId);
+		ModBusTimerMonitor::getInstance()->singleShot(nDelayMs, std::bind(&ModBusThread::doTask, this, _task), m_threadId);
 	}
 }
 

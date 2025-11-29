@@ -2,6 +2,7 @@
 #include <Core/pch.h>
 #include <Common/ModBusDef.h>
 #include <Common/ModBusLoggerDef.h>
+#include <Thread/ModBusTask.h>
 
 // Include Qt Framework QThread in ModBusThread internally -> Prevent another service can create QThread by itself
 #include <QThread>
@@ -31,7 +32,6 @@
 // Max ModBusTask in TaskQueue
 #define MAX_TASK 1000
 
-class ModBusTask;
 enum class ecModBusThreadId;
 class MOD_API ModBusThread : public QThread
 {
