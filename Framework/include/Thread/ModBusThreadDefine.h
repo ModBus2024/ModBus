@@ -148,5 +148,6 @@ enum eDestroyThreadError: uint32_t
 
 // Timeout value should wait after QThread::terminate be called (Miliseconds)
 #define FORCE_TERMINATE_TIME_OUT 200
+#define MODBUS_THREAD_LOOP_DELAY 200
 
 extern bool isBoundaryThreadId(const ecModBusThreadId& _threadId);

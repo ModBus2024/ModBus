@@ -30,7 +30,7 @@
 */
 
 // Max ModBusTask in TaskQueue
-#define MAX_TASK 1000
+#define MAX_TASK 100
 
 enum class ecModBusThreadId;
 class MOD_API ModBusThread : public QThread
@@ -395,6 +395,8 @@ private:
     uint32_t m_POSIXThreadId;
     int32_t m_internalTimerId{ static_cast<int32_t>(DWORD_MAX) };
     std::mutex m_assignTaskLock;
+    // Vector stored main task
     std::queue<std::shared_ptr<ModBusTask>> m_taskQueue;
+    // Vector stored running task
     std::vector<std::shared_ptr<ModBusTask>> m_vRunningTask;
 };

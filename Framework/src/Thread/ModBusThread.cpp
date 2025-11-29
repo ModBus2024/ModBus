@@ -26,6 +26,7 @@ bool ModBusThread::registerObject(QObject* _obj)
 	}
 	else
 	{
+		MODBUSLOG_DEBUG("Registering Object to This Thread (Id: %d)!", static_cast<int32_t>(m_threadId));
 		/*
 		 * Move this object's owner ship to this thread
 		 * -> This Object will live in this Thread's event loop 
@@ -69,7 +70,7 @@ void ModBusThread::run()
 			// Create internal ModBusTimer
 			auto pCallBack = std::bind(&ModBusThread::mainLoop, this);
 			// Create new ModbusTimer
-			const bool bStatus = ModBusTimerMonitor::getInstance()->createTimer(m_internalTimerId, 0, MODBUS_MAIN_DELAYTIME, pCallBack, m_threadId);
+			const bool bStatus = ModBusTimerMonitor::getInstance()->createTimer(m_internalTimerId, 0, MODBUS_THREAD_LOOP_DELAY, pCallBack, m_threadId);
 
 			// Handle if create ModBusTimer failed
 			if (!bStatus)

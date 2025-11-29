@@ -32,7 +32,7 @@ ModBusThreadMonitor* ModBusThreadMonitor::getInstance()
 
 ModBusThreadMonitor::ModBusThreadMonitor()
 {
-	/* Do nothing at this moment... */
+    MODBUSLOG_INFO("[Singleton] Created new ModBusThreadMonitor Instance!!");
 }
 
 ModBusThreadMonitor::~ModBusThreadMonitor()
@@ -43,13 +43,22 @@ ModBusThreadMonitor::~ModBusThreadMonitor()
 bool ModBusThreadMonitor::registerObject(QObject* _obj, const ecModBusThreadId& _threadId)
 {
 	bool bRtn = true;
+	ModBusThread* pThread = nullptr;
 	// Check if _threadId is valid
 	if ((_threadId > ecModBusThreadId::NONE) && (_threadId < ecModBusThreadId::MAX))
 	{
-		if (m_threads.find(_threadId) != m_threads.end())
+		bool bCreateThreadFlag = true;
+		if (m_threads.find(_threadId) == m_threads.end())
 		{
-			// Get specified ModBusThread instance
-			ModBusThread* pThread = m_threads[_threadId];
+			// Request create a new ModBusThread and start in case Thread is not exist before
+			MODBUSLOG_WARNING("ThreadId (%d) is not exist! Consider to create a new one...", static_cast<int32_t>(_threadId));
+			bCreateThreadFlag = createThread(_threadId);
+		}
+
+		// Get specified ModBusThread instance
+		if (bCreateThreadFlag)
+		{
+			pThread = m_threads[_threadId];
 			if (pThread)
 			{
 				// If instance is exist (Not NULL) -> Perform register obj
@@ -59,13 +68,13 @@ bool ModBusThreadMonitor::registerObject(QObject* _obj, const ecModBusThreadId& 
 			else
 			{
 				MODBUSLOG_ERROR("Thread with Id (%d) is NULL!", static_cast<int32_t>(_threadId));
+				bRtn = false;
 			}
 		}
 		else
 		{
-			MODBUSLOG_WARNING("ThreadId (%d) is not exist! Consider to create a new one...", static_cast<int32_t>(_threadId));
-			// Request create a new ModBusThread and start
-			bRtn = createThread(_threadId);
+			MODBUSLOG_ERROR("Thread with Id (%d) is created FAILED!", static_cast<int32_t>(_threadId));
+			bRtn = false;
 		}
 	}
 	else
