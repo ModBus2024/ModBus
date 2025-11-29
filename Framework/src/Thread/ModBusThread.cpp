@@ -66,7 +66,7 @@ void ModBusThread::run()
 		if (m_internalTimerId == DWORD_MAX)
 		{
 			// Generate new TimerId
-			m_internalTimerId = CoMod::Algorithm::Timer::generateTemporaryTimerId(static_cast<int32_t>(ecModBusTimerId::MAX));
+			m_internalTimerId = CoMod::Algorithm::Timer::generateTemporaryTimerId();
 			// Create internal ModBusTimer
 			auto pCallBack = std::bind(&ModBusThread::mainLoop, this);
 			// Create new ModbusTimer
