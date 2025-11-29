@@ -72,6 +72,64 @@ public:
     MOD_FORCE_INLINE ecModBusThreadId getThreadId() const { return m_threadId; }
 
     /*
+     * ModBusThread::onFinalize
+     * ------------------------
+     * Perform final, idempotent cleanup for this ModBusThread just before it is discarded.
+     *
+     * @brief
+     *  Releases per-thread resources and detaches framework wiring after the worker has stopped.
+     *  This hook is invoked exactly once per thread life-cycle by the ModBusThreadMonitor during
+     *  teardown (e.g., from destroyThread/rotateThread), after the event loop has exited or is
+     *  guaranteed not to execute further tasks.
+     *
+     * @invariants
+     *  - Must be **idempotent**: safe to call multiple times without side effects.
+     *  - Must be **non-throwing** (`noexcept` preferred): exceptions during teardown are fatal.
+     *  - Must **not block** on long operations; use best-effort cleanups.
+     *
+     * @expected-call-order
+     *  1) Monitor quarantines the thread (no new tasks accepted).
+     *  2) Monitor requests cooperative stop (cancel tokens, requestInterruption, unblocks I/O).
+     *  3) Event loop exits (`quit()` + `wait()` succeeds) or the thread is otherwise confirmed finished.
+     *  4) **onFinalize() is called** to release residual resources and detach signals.
+     *  5) Monitor removes registry entry and deletes the thread object.
+     *
+     * @thread-affinity
+     *  - Prefer to run **on the thread’s affinity** (the QObject owner thread), *after* the worker
+     *    native thread has finished. If invoked from another thread, only perform actions that are
+     *    safe cross-thread (e.g., disconnects using this as sender); avoid touching child QObjects
+     *    that require affinity unless using `deleteLater()`.
+     *
+     * @what-it-should-do
+     *  - Stop and clear **internal timers** (including the internal tick timer, if present).
+     *  - Disconnect **monitor-owned** signal/slot connections.
+     *  - Flush and clear **task queues / pending jobs**; drop or mark any remaining jobs as canceled.
+     *  - Release **per-thread resources** (handles, sockets, file descriptors, caches, statistics).
+     *  - Emit optional **final metrics** (durations, counts, last heartbeat) to diagnostics.
+     *  - Null/reset weak references back to the monitor to prevent use-after-free.
+     *
+     * @what-it-should-NOT-do
+     *  - Do **not** start or post new work.
+     *  - Do **not** call `quit()` / `wait()` / `terminate()` here (that’s the monitor’s job).
+     *  - Do **not** delete foreign-affinity QObjects directly; prefer `deleteLater()` or let
+     *    monitor-owned `finished -> deleteLater` connections do the cleanup.
+     *
+     * @post
+     *  - The thread object is detached from external resources and safe to destroy.
+     *  - All internal book-keeping (`m_internalTimerId`, queues, stats) is reset to defaults.
+     *
+     * @returns
+     *  void
+     *
+     * @notes
+     *  - If the thread did not reach a fully initialized state, onFinalize() must still succeed
+     *    (check pointers/handles for null and return quietly).
+     *  - Keep this function short and predictable; it runs in shutdown paths and may be invoked
+     *    during error handling.
+    */
+    void onFinalize();
+
+    /*
      * ModBusThread::registerObject moves a QObject into this thread and wires safe cleanup.
      *
      * @param[in] _obj  The QObject to register with this ModBusThread. Must be a valid pointer.

@@ -12,8 +12,8 @@ ModBusThread::ModBusThread(const ecModBusThreadId& _threadId, QObject* _parent) 
 
 ModBusThread::~ModBusThread()
 {
-	// Implement safety mechanism to cleanning Thread
-	ModBusTimerMonitor::getInstance()->destroyTimer(m_internalTimerId);
+	// ModBusThread destroying: Calling Finalize
+	this->onFinalize();
 }
 
 bool ModBusThread::registerObject(QObject* _obj)
@@ -163,6 +163,11 @@ ModBusThread* ModBusThread::currentThread()
 	ModBusThread* pCurrentThread = dynamic_cast<ModBusThread*>(QThread::currentThread());
 	if (!pCurrentThread) MODBUSLOG_WARNING("CurrentThread pointer is NULL! Failed to convert/get current Thread from QThread::currentThread");
 	return pCurrentThread;
+}
+
+void ModBusThread::onFinalize()
+{
+	MODBUSLOG_INFO("Destroying ModBusThread Id: %d!", static_cast<int32_t>(m_threadId));
 }
 
 uint32_t ModBusThread::getCurrentNativeThreadId()
