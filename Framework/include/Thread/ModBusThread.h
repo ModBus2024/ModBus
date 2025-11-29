@@ -281,8 +281,7 @@ protected:
      * Executes a single Modbus-related task in the context of this thread.
      *
      * @param[in] job The Modbus job (callable) to execute, represented by a WORK_FUNC object.
-     * @param[out] <bool> Result of task execution (true if job executed successfully, false otherwise).
-     * @param[out] <std::string> Status message providing details of the execution result or failure cause.
+     * @param[in] Flag to decided need to check task is expired or not (In case doTask run delayed Task)
      *
      * @details
      *  - This method is typically called internally by mainLoop() or ModBusThreadMonitor.
@@ -293,10 +292,12 @@ protected:
      *  - Execution is synchronous within this thread’s context, ensuring thread-safe Modbus access.
      *  - Can be extended to include timing metrics, error recovery, or task retries.
      *  - Should not be invoked directly by external modules; prefer assignTask() or assignTaskDelayed().
+     *  - In case assignTaskDelayed(), if Task did not expired, this function will be called again after remaining timeout.
+     *      At this re-call, no need to check if task is expired or not.
      *
      * @see assignTask(), assignTaskDelayed(), mainLoop()
     */
-    void doTask(const std::shared_ptr<ModBusTask>&);
+    void doTask(const std::shared_ptr<ModBusTask>&, const bool& _bCheckExpired=true);
 
     /*
      * ModBusThread::getCurrentNativeThreadId

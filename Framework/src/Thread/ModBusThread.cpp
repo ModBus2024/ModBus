@@ -128,7 +128,7 @@ void ModBusThread::mainLoop()
 	std::vector<std::shared_ptr<ModBusTask>>().swap(m_vRunningTask);
 }
 
-void ModBusThread::doTask(const std::shared_ptr<ModBusTask>& _task)
+void ModBusThread::doTask(const std::shared_ptr<ModBusTask>& _task, const bool& _bCheckExpired)
 {
 	/* vu.chu: This logic should have Internal Watchdog to track running task
 	* If run time take longer than 30 seconds -> Need to raise warning
@@ -142,17 +142,18 @@ void ModBusThread::doTask(const std::shared_ptr<ModBusTask>& _task)
 		return;
 	}
 
-	if (_task->isExpired())
+	if ((_bCheckExpired == false) || (_task->isExpired()))
 	{
 		// This Task is expired -> Run immediately
+		// If Task is not expired, but _bCheckExpired flag is false -> Run immediatly
 		_task->execute();
 	}
 	else
 	{
 		// Get time until deadline
 		const uint32_t nDelayMs = static_cast<uint32_t>(_task->timeUntilDeadline());
-		// Run singleShot after nDelayMs (Execute in this Thread)
-		ModBusTimerMonitor::getInstance()->singleShot(nDelayMs, std::bind(&ModBusThread::doTask, this, _task), m_threadId);
+		// Run singleShot after nDelayMs (Execute in this Thread). This time, no need to check expired of task
+		ModBusTimerMonitor::getInstance()->singleShot(nDelayMs, std::bind(&ModBusThread::doTask, this, _task, false), m_threadId);
 	}
 }
 
