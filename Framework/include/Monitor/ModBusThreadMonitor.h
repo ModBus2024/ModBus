@@ -139,7 +139,7 @@ public:
                 if (m_threads[_threadId])
                 {
                     MODBUSLOG_INFO("Assigned task successfully into Thread (Id: %d)!", static_cast<int32_t>(_threadId));
-                    m_threads[_threadId]->assignTask(std::forward<F>(_callable), std::forward<Args...>(_args));
+                    m_threads[_threadId]->assignTask(std::forward<F>(_callable), std::forward<Args>(_args)...);
                 }
                 else
                 {
@@ -200,8 +200,16 @@ public:
             {
                 if (m_threads[_threadId])
                 {
-                    MODBUSLOG_INFO("Assigned task successfully into Thread (Id: %d)!", static_cast<int32_t>(_threadId));
-                    m_threads[_threadId]->assignTaskDelayed(_delayMs, std::forward<F>(_callable), std::forward<Args...>(_args));
+                    const bool bAssignFlag = m_threads[_threadId]->assignTaskDelayed(_delayMs, std::forward<F>(_callable), std::forward<Args>(_args)...);
+                    if (bAssignFlag)
+                    {
+                        MODBUSLOG_INFO("Assigned task successfully into Thread (Id: %d)!", static_cast<int32_t>(_threadId));
+                    }
+                    else
+                    {
+                        MODBUSLOG_INFO("Assigned task FAILED into Thread (Id: %d)!", static_cast<int32_t>(_threadId));
+                        bRtn = false;
+                    }
                 }
                 else
                 {
