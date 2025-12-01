@@ -57,7 +57,7 @@ namespace CoMod
             *    If the process runs long enough, the 32-bit counter could wrap. If this is a concern,
             *    consider switching @c nId to 64-bit or adding wraparound detection/handling.
             */
-            int32_t generateTemporaryTimerId(const int32_t&);
+            int32_t generateTemporaryTimerId();
             void enqueueTimerId(const int32_t&);
 			extern std::mutex generateIdLock;
 			extern std::queue<int32_t> qReusedId;

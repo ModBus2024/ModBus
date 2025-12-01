@@ -1,6 +1,6 @@
-#include <Thread/ModBusThread.h>
-#include <Thread/ModBusTask.h>
+﻿#include <Thread/ModBusThread.h>
 #include <Monitor/ModBusTimerMonitor.h>
+#include <Thread/ModBusThreadDefine.h>
 #include <CoMod.h> // Include Utilities
 
 ModBusThread::ModBusThread(const ecModBusThreadId& _threadId, QObject* _parent) :
@@ -12,13 +12,8 @@ ModBusThread::ModBusThread(const ecModBusThreadId& _threadId, QObject* _parent) 
 
 ModBusThread::~ModBusThread()
 {
-	// Implement safety mechanism to cleanning Thread
-	ModBusTimerMonitor::getInstance()->destroyTimer(m_internalTimerId);
-}
-
-ecModBusThreadId ModBusThread::getThreadId() const
-{
-	return m_threadId;
+	// ModBusThread destroying: Calling Finalize
+	this->onFinalize();
 }
 
 bool ModBusThread::registerObject(QObject* _obj)
@@ -31,6 +26,7 @@ bool ModBusThread::registerObject(QObject* _obj)
 	}
 	else
 	{
+		MODBUSLOG_DEBUG("Registering Object to This Thread (Id: %d)!", static_cast<int32_t>(m_threadId));
 		/*
 		 * Move this object's owner ship to this thread
 		 * -> This Object will live in this Thread's event loop 
@@ -59,19 +55,22 @@ bool ModBusThread::registerObject(QObject* _obj)
 
 void ModBusThread::run()
 {
-	MODBUSLOG_INFO("Running ModBusThread (Id: %d)....", static_cast<int32_t>(m_threadId));
-	if ((m_threadId < ecModBusThreadId::CORE_ZONE_BEGIN) || (m_threadId > ecModBusThreadId::CORE_ZONE_END))
+
+	/* Collect current Thread POSIX Id */
+	m_POSIXThreadId = getCurrentNativeThreadId();
+	MODBUSLOG_INFO("Running ModBusThread (Id: %d) - POSIX Id: %u", static_cast<int32_t>(m_threadId), m_POSIXThreadId);
+	if ((m_threadId <= ecModBusThreadId::CORE_ZONE_BEGIN) || (m_threadId >= ecModBusThreadId::CORE_ZONE_END))
 	{
 		// Handle internal timer (run mainLoop) if ModBusThread is not CORE THREAD
 		MODBUSLOG_INFO("Thread is not CORE_THREAD! Creating Internal Timer...!");
 		if (m_internalTimerId == DWORD_MAX)
 		{
 			// Generate new TimerId
-			m_internalTimerId = CoMod::Algorithm::Timer::generateTemporaryTimerId(static_cast<int32_t>(ecModBusTimerId::MAX));
+			m_internalTimerId = CoMod::Algorithm::Timer::generateTemporaryTimerId();
 			// Create internal ModBusTimer
 			auto pCallBack = std::bind(&ModBusThread::mainLoop, this);
 			// Create new ModbusTimer
-			const bool bStatus = ModBusTimerMonitor::getInstance()->createTimer(m_internalTimerId, 0, MODBUS_MAIN_DELAYTIME, pCallBack, m_threadId);
+			const bool bStatus = ModBusTimerMonitor::getInstance()->createTimer(m_internalTimerId, 0, MODBUS_THREAD_LOOP_DELAY, pCallBack, m_threadId);
 
 			// Handle if create ModBusTimer failed
 			if (!bStatus)
@@ -130,7 +129,7 @@ void ModBusThread::mainLoop()
 	std::vector<std::shared_ptr<ModBusTask>>().swap(m_vRunningTask);
 }
 
-void ModBusThread::doTask(const std::shared_ptr<ModBusTask>& _task)
+void ModBusThread::doTask(const std::shared_ptr<ModBusTask>& _task, const bool& _bCheckExpired)
 {
 	/* vu.chu: This logic should have Internal Watchdog to track running task
 	* If run time take longer than 30 seconds -> Need to raise warning
@@ -144,16 +143,52 @@ void ModBusThread::doTask(const std::shared_ptr<ModBusTask>& _task)
 		return;
 	}
 
-	if (_task->isExpired())
+	if ((_bCheckExpired == false) || (_task->isExpired()))
 	{
 		// This Task is expired -> Run immediately
+		// If Task is not expired, but _bCheckExpired flag is false -> Run immediatly
 		_task->execute();
 	}
 	else
 	{
 		// Get time until deadline
 		const uint32_t nDelayMs = static_cast<uint32_t>(_task->timeUntilDeadline());
-		// Run singleShot after nDelayMs (Execute in this Thread)
-		ModBusTimerMonitor::getInstance()->singleShot(nDelayMs, std::bind(&ModBusTask::execute, _task.get()), m_threadId);
+		// Run singleShot after nDelayMs (Execute in this Thread). This time, no need to check expired of task
+		ModBusTimerMonitor::getInstance()->singleShot(nDelayMs, std::bind(&ModBusThread::doTask, this, _task, false), m_threadId);
 	}
+}
+
+ModBusThread* ModBusThread::currentThread()
+{
+	// Return current Thread instance.
+	ModBusThread* pCurrentThread = dynamic_cast<ModBusThread*>(QThread::currentThread());
+	if (!pCurrentThread) MODBUSLOG_WARNING("CurrentThread pointer is NULL! Failed to convert/get current Thread from QThread::currentThread");
+	return pCurrentThread;
+}
+
+void ModBusThread::onFinalize()
+{
+	MODBUSLOG_INFO("Destroying ModBusThread Id: %d!", static_cast<int32_t>(m_threadId));
+}
+
+uint32_t ModBusThread::getCurrentNativeThreadId()
+{
+#if defined(Q_OS_WIN)
+	return static_cast<std::uint32_t>(::GetCurrentThreadId());
+#elif defined(Q_OS_LINUX) || defined(Q_OS_ANDROID)
+#ifdef SYS_gettid
+	return static_cast<std::uint32_t>(::syscall(SYS_gettid));
+#else
+	// glibc ≥ 2.30 has gettid() in unistd.h
+	return static_cast<std::uint32_t>(::gettid());
+#endif
+#elif defined(Q_OS_MAC)
+	std::uint32_t tid = 0;
+	(void) ::pthread_threadid_np(nullptr, &tid);
+	return tid;
+#else
+	// Portable fallback: stable numeric hash of std::thread::id
+	auto sid = std::this_thread::get_id();
+	return static_cast<std::uint32_t>(std::hash<std::thread::id>{}(sid));
+#endif
 }

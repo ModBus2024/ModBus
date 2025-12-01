@@ -189,22 +189,6 @@ enum class ecModBusTimerId
     MAX
 };
 
-enum class ecModBusThreadId
-{
-	NONE = -1,
-	CORE_ZONE_BEGIN,
-	/* Core Thread Zone*/
-	MODBUSTHREAD_BACKEND,
-	MODBUSTHREAD_TIMER,
-	CORE_ZONE_END,
-	/*-----------------*/
-	SERVICE_ZONE_BEGIN,
-	/* Service Thread Zone*/
-	SERVICE_ZONE_END,
-	/*-----------------*/
-	MAX
-};
-
 enum MOD_ERROR
 {
 	E_ERROR = -1,

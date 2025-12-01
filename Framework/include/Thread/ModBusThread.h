@@ -2,6 +2,7 @@
 #include <Core/pch.h>
 #include <Common/ModBusDef.h>
 #include <Common/ModBusLoggerDef.h>
+#include <Thread/ModBusTask.h>
 
 // Include Qt Framework QThread in ModBusThread internally -> Prevent another service can create QThread by itself
 #include <QThread>
@@ -29,9 +30,9 @@
 */
 
 // Max ModBusTask in TaskQueue
-#define MAX_TASK 1000
+#define MAX_TASK 100
 
-class ModBusTask;
+enum class ecModBusThreadId;
 class MOD_API ModBusThread : public QThread
 {
 	Q_OBJECT
@@ -68,7 +69,65 @@ public:
 	ModBusThread(const ecModBusThreadId&, QObject* _parent=nullptr);
 	virtual ~ModBusThread();
 
-	MOD_FORCE_INLINE ecModBusThreadId getThreadId() const;
+    MOD_FORCE_INLINE ecModBusThreadId getThreadId() const { return m_threadId; }
+
+    /*
+     * ModBusThread::onFinalize
+     * ------------------------
+     * Perform final, idempotent cleanup for this ModBusThread just before it is discarded.
+     *
+     * @brief
+     *  Releases per-thread resources and detaches framework wiring after the worker has stopped.
+     *  This hook is invoked exactly once per thread life-cycle by the ModBusThreadMonitor during
+     *  teardown (e.g., from destroyThread/rotateThread), after the event loop has exited or is
+     *  guaranteed not to execute further tasks.
+     *
+     * @invariants
+     *  - Must be **idempotent**: safe to call multiple times without side effects.
+     *  - Must be **non-throwing** (`noexcept` preferred): exceptions during teardown are fatal.
+     *  - Must **not block** on long operations; use best-effort cleanups.
+     *
+     * @expected-call-order
+     *  1) Monitor quarantines the thread (no new tasks accepted).
+     *  2) Monitor requests cooperative stop (cancel tokens, requestInterruption, unblocks I/O).
+     *  3) Event loop exits (`quit()` + `wait()` succeeds) or the thread is otherwise confirmed finished.
+     *  4) **onFinalize() is called** to release residual resources and detach signals.
+     *  5) Monitor removes registry entry and deletes the thread object.
+     *
+     * @thread-affinity
+     *  - Prefer to run **on the thread’s affinity** (the QObject owner thread), *after* the worker
+     *    native thread has finished. If invoked from another thread, only perform actions that are
+     *    safe cross-thread (e.g., disconnects using this as sender); avoid touching child QObjects
+     *    that require affinity unless using `deleteLater()`.
+     *
+     * @what-it-should-do
+     *  - Stop and clear **internal timers** (including the internal tick timer, if present).
+     *  - Disconnect **monitor-owned** signal/slot connections.
+     *  - Flush and clear **task queues / pending jobs**; drop or mark any remaining jobs as canceled.
+     *  - Release **per-thread resources** (handles, sockets, file descriptors, caches, statistics).
+     *  - Emit optional **final metrics** (durations, counts, last heartbeat) to diagnostics.
+     *  - Null/reset weak references back to the monitor to prevent use-after-free.
+     *
+     * @what-it-should-NOT-do
+     *  - Do **not** start or post new work.
+     *  - Do **not** call `quit()` / `wait()` / `terminate()` here (that’s the monitor’s job).
+     *  - Do **not** delete foreign-affinity QObjects directly; prefer `deleteLater()` or let
+     *    monitor-owned `finished -> deleteLater` connections do the cleanup.
+     *
+     * @post
+     *  - The thread object is detached from external resources and safe to destroy.
+     *  - All internal book-keeping (`m_internalTimerId`, queues, stats) is reset to defaults.
+     *
+     * @returns
+     *  void
+     *
+     * @notes
+     *  - If the thread did not reach a fully initialized state, onFinalize() must still succeed
+     *    (check pointers/handles for null and return quietly).
+     *  - Keep this function short and predictable; it runs in shutdown paths and may be invoked
+     *    during error handling.
+    */
+    void onFinalize();
 
     /*
      * ModBusThread::registerObject moves a QObject into this thread and wires safe cleanup.
@@ -210,6 +269,8 @@ public:
         return bRtn;
     }
 
+    static ModBusThread* currentThread();
+
 protected:
     /*
      * ModBusThread::run overrides QThread::run() to ensure this worker has an internal
@@ -278,8 +339,7 @@ protected:
      * Executes a single Modbus-related task in the context of this thread.
      *
      * @param[in] job The Modbus job (callable) to execute, represented by a WORK_FUNC object.
-     * @param[out] <bool> Result of task execution (true if job executed successfully, false otherwise).
-     * @param[out] <std::string> Status message providing details of the execution result or failure cause.
+     * @param[in] Flag to decided need to check task is expired or not (In case doTask run delayed Task)
      *
      * @details
      *  - This method is typically called internally by mainLoop() or ModBusThreadMonitor.
@@ -290,25 +350,53 @@ protected:
      *  - Execution is synchronous within this thread’s context, ensuring thread-safe Modbus access.
      *  - Can be extended to include timing metrics, error recovery, or task retries.
      *  - Should not be invoked directly by external modules; prefer assignTask() or assignTaskDelayed().
+     *  - In case assignTaskDelayed(), if Task did not expired, this function will be called again after remaining timeout.
+     *      At this re-call, no need to check if task is expired or not.
      *
      * @see assignTask(), assignTaskDelayed(), mainLoop()
     */
-    void doTask(const std::shared_ptr<ModBusTask>&);
+    void doTask(const std::shared_ptr<ModBusTask>&, const bool& _bCheckExpired=true);
 
-    friend bool operator<(const ecModBusThreadId& _threadId1, const ecModBusThreadId& _threadId2)
-    {
-        return static_cast<int32_t>(_threadId1) < static_cast<int32_t>(_threadId2);
-    }
-
-    friend bool operator>(const ecModBusThreadId& _threadId1, const ecModBusThreadId& _threadId2)
-    {
-        return static_cast<int32_t>(_threadId1) > static_cast<int32_t>(_threadId2);
-    }
+    /*
+     * ModBusThread::getCurrentNativeThreadId
+     * ----------------------------
+     * @brief Return the operating system's integer thread identifier for this worker.
+     *
+     * @details
+     *  Exposes the native TID/DWORD captured from inside this QThread’s execution context.
+     *  The value is obtained in `run()` (or a slot connected to `started`) using a
+     *  platform-specific call (e.g., Linux: gettid/syscall(SYS_gettid),
+     *  Windows: GetCurrentThreadId, macOS: pthread_threadid_np) and cached in
+     *  an atomic member (e.g., `std::atomic<uint64_t> m_nativeTid{0}`).
+     *
+     *  This method does not query the OS on each call; it simply returns the cached value.
+     *  If the thread has not started yet, or the id has not been captured, it returns 0.
+     *
+     * @returns
+     *  - A non-zero unsigned integer representing the native thread id once available.
+     *  - 0 if the thread has not started or the id is not yet captured.
+     *
+     * @thread-safety
+     *  - Lock-free and safe to call from any thread.
+     *
+     * @usage
+     *  - Call `getCurrentNativeThreadId()` for logging, diagnostics, correlation with OS tools (top/ps, ETW).
+     *  - Do not use it for synchronization; treat it as an identifier only.
+     *
+     * @notes
+     *  - Ensure the capture happens inside this thread (e.g., at the beginning of `run()`):
+     *      `m_nativeTid.store(currentNativeThreadId(), std::memory_order_release);`
+     *  - The value is only meaningful while the thread is alive. It is not reused across thread lifetimes.
+    */
+    MOD_FORCE_INLINE uint32_t getCurrentNativeThreadId();
 
 private:
 	ecModBusThreadId m_threadId;
+    uint32_t m_POSIXThreadId;
     int32_t m_internalTimerId{ static_cast<int32_t>(DWORD_MAX) };
     std::mutex m_assignTaskLock;
+    // Vector stored main task
     std::queue<std::shared_ptr<ModBusTask>> m_taskQueue;
+    // Vector stored running task
     std::vector<std::shared_ptr<ModBusTask>> m_vRunningTask;
 };

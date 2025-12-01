@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include <Core/pch.h>
 #include <Common/ModBusDef.h>
+#include <Thread/ModBusThreadDefine.h>
 
 /*
  * ModBusTimerMonitor
@@ -25,7 +26,6 @@
 
 using TIMEOUT_FUNC = std::function<void()>;
 enum class ecModBusTimerId;
-enum class ecModBusThreadId;
 class ModBusTimer;
 class ModBusTimerMonitor : public QObject
 {

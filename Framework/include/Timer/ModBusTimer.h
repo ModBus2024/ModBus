@@ -1,6 +1,7 @@
 #pragma once
 #include <Core/pch.h>
 #include <Common/ModBusDef.h>
+#include <Thread/ModBusThreadDefine.h>
 
 // Include Qt Framework QTimer in ModBusTimer internally -> Prevent another service can create QTimer by itself
 #include<QTimer>

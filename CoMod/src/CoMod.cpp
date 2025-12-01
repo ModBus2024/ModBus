@@ -1,4 +1,6 @@
 #include<CoMod.h>
+#include<Common/ModBusDef.h>
+#include<Common/ModBusLoggerDef.h>
 
 namespace CoMod
 {
@@ -67,24 +69,30 @@ namespace CoMod
             */
             std::queue<int32_t> qReusedId;
             std::mutex generateIdLock;
-			int32_t generateTemporaryTimerId(const int32_t& _nBaseId)
+			int32_t generateTemporaryTimerId()
 			{
 				/* This algorithm function need mutex to prevent data races */
                 std::lock_guard<std::mutex> lock(generateIdLock);
                 static int32_t nId = 1;
-                int32_t nRes = 0;
+				// vu.chu: Default value is -1
+                int32_t nRes = -1;
                 if (!qReusedId.empty())
                 {
-					// Reuse an available id (FIFO).
+					// Dequeue an available id (FIFO) and Reuse it
                     nRes = qReusedId.front();
                     qReusedId.pop();
                 }
                 else
                 {
-                    // Generate new Id by current nId + nBaseId
-                    nRes = nId + _nBaseId;
-                    // Monotonic increase nId
-                    nId++;
+					// vu.chu: Check if it is possible to generate new Id
+					if (nId < (INT32_MAX - static_cast<int32_t>(ecModBusTimerId::MAX)))
+					{
+						// Generate new Id by current nId + nBaseId
+						nRes = nId + static_cast<int32_t>(ecModBusTimerId::MAX);
+						// Monotonic increase nId
+						nId++;
+					}
+					else MODBUSLOG_WARNING("New Temporary TimerId reached INT32_MAX: %d! Not generate new Id and RETURN -1!", INT32_MAX);
                 }
 
                 return nRes;

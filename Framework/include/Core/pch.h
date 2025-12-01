@@ -1,10 +1,56 @@
 #pragma once
 
 // CXX Standard Libraries
+
+/*
+   The operating system, must be one of: (Q_OS_x)
+
+	 DARWIN   - Any Darwin system (macOS, iOS, watchOS, tvOS)
+	 MACOS    - macOS
+	 IOS      - iOS
+	 WATCHOS  - watchOS
+	 TVOS     - tvOS
+	 WIN32    - Win32 (Windows 2000/XP/Vista/7 and Windows Server 2003/2008)
+	 CYGWIN   - Cygwin
+	 SOLARIS  - Sun Solaris
+	 HPUX     - HP-UX
+	 LINUX    - Linux [has variants]
+	 FREEBSD  - FreeBSD [has variants]
+	 NETBSD   - NetBSD
+	 OPENBSD  - OpenBSD
+	 INTERIX  - Interix
+	 AIX      - AIX
+	 HURD     - GNU Hurd
+	 QNX      - QNX [has variants]
+	 QNX6     - QNX RTP 6.1
+	 LYNX     - LynxOS
+	 BSD4     - Any BSD 4.4 system
+	 UNIX     - Any UNIX BSD/SYSV system
+	 ANDROID  - Android platform
+	 HAIKU    - Haiku
+	 WEBOS    - LG WebOS
+	 WASM     - WebAssembly
+
+   The following operating systems have variants:
+	 LINUX    - both Q_OS_LINUX and Q_OS_ANDROID are defined when building for Android
+			  - only Q_OS_LINUX is defined if building for other Linux systems
+	 MACOS    - both Q_OS_BSD4 and Q_OS_IOS are defined when building for iOS
+			  - both Q_OS_BSD4 and Q_OS_MACOS are defined when building for macOS
+	 FREEBSD  - Q_OS_FREEBSD is defined only when building for FreeBSD with a BSD userland
+			  - Q_OS_FREEBSD_KERNEL is always defined on FreeBSD, even if the userland is from GNU
+*/
+#if defined(Q_OS_WIN)
+	#include <Windows.h>
+#elif defined(Q_OS_LINUX) || defined(Q_OS_ANDROID)
+	#include <unistd.h>
+	#include <sys/syscall.h>
+#elif defined(Q_OS_MAC)
+	#include <pthread.h>
+#endif
+
 #include<iostream>
 #include<string>
 #include<sstream>
-#include<Windows.h>
 #include<cassert>
 #include<functional>
 #include<random>
