@@ -1,6 +1,8 @@
 ﻿#include <Monitor/ModBusTimerMonitor.h>
-#include <Common/ModBusDef.h>
+#include <Monitor/ModBusThreadMonitor.h>
+#include <Timer/ModBusTimer.h>
 #include <Common/ModBusLoggerDef.h>
+#include <CoMod.h> // Include Utilities
 
 ModBusTimerMonitor* ModBusTimerMonitor::m_pInstance = nullptr;
 bool operator<(ecModBusTimerId _a, ecModBusTimerId _b)
@@ -29,38 +31,11 @@ ModBusTimerMonitor* ModBusTimerMonitor::getInstance()
 ModBusTimerMonitor::ModBusTimerMonitor()
 {
     MODBUSLOG_INFO("[Singleton] Created new ModBusTimerMonitor Instance!!");
-    // Create Threads
-    for (int32_t i = static_cast<int32_t>(ecModBusThreadId::NONE) + 1; i < static_cast<int32_t>(ecModBusThreadId::MAX); i++)
-    {
-        QThread* pThread = new(std::nothrow) QThread();
-        if (!pThread)
-        {
-            MODBUSLOG_ERROR("Failed to allocate Thread (Id: %d)! Throw Exception!", i);
-            // Throw bad allocate exception in case Beckend/Timer thread be allocated fail
-            throw std::bad_alloc();
-        }
-        // Assign and start thread
-        m_threads[static_cast<ecModBusThreadId>(i)] = pThread;
-        m_threads[static_cast<ecModBusThreadId>(i)]->start();
-    }
 }
 
 ModBusTimerMonitor::~ModBusTimerMonitor()
 {
     MODBUSLOG_WARNING("[Singleton] Destroyed ModBusTimerMonitor Instance!!");
-
-    for (int32_t i = static_cast<int32_t>(ecModBusThreadId::NONE) + 1; i < static_cast<int32_t>(ecModBusThreadId::MAX); i++)
-    {
-        if (m_threads[static_cast<ecModBusThreadId>(i)])
-        {
-            MODBUSLOG_WARNING("Quit and Clean Thread (Id: %d)!", i);
-            // Quit and wait Thread finished
-            m_threads[static_cast<ecModBusThreadId>(i)]->quit();
-            m_threads[static_cast<ecModBusThreadId>(i)]->wait();
-        }
-    }
-    // Clean m_threads map
-    std::unordered_map<ecModBusThreadId, QThread*>().swap(m_threads);
 
     // Destroy all timers
     destroyAllTimer();
@@ -105,14 +80,46 @@ int32_t ModBusTimerMonitor::getActiveTempTimerCount() const
 
 bool ModBusTimerMonitor::createTimer(const int32_t& _timerId, const int& _delay, const int& _timeout, const TIMEOUT_FUNC& _pCallBack, const ecModBusThreadId& _threadId)
 {
-    ecModBusTimerId timerId = static_cast<ecModBusTimerId>(_timerId);
-    if (timerId == ecModBusTimerId::NONE || timerId == ecModBusTimerId::MAX)
+    if ((_timerId == static_cast<int32_t>(ecModBusTimerId::NONE)) || (_timerId == static_cast<int32_t>(ecModBusTimerId::MAX)))
     {
-        MODBUSLOG_WARNING("Failed to create ModBusTimer! Invalid TimerId!");
+        // Invalid TimerId -> Abort
+        MODBUSLOG_WARNING("Failed to create ModBusTimer! Invalid TimerId: %d!", _timerId);
         return false;
     }
 
     bool bRtn = true;
+
+    /* Check if Timer is Temporary Timer or Main Timer */
+    bool bIsTemp = false;
+    if (_timerId > static_cast<int32_t>(ecModBusTimerId::MAX))
+    {
+        // If new Timer want to create is temporary
+        if (m_tempTimers.size() == 100)
+        {
+            // Abort if number of Temporary Timer reached 100
+            MODBUSLOG_WARNING("Temporary Timer count reached Maximum 100! Aborting...");
+            return false;
+        }
+
+        // Set flag show that this Timer is Temporary
+        bIsTemp = true;
+    }
+
+    /* Need to add mutex here to prevent data races with CleanTimer process */
+    std::lock_guard<std::mutex> lock(m_cleanTimerLock);
+
+    /* Find mapping collection */
+    auto& storedMap = (bIsTemp) ? m_tempTimers : m_mainTimers;
+
+    /* Check Timer exist or not */
+    if (storedMap.find(_timerId) != storedMap.end())
+    {
+        // If Timer already exist -> Abort
+        MODBUSLOG_INFO("Timer with Id: %d already exist! Abort!", _timerId);
+        return true;
+    }
+
+    /* Start to create new ModBusTimer */
     ModBusTimer* pTimer = nullptr;
     try
     {
@@ -128,30 +135,41 @@ bool ModBusTimerMonitor::createTimer(const int32_t& _timerId, const int& _delay,
     // Catch Initialize failed
     catch (const std::string& _msg)
     {
-        MODBUSLOG_ERROR("Failed to init ModBusTimer (Id: %d) - Message: %s", _timerId, _msg.c_str());
+        MODBUSLOG_ERROR("Failed to create ModBusTimer (Id: %d) - Message: %s", _timerId, _msg.c_str());
         bRtn = false;
     }
     // Catch unknown exception
     catch (...)
     {
-        MODBUSLOG_ERROR("Failed to init ModBusTimer (Id: %d) - UNKNOWN Exception thrown!", _timerId);
+        MODBUSLOG_ERROR("Failed to create ModBusTimer (Id: %d) - UNKNOWN Exception thrown!", _timerId);
         bRtn = false;
     }
 
     if (bRtn)
     {
         /* Handle ModBusTimer after created successfully */
-        // Move Timer live in Timer Thread
-        if (m_threads[_threadId])
+        if (_threadId != ecModBusThreadId::MAX)
         {
+            // Move Timer instance to its owner Thread if ThreadId is not ecModBusThreadId::MAX
             MODBUSLOG_INFO("Move Timer to Thread (Id: %d)!", static_cast<int32_t>(_threadId));
-            // Move Timer to target thread
-            pTimer->moveToThread(m_threads[_threadId]);
+            const bool bRes = ModBusThreadMonitor::getInstance()->registerObject(pTimer, _threadId);
+            if (bRes)
+            {
+                // Set new owner threadId if move thread owner successfully
+                pTimer->setOwnerThreadId(_threadId);
+            }
+            else MODBUSLOG_WARNING("Failed to move Timer (Id: %d) to Thread (Id: %d)!", _timerId, static_cast<int32_t>(_threadId));
         }
-        else MODBUSLOG_WARNING("Thread with Id: %d is NULL! Timer will live in Main Thread!", static_cast<int32_t>(_threadId));
+
         // Assign new Timer to specified stored map
-        auto& storedMap = (_timerId < static_cast<int32_t>(ecModBusTimerId::MAX)) ? m_mainTimers : m_tempTimers;
-        storedMap[static_cast<int32_t>(_timerId)] = pTimer;
+        storedMap[_timerId] = pTimer;
+        // Register Cleanning callback to clean Timer after it trully destroyed
+        pTimer->setCleanCallBack(std::bind(&ModBusTimerMonitor::cleanTimer, this, std::placeholders::_1));
+    }
+    else
+    {
+        // If ModBusTimer create failed -> Dump failed log
+        MODBUSLOG_WARNING("Failed to create ModBusTimer (Id: %d)!", _timerId);
     }
 
     return bRtn;
@@ -171,11 +189,38 @@ void ModBusTimerMonitor::destroyTimer(const int32_t& _timerId)
     {
         // Stop Timer if it is running
         MODBUSLOG_WARNING("ModBusTimer id: %d is running! Stopping Timer!", _timerId);
-        pTimer->stop();
+        // Stop ModBusTimer in its owner Thread
+        QMetaObject::invokeMethod(pTimer, &ModBusTimer::stopTimer, Qt::QueuedConnection);
     }
 
-    // Destroy timer
-    MOD_FREE_MEMORY(pTimer);
+    /* Destroy timer through deleteLater macro
+     * Schedules safe, thread-affine deletion of pTimer.
+     * Using QMetaObject::invokeMethod(..., &QObject::deleteLater, Qt::QueuedConnection) to posts a DeferredDelete event to pTimer’s own thread.
+     * The object is destroyed that thread’s next event-loop iteration (not immediately). 
+     * The raw pointer isn’t auto-null; Treat it as invalid after this call (use QPointer if need to track it). 
+    */
+    QMetaObject::invokeMethod(pTimer, &QObject::deleteLater, Qt::QueuedConnection);
+}
+
+void ModBusTimerMonitor::cleanTimer(const int32_t& _timerId)
+{
+    /* This method need added mutex to prevent data races when multi ModBusTimer deallocated at the same time */
+    /* No need to check _timerId here because: If this function called, then TimerId is already valid */
+    std::lock_guard<std::mutex> lock(m_cleanTimerLock);
+
+    // Remove Timer Pointer from specified container
+    MODBUSLOG_DEBUG("Cleaning ModBusTimer Id: %d!", _timerId);
+
+    const bool bIsMainTimer = (_timerId < static_cast<int32_t>(ecModBusTimerId::MAX));
+    auto& storedMap = (bIsMainTimer) ? m_mainTimers : m_tempTimers;
+    storedMap.erase(_timerId);
+
+    // Push destroyed TimerId to Timer FIFO to reused
+    if (!bIsMainTimer)
+    {
+        MODBUSLOG_INFO("Removed Temp Timer Id: %d from TempTimerList! RollBack TimerId to Queue!", _timerId);
+        CoMod::Algorithm::Timer::enqueueTimerId(_timerId);
+    }
 }
 
 void ModBusTimerMonitor::destroyAllTimer()
@@ -283,4 +328,16 @@ void ModBusTimerMonitor::restartTimer(const int32_t& _timerId, const int& _delay
         // Skip if Timer is not exist
         MODBUSLOG_ERROR("ModBusTimer (Id: %d) is not active! Abort!", _timerId);
     }
+}
+
+void ModBusTimerMonitor::singleShot(const uint32_t& _delayMs, const TIMEOUT_FUNC& _callable, const ecModBusThreadId& _threadId)
+{
+    if (!_callable)
+    {
+        MODBUSLOG_ERROR("Callable is NULL! Abort!");
+        return;
+    }
+
+    // Run callable in specified ModBusThread
+    ModBusTimer::singleShot(_delayMs, _callable, _threadId);
 }
